@@ -1,0 +1,30 @@
+# Dependabot version updates (TCC-003). Security updates are enabled
+# separately in the repository settings.
+#
+# Until the app is scaffolded (TCC-020) there is no package.json or
+# Dockerfile, so the npm and docker entries report "no manifest found".
+# That's expected and clears up once those files exist.
+
+version: 2
+updates:
+  # Also covers pnpm and Yarn workspaces from the root lockfile.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: ["/", "/apps/*"]
+    schedule:
+      interval: weekly
