@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.6 |
-| Last updated | 2026-12-16 |
+| Version | 0.7 |
+| Last updated | 2026-12-17 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
 ---
@@ -25,7 +25,8 @@ This document says **what** the system must do and the qualities it must have. I
 |---|---|---|
 | Tournament software | CaissaChess, which TDs use for pairings. It has a documented REST API; see the [CaissaChess integration notes](integrations/caissachess.md). | TCC-OS sends tournaments and registrations to CaissaChess and reads pairings and results back (`FR-INT-01`). |
 | US Chess | Ratings, memberships, and the TD interface for rating events. It has an API. | TCC-OS looks up players and ratings and supports rating submission (`FR-INT-02`, `FR-INT-03`). |
-| Website | www.temeculachess.com | Replaced by TCC-OS's public site in R4 (`FR-CMS-04`, `FR-CMS-07`). |
+| Website | www.temeculachess.com, a Square Online store: memberships, classes, tournament entries, sponsorships, and donations are sold as shop products; the calendar is an embedded Google Calendar; trial-class and FIDE ID sign-ups are Google Forms | Replaced by TCC-OS's public site in R4 (`FR-CMS-04`, `FR-CMS-07`). |
+| Kibitz | A free, open-source desktop chess coach and game database (macOS, Windows, and Linux) maintained by one of the club's organizers. It has no server, accounts, or web API today. See the [Kibitz integration notes](integrations/kibitz.md). | TCC-OS keeps the club's games and identities and exports them in a form Kibitz imports (`FR-GAM-03`, `FR-GAM-04`). |
 | Membership records, payments, email lists | TBD ([Q1](#11-open-questions)) | Imported into TCC-OS in R1. |
 
 ### 1.3 How to read this document
@@ -65,7 +66,6 @@ Propose changes by pull request with a short explanation. Requirement IDs are ne
 - A tournament pairing engine. TDs pair in CaissaChess, and TCC-OS exchanges data with it through its API. A possible future TD console (`FR-TRN-11` to `FR-TRN-14`) would drive CaissaChess's pairing engine from inside TCC-OS, but wouldn't replace it.
 - A full double-entry accounting system. TCC-OS exports to the Treasurer's accounting software.
 - Native mobile apps. The web app must work well on phones and tablets.
-- Submitting FIDE rating reports. US Chess rating reports go through CaissaChess or the US Chess integration (`FR-INT-03`).
 
 ---
 
@@ -102,16 +102,17 @@ A person can hold several roles; for example, a parent can also be a volunteer a
 | Finance and reporting (FIN) | Dashboards, exports, income reports, accounting export | R1 (basic), R5 (finance) |
 | Tournaments (TRN) | Setup, registration and fees, postings, pairings, results; a TD console later | R2 (TD console: future) |
 | Integrations (INT) | CaissaChess and US Chess | R2 |
-| Courses (EDU) | Courses, registration, check-in, fees, progress | R3 |
+| Courses (EDU) | Courses, registration, check-in, fees, progress | R1 (trial booking, class sign-up and payment), R3 (the rest) |
 | Volunteers (VOL) | Youth-protection clearances, certifications, shifts | R3 (clearances), R5 (shifts, hours) |
-| Content and website (CMS) | Articles, photo albums, the public website | R4 |
+| Content and website (CMS) | Articles, photo albums, the public website | R1 (basic public site), R4 (articles, photos, cutover) |
+| Games and ratings (GAM) | Club game database, linked chess identities, leaderboard, ladder, Kibitz | R2b |
 | Donations (DON) | Donations, acknowledgments, giving statements | R5 |
 | Inventory (INV) | Equipment catalog and check-out | R5 |
 | Governance (GOV) | Club documents, board roster | R5 |
 
-The releases are: **R0** Foundations, **R1** Membership MVP, **R2** Tournaments, **R3** Courses, **R4** Communications and website, **R5** Donations, volunteers, and operations. See the [Backlog](BACKLOG.md#releases) for what each one delivers.
+The releases are: **R0** Foundations, **R1** Membership MVP, **R2** Tournaments, **R2b** Games, ratings, and Kibitz, **R3** Courses, **R4** Communications and website, **R5** Donations, volunteers, and operations. See the [Backlog](BACKLOG.md#releases) for what each one delivers.
 
-The **minimum viable product (R1)** is: the club can stop keeping membership in spreadsheets and publishes its schedule from TCC-OS. Existing members are imported, new members join and pay online, renewals are reminded and paid online, staff set the club schedule, and volunteers check people in at club night and see who is current.
+The **minimum viable product (R1)** is: the club can stop keeping membership in spreadsheets and publishes its schedule from TCC-OS. Existing members are imported, new members join and pay online, renewals are reminded and paid online, staff set the club schedule, and volunteers check people in at club night and see who is current. R1 also includes a basic public site (home, schedule, classes, join) and online class sign-up and payment, because the club agreed the first version must present the website and settle who is signed up for which class.
 
 ---
 
@@ -147,7 +148,10 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-MEM-11 | Detect likely duplicate people and let an administrator merge them, keeping all history. | Should |
 | FR-MEM-12 | Authorized roles can grant a free or reduced-price membership (scholarship or fee waiver) with a recorded reason. Scholarship status is never shown publicly or to other members. | Should |
 | FR-MEM-13 | Show a member's US Chess ID, ratings, and US Chess membership expiry on their profile, kept current through the US Chess integration (`FR-INT-02`). Flag expired US Chess memberships to the member and to TDs. | Should |
-| FR-MEM-14 | Members can add a profile photo and their usernames on online chess sites (for example Lichess and Chess.com), and choose what other members can see. | Could |
+| FR-MEM-14 | Members can add a profile photo and choose what other members can see. Usernames on chess sites moved to `FR-MEM-15`. | Could |
+| FR-MEM-15 | Linked chess identities on every profile: US Chess ID, FIDE ID, Chess.com, Lichess, Kibitz, and any other chess site (a label plus a handle or link). Ratings are shown where a source provides them. A guardian controls what is shown for a minor. | Should |
+| FR-MEM-16 | First-visit path: a visitor books a free trial class or registers a guest visit without joining; staff see trial and guest visits on the person's record, and the system prompts the visitor to join afterwards. Replaces today's Google Form. | Should |
+| FR-MEM-17 | A family can apply for a scholarship or fee waiver through a private form; authorized roles review it and grant it under `FR-MEM-12`. | Could |
 
 ### 5.3 Payments (PAY)
 
@@ -167,7 +171,7 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-EVT-01 | Staff set the club schedule by creating events with type (club night, casual play, course session, camp, tournament, meeting, outreach), date and time, location, description, capacity, and visibility (public, members only, internal). The schedule is shown as a calendar and a list. | Must |
+| FR-EVT-01 | Staff set the club schedule by creating events with type (club night, casual play, course session, camp, tournament, lecture, simul, social, meeting, outreach), date and time, location, description, capacity, and visibility (public, members only, internal). The schedule is shown as a calendar and a list. | Must |
 | FR-EVT-02 | Support recurring event series, such as a weekly club night, with exceptions for cancelled or moved dates. | Must |
 | FR-EVT-03 | Provide a check-in screen that works on a phone or tablet: find a person in a few keystrokes, show their membership status and any flags (for example, waiver missing or membership expired), check them in with one tap, and quickly add a walk-in. | Must |
 | FR-EVT-04 | Keep attendance records for each person and event. | Must |
@@ -177,6 +181,8 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-EVT-08 | When an event is changed or cancelled, registrants are notified automatically. | Should |
 | FR-EVT-09 | Publish an iCal feed of the public schedule. | Should |
 | FR-EVT-10 | Manage venues with notes such as access instructions and key holders. | Could |
+| FR-EVT-11 | Events carry audience tags (kids, adults, beginners, women and girls, all), and the public schedule can be filtered by them. | Should |
+| FR-EVT-12 | Guardian check-in: a parent or guardian checks a minor in themselves, by scanning a QR code at the door or on a wall tablet, and the record shows who dropped the child off and when. Sign-out at pick-up is recorded the same way. | Should |
 
 ### 5.5 Tournaments (TRN)
 
@@ -210,6 +216,7 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-EDU-07 | Course fees: a price for the whole course, an optional per-session (drop-in) price, and member and non-member rates. | Must |
 | FR-EDU-08 | Sibling and multi-course discounts, and scholarships or fee waivers for courses (as in `FR-MEM-12`). | Should |
 | FR-EDU-09 | Staff configure the refund or credit policy for withdrawals and cancelled sessions (TBD). | Should |
+| FR-EDU-10 | Private lessons: a public coach directory (with each coach's consent), a lesson request or booking, and payment. | Should |
 
 ### 5.7 Volunteers (VOL)
 
@@ -231,6 +238,7 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-DON-04 | Record in-kind donations with a description. The club doesn't assign a value; the donor does. | Should |
 | FR-DON-05 | Track fundraising campaigns (goal and progress) and business sponsors (contacts, sponsorship level, benefits). | Could |
 | FR-DON-06 | Track grants: funder, amount, deadlines, and reporting requirements. | Could |
+| FR-DON-07 | "Sponsor a student": a donor funds a membership, course, or entry fee for a scholarship recipient, who is never identified to the donor. | Could |
 
 ### 5.9 Communications (COM)
 
@@ -254,6 +262,7 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-FIN-04 | Export transactions in a format the Treasurer's accounting software can import (TBD). | Should |
 | FR-FIN-05 | Program and impact reports for grants and the board: unique participants, juniors served, attendance and course hours. | Should |
 | FR-FIN-06 | Volunteers submit expense reimbursement requests with receipt images; the Treasurer approves them. | Could |
+| FR-FIN-08 | Marketing numbers: where new sign-ups came from, and how many trial and guest visitors became members. | Could |
 | FR-FIN-07 | A year-end report pack to support the board's annual review and the club's annual IRS filing. | Could |
 
 ### 5.11 Inventory (INV)
@@ -294,6 +303,7 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-CMS-07 | Cut over from www.temeculachess.com: migrate the content the club wants to keep, redirect old URLs to their new pages, and move the domain with a tested rollback plan. | Must |
 | FR-CMS-08 | A contact form with spam protection sends messages to the club's inbox. | Could |
 | FR-CMS-09 | Members submit photos for staff to approve before publishing. | Could |
+| FR-CMS-10 | A public page with the club's code of conduct, safe play and youth-protection policy, and privacy policy, plus a private form for raising a concern that reaches the designated board members only. | Should |
 
 ### 5.15 Integrations (INT)
 
@@ -309,7 +319,23 @@ What TCC-OS can do with CaissaChess and US Chess depends on what their APIs allo
 | FR-INT-06 | Each kind of data has one system of record: TCC-OS for people, registrations, and payments; CaissaChess for pairings and results; US Chess for ratings and US Chess memberships. Conflicts are shown to staff, never silently overwritten. | Must |
 | FR-INT-07 | Development and testing never touch real tournaments or the club's live US Chess data. CaissaChess has no sandbox, so tests use a separate CaissaChess test account if one is available, or unpublished test tournaments that are deleted afterwards. | Should |
 | FR-INT-08 | Keep CaissaChess's club member list in step with active TCC-OS memberships (one way, from TCC-OS), so TDs can see who is a club member. | Should |
+| FR-INT-10 | FIDE-rated events: produce or pass on the FIDE rating report for events the club runs as FIDE-rated, reusing what CaissaChess exports. Low priority; after `FR-INT-03` works. | Should |
 | FR-INT-09 | If TCC-OS changes pairings or results (`FR-TRN-12`, `FR-TRN-13`), it first re-reads the current state from CaissaChess, and stops with a clear message if the data changed in CaissaChess in the meantime. | Could |
+
+### 5.16 Games and ratings (GAM)
+
+How TCC-OS works with Kibitz is described in the [Kibitz integration notes](integrations/kibitz.md).
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-GAM-01 | Members submit their games (PGN upload or paste) and link each to a club event, round, and opponent. A guardian submits for a minor. | Should |
+| FR-GAM-02 | A club game database holds games from club events: searchable by player, event, and opening, with head-to-head records between members. Who can see a minor's games follows guardian consent. | Should |
+| FR-GAM-03 | Export games as PGN, per member and per event, with standard tags (Event, Site, Date, Round, White, Black, Result, WhiteElo, BlackElo, WhiteFideId, BlackFideId) so Kibitz and other databases import them cleanly. | Should |
+| FR-GAM-04 | Export an identity map: for each consenting member, their name forms and linked handles (`FR-MEM-15`) as one group, so Kibitz treats a member's over-the-board and online games as one player. | Should |
+| FR-GAM-05 | Kibitz analysis for members: a submitted game comes back annotated, or with a player profile or prep sheet, produced by running Kibitz as a separate process, and the member gets a link to view it. | Could |
+| FR-GAM-06 | A club leaderboard combining US Chess and online ratings, with rating gains, most active players, and an honor roll of club champions. Minors appear only as their guardian allows. | Should |
+| FR-GAM-07 | A challenge ladder: members challenge players above them, with a configurable limit on challenges per month. | Could |
+| FR-GAM-08 | With a member's consent, pull their recent games from Chess.com and Lichess using their linked handles. | Could |
 
 ---
 
@@ -381,6 +407,7 @@ What TCC-OS can do with CaissaChess and US Chess depends on what their APIs allo
 | NFR-OPS-07 | Separate staging and production environments. Production deploys require a manual approval. | Must |
 | NFR-OPS-08 | Structured logs with request IDs. Errors and downtime alert the maintainers. | Must |
 | NFR-OPS-09 | Every external account (GCP, payment processor, email provider, domain, CaissaChess, US Chess) is owned by the club, not an individual, and has at least two administrators. | Must |
+| NFR-OPS-11 | The HTTP API is documented (for example with OpenAPI) from the first release, so other club software such as Kibitz can integrate with it. | Should |
 | NFR-OPS-10 | Prefer portable technology (PostgreSQL, OCI containers, open data formats) where the cost of doing so is low. | Should |
 
 ---
@@ -547,7 +574,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 |---|---|---|
 | Q1 | Which tools hold club data today (spreadsheets, Google Forms, payment apps, email lists)? Can we get the column layouts, without real data, to plan the import? | Board |
 | Q2 | Which membership types and prices exist today? Are terms calendar-year or a rolling 12 months? Are there family memberships? | Board, Treasurer |
-| Q3 | Is the club a 501(c)(3)? This determines whether donations are tax-deductible and the wording of acknowledgments. | Treasurer |
+| Q3 | Is the club a 501(c)(3)? **Answered: yes.** This determines whether donations are tax-deductible and the wording of acknowledgments. | Treasurer |
 | Q4 | Which payment methods does the club accept today? Is there an existing merchant account or processor preference? Does CaissaChess take entry fees today, and through which processor? | Treasurer, TDs |
 | Q5 | Which pairing software do the TDs use? **Answered: CaissaChess.** Does the club also run FIDE-rated events? | TDs |
 | Q6 | Which courses, camps, and school programs run today, and roughly how many juniors take part? Any school partnerships? | Board, coaches |
@@ -571,6 +598,10 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q24 | How are courses structured and priced today: weekly sessions over a term, drop-ins, camps? Per-course or per-session prices, sibling discounts? What is the refund policy, and who checks students in? | Coaches, Board |
 | Q25 | What does "messaging" need to cover: email only, or also SMS and in-app messages? Should members be able to reply to staff? | Board |
 | Q26 | Would the TDs run tournaments from a TD console in TCC-OS instead of CaissaChess's own screens? What must it cover before they'd switch? Should CaissaChess record actions under each TD's personal token, or only under the club's account token, with TCC-OS's audit log naming the TD? | TDs |
+| Q27 | Payments: which processor (Stripe, Square, or another; the club sells through Square today, and Stripe was favored in discussion), and must stored cards and monthly charges be in R1? On the planning call both were described as the bar for the payment system, but `FR-PAY-09` is a Could. **Action: Guy to decide.** | Guy, Treasurer |
+| Q28 | The current site sells physical goods (sets, books) and fundraiser items (Krispy Kreme). Keep selling them on Square and link to it, build simple product sales into TCC-OS, or stop selling online? | Board |
+| Q29 | Does the club run school programs, or field teams in leagues or scholastic team events? Other clubs' sites treat both as core features. | Board, coaches |
+| Q30 | Kibitz: is file exchange (`FR-GAM-03`, `FR-GAM-04`) enough, or should Kibitz run on a server for members (`FR-GAM-05`)? See the [integration notes](integrations/kibitz.md). | Shawn, Guy |
 
 ---
 
@@ -613,3 +644,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.4 | 2026-12-16 | CaissaChess API reviewed ([integration notes](integrations/caissachess.md)): `FR-INT-02`, `FR-INT-03`, and `FR-INT-07` updated to match it; new `FR-INT-08` (club member list sync) and `NFR-PRV-09` (third parties named in the privacy policy). Q21 partly answered. |
 | 0.5 | 2026-12-16 | Verified with the club's CaissaChess token: its player lookup returns ratings and US Chess membership expiry, so `FR-INT-02` relies on CaissaChess and R2 no longer depends on US Chess API access. Q21 and Q22 updated. |
 | 0.6 | 2026-12-16 | Future TD console added as potential, unscheduled requirements (`FR-TRN-11` to `FR-TRN-14`, `FR-INT-09`), with open question Q26. |
+| 0.7 | 2026-12-17 | Review of the current site, a benchmark of other clubs' sites, and the 2026-12-16 planning call. New: first-visit path (`FR-MEM-16`), linked chess identities (`FR-MEM-15`), scholarship application (`FR-MEM-17`), audience tags and guardian check-in (`FR-EVT-11`, `FR-EVT-12`), private lessons (`FR-EDU-10`), sponsor a student (`FR-DON-07`), marketing numbers (`FR-FIN-08`), public policies and concern form (`FR-CMS-10`), FIDE reports (`FR-INT-10`, no longer a non-goal), documented API (`NFR-OPS-11`), and games, ratings, and Kibitz (new §5.16, release R2b). A basic public site and class sign-up move into R1. Q3 answered; new Q27–Q30. |

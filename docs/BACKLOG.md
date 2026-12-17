@@ -4,7 +4,7 @@ The work needed to deliver the [requirements](REQUIREMENTS.md), grouped into rel
 
 This file is the roadmap. The issues are the source of truth for details, discussion, and status, and the board for current priority and size; the values below are the plan as of the last update. To add an item, open an issue with the next free `TCC-###` ID in its title, add it to the board, and add a row here.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## How to read this backlog
 
@@ -29,8 +29,9 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | Release | Goal | Done when |
 |---|---|---|
 | **R0: Foundations** | A secure, deployable skeleton | A user can sign in to the staging app, roles are enforced, the audit log records changes, and every merge to `main` deploys to staging automatically. |
-| **R1: Membership MVP** | Retire the membership spreadsheets and publish the club schedule | Existing members are imported; people join, pay, and renew online; staff set the schedule and work from the admin area; volunteers check people in at club night. |
+| **R1: Membership MVP** | Retire the membership spreadsheets, publish the club schedule, and present a basic public site with class sign-up | Existing members are imported; people join, pay, and renew online; staff set the schedule and work from the admin area; volunteers check people in at club night. |
 | **R2: Tournaments** | Tournament registration, fees, postings, and results, connected to CaissaChess and US Chess | Players register and pay online with US Chess eligibility checks; registrations reach CaissaChess; postings, pairings, and results are published. |
+| **R2b: Games, ratings, and Kibitz** | The club's games and each member's chess identities in one place | Members link their chess accounts and submit games; the club game database and leaderboard are live; Kibitz imports club games and identities. |
 | **R3: Courses** | Course registration, check-in, and fees | Families register and pay for courses online; coaches check students in from a phone; volunteer clearances are tracked. |
 | **R4: Communications and website** | Messaging members, and the new public website | Staff message members and groups; articles and photos are published with consent checks; www.temeculachess.com points to TCC-OS. |
 | **R5: Donations, volunteers, and operations** | Fundraising, the Treasurer's reporting, and club operations | Online donations with compliant acknowledgments; finance reports and accounting export; volunteer shifts; equipment and documents tracked. |
@@ -206,6 +207,38 @@ Shared registration and fee handling, used by tournaments in R2 and courses in R
 |---|---|---|---|---|---|
 | [TCC-066](https://github.com/guyreams/tcc-os/issues/47) | US Chess ID, ratings, and membership expiry on member profiles | P1 | M | FR-MEM-13 | TCC-179 |
 
+### R1 additions (proposed 2026-12-17; issues not yet opened)
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
+| TCC-206 | Basic public site in R1: home, schedule, classes, and join pages in the chosen design | P0 | L | FR-CMS-04 | TCC-100 |
+| TCC-207 | Class sign-up and payment in R1 (one price per class; the rest of courses stays in R3) | P0 | L | FR-EDU-01, FR-EDU-02, FR-EDU-07 | TCC-070, TCC-080 |
+| TCC-208 | First-visit path: free trial class booking and guest visits | P1 | M | FR-MEM-16 | TCC-080 |
+| TCC-209 | Audience tags on events and a schedule filter | P1 | S | FR-EVT-11 | TCC-080 |
+| TCC-210 | Guardian check-in and sign-out by QR code or wall tablet | P1 | M | FR-EVT-12 | TCC-081 |
+| TCC-211 | Public policies page and private concern form | P1 | S | FR-CMS-10 | TCC-206 |
+| TCC-212 | Linked chess identities on profiles (US Chess, FIDE, Chess.com, Lichess, Kibitz, other) | P1 | M | FR-MEM-15 | TCC-050 |
+| TCC-213 | Decide the payment processor and whether stored cards and monthly charges are in R1 | P0 | S | FR-PAY-01, FR-PAY-09 | Q27 |
+| TCC-214 | Document the API with OpenAPI from the first endpoint | P1 | S | NFR-OPS-11 | TCC-011 |
+| TCC-215 | Design comps: four home page directions, a pre-vote, then a club vote; workflow diagrams independent of the design | P0 | S | FR-CMS-04 | — |
+
+---
+
+## R2b: Games, ratings, and Kibitz
+
+Proposed 2026-12-17; issues not yet opened. See the [Kibitz integration notes](integrations/kibitz.md).
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
+| TCC-216 | Game submission (PGN) linked to event, round, and opponent | P0 | M | FR-GAM-01 | TCC-124 |
+| TCC-217 | Club game database: search, player and event pages, head-to-head | P0 | L | FR-GAM-02 | TCC-216 |
+| TCC-218 | PGN export per member and per event with the tags Kibitz needs | P0 | S | FR-GAM-03 | TCC-217 |
+| TCC-219 | Identity map export for Kibitz | P1 | S | FR-GAM-04 | TCC-212 |
+| TCC-220 | Leaderboard, rating gains, most active players, honor roll | P1 | M | FR-GAM-06 | TCC-066, TCC-212 |
+| TCC-221 | Challenge ladder with a monthly limit | P2 | M | FR-GAM-07 | TCC-220 |
+| TCC-222 | Pull members' online games from Chess.com and Lichess, with consent | P2 | M | FR-GAM-08 | TCC-212 |
+| TCC-223 | Kibitz analysis for members, run as a separate process | P3 | L | FR-GAM-05 | TCC-218, Q30 |
+
 ---
 
 ## R3: Courses
@@ -338,6 +371,9 @@ Ideas we're not planning yet. Move one into a release by pull request, with a re
 - Built-in pairing engine (`FR-TRN-07`, Won't for now)
 - Online board elections (`FR-GOV-03`, Won't for now)
 - Native mobile apps (non-goal)
+- Camera capture of moves over the board, instead of DGT boards (an idea only)
+- One-click Meta ads for a new class or event from the admin area
+- Private lessons and coach directory (`FR-EDU-10`), scholarship application (`FR-MEM-17`), sponsor a student (`FR-DON-07`), FIDE rating reports (`FR-INT-10`), and marketing numbers (`FR-FIN-08`): requirements added in 0.7, not yet scheduled
 
 ---
 
