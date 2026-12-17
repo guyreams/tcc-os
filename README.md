@@ -1,6 +1,6 @@
 # TCC-OS: Temecula Chess Club Operating System
 
-TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will use to run the club: members and families, dues, club nights and check-in, events and tournaments, volunteers, donations, and communications.
+TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will use to run the club: members and their profiles, memberships, the club schedule and check-in, tournaments, courses, messaging, and the public website, all managed by club staff from one admin area.
 
 > **Status: planning.** There's no application code yet. We're agreeing on requirements and the first milestones, so feedback on the documents below is the most useful contribution right now.
 
@@ -15,13 +15,15 @@ TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will u
 
 ## What it will do
 
-- **Membership**: people, households, and guardians; membership types; online join and renewal; waivers and consents.
-- **Payments**: dues, event fees, and donations through a hosted payment processor, with emailed receipts.
-- **Club nights and events**: calendar, recurring events, check-in on a phone or tablet, attendance history, online registration.
-- **Tournaments**: online entries with eligibility checks, export to pairing software, published results.
-- **Volunteers**: roles, shifts, and youth-protection clearance tracking.
-- **Donations and finance**: donor acknowledgments, giving statements, and reports for the board, the Treasurer, and grants.
-- **Classes**: scholastic programs, coach rosters, and student progress.
+In release order:
+
+- **Members and memberships** (R1): profiles, households and guardians, membership types, online join and renewal, waivers and consents, payments with emailed receipts.
+- **Club schedule and check-in** (R1): the club calendar, recurring events, and check-in on a phone or tablet.
+- **Admin area** (R1): one place for staff to manage everything, with access based on their roles.
+- **Tournaments** (R2): registration and entry fees, postings, pairings, and results, connected to CaissaChess (the TDs' tournament software) and US Chess.
+- **Courses** (R3): registration, fees, and check-in for each session.
+- **Messaging and website** (R4): messages to members and groups, articles and photo albums, and a new public site replacing www.temeculachess.com.
+- **Donations, volunteers, and operations** (R5): donations and acknowledgments, finance reports, volunteer shifts, equipment, and club documents.
 
 ## Technology direction
 
