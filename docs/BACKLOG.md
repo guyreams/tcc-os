@@ -122,7 +122,7 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | [TCC-061](https://github.com/guyreams/tcc-os/issues/42) | Membership lifecycle and status, including scheduled status changes | P0 | M | FR-MEM-05 | TCC-060 |
 | [TCC-062](https://github.com/guyreams/tcc-os/issues/43) | Public join flow | P0 | L | FR-MEM-04 | TCC-061, TCC-064, TCC-070 |
 | [TCC-063](https://github.com/guyreams/tcc-os/issues/44) | Renewal reminders and online renewal | P0 | M | FR-MEM-06 | TCC-061, TCC-090 |
-| [TCC-064](https://github.com/guyreams/tcc-os/issues/45) | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04 | TCC-050, Q8 |
+| [TCC-064](https://github.com/guyreams/tcc-os/issues/45) | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04, NFR-PRV-09 | TCC-050, Q8 |
 | [TCC-065](https://github.com/guyreams/tcc-os/issues/46) | Scholarship and fee-waiver memberships | P1 | S | FR-MEM-12 | TCC-061 |
 
 ### E7: Payments
@@ -189,14 +189,15 @@ Shared registration and fee handling, used by tournaments in R2 and courses in R
 | [TCC-121](https://github.com/guyreams/tcc-os/issues/77) | Tournament and section setup, created or linked in CaissaChess | P0 | M | FR-TRN-01 | TCC-080, TCC-178 |
 | [TCC-180](https://github.com/guyreams/tcc-os/issues/118) | Tournament postings: public announcement pages and a tournaments list | P0 | M | FR-TRN-08 | TCC-100, TCC-121 |
 | [TCC-122](https://github.com/guyreams/tcc-os/issues/78) | Online tournament registration with entry fees, eligibility checks, and bye requests | P0 | L | FR-TRN-02 | TCC-102, TCC-121, TCC-179 |
-| [TCC-123](https://github.com/guyreams/tcc-os/issues/79) | Send registrations, withdrawals, and byes to CaissaChess, with a CSV fallback | P0 | M | FR-TRN-03, FR-INT-01 | TCC-122, TCC-178 |
+| [TCC-123](https://github.com/guyreams/tcc-os/issues/79) | Send registrations, withdrawals, and byes to CaissaChess, with a CSV fallback | P0 | M | FR-TRN-03, FR-INT-01, NFR-PRV-09 | TCC-122, TCC-178 |
 | [TCC-124](https://github.com/guyreams/tcc-os/issues/80) | Post pairings, standings, and final results from CaissaChess | P0 | M | FR-TRN-04, FR-TRN-09, FR-INT-01 | TCC-178, TCC-180 |
 | [TCC-125](https://github.com/guyreams/tcc-os/issues/81) | Advance entry list with name-display options for minors | P1 | S | FR-TRN-05, NFR-PRV-03 | TCC-122 |
-| [TCC-181](https://github.com/guyreams/tcc-os/issues/119) | Submit rating reports to US Chess, if CaissaChess doesn't | P2 | M | FR-INT-03 | TCC-124, TCC-176 |
+| [TCC-181](https://github.com/guyreams/tcc-os/issues/119) | Submit CaissaChess's rating-report files to US Chess, if the US Chess API allows it | P2 | M | FR-INT-03 | TCC-124, TCC-176 |
 | [TCC-182](https://github.com/guyreams/tcc-os/issues/120) | Rated results and rating changes on profiles and tournament pages | P2 | M | FR-INT-03 | TCC-124, TCC-179 |
 | [TCC-126](https://github.com/guyreams/tcc-os/issues/82) | Prize tracking | P3 | S | FR-TRN-06 | TCC-121 |
 | [TCC-183](https://github.com/guyreams/tcc-os/issues/121) | Sell US Chess memberships during tournament registration | P3 | M | FR-INT-04 | TCC-122, TCC-176 |
 | [TCC-184](https://github.com/guyreams/tcc-os/issues/122) | Submit tournaments to US Chess as Tournament Life Announcements | P3 | S | FR-TRN-10 | TCC-176, TCC-180 |
+| [TCC-199](https://github.com/guyreams/tcc-os/issues/138) | Keep CaissaChess's club member list in sync with active memberships | P2 | M | FR-INT-08 | TCC-061, TCC-178 |
 
 ### E6: Membership (continued)
 

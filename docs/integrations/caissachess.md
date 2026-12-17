@@ -1,0 +1,86 @@
+# CaissaChess integration notes
+
+What the CaissaChess API offers, how it maps to TCC-OS requirements, and the gaps we have to design around. This is the research output of TCC-120 and an input to the integration ADR (TCC-177).
+
+| | |
+|---|---|
+| Source | CaissaChess API 1.0.0, OpenAPI 3.1 document, provided by the club on 2026-12-16 |
+| Docs | https://caissachess.net/docs/api (opens in a browser only; automated requests get a bot check) |
+| Base URL | `https://caissachess.net` |
+| Spec file | Not stored in this repository, since it's CaissaChess's material. Ask a maintainer for a copy. |
+
+## Summary
+
+- A JSON REST API with 59 paths: versioned endpoints under `/api/v1`, plus a few public endpoints under `/live-api`.
+- It covers everything R2 needs: tournaments, sections, registrations, byes and withdrawals, pairings, standings, prizes, rating-report files, and player lookups.
+- Three gaps shape our design: **no webhooks** (we poll), **no sandbox** (we need a test account or throwaway tournaments), and **no idempotency keys** (we must avoid duplicate registrations ourselves).
+
+## Authentication and limits
+
+- **Tokens.** Requests send `Authorization: Bearer cc_live_…`. Tokens are created on CaissaChess's Developer API page.
+  - A *personal* token acts as the person who created it.
+  - An *account* token acts for the whole account and keeps working when staff change. **TCC-OS should use an account token** (`NFR-OPS-09`).
+  - A token reaches only the tournaments its account can reach in the app.
+- **Scopes.** `read`; `write` (create, update, check-in); `results` (pairings and results); `admin` (deletes). **TCC-OS needs `read` and `write` only.** TDs pair and enter results in CaissaChess itself.
+- **Rate limit.** 120 requests per minute per token; HTTP 429 beyond that.
+- **Pagination.** List endpoints return `next_cursor`; pass it back as `cursor`.
+- **User-Agent.** CaissaChess's bot protection rejects Python's default `Python-urllib` User-Agent with a 403. Always send an explicit one, for example `TCC-OS/1.0`.
+- **Errors.** 401 missing or invalid token, 403 insufficient scope, 404 not found or no access, 422 validation failed, 429 rate limited. Error bodies look like `{ "error": { … } }`.
+
+## How the API covers our requirements
+
+| Need | Requirements | Endpoints | Notes |
+|---|---|---|---|
+| Create a tournament | `FR-TRN-01`, `FR-INT-01` | `POST /api/v1/tournaments`, `PATCH /api/v1/tournaments/{id}`, `POST /api/v1/tournaments/{id}/clone` | Fields include dates, location, number of rounds, rating type (standard, quick, blitz), registration deadline, chief and assistant TD, round times, player limit, US Chess affiliate ID, `publish_to_live`, `allow_unpaid_entry`, and `force_uscf_required`. There are **no entry-fee fields**, so fees stay in TCC-OS. `clone` suits recurring events. |
+| Link an existing tournament | `FR-TRN-01` | `GET /api/v1/tournaments` (`updated_since`, `site_id`) | Lists the account's own and shared tournaments. Store the CaissaChess ID on our tournament. |
+| Sections | `FR-TRN-01` | `POST /api/v1/tournaments/{id}/sections`, `PATCH` and `DELETE /api/v1/sections/{id}` | Name, maximum rating, time control, number of rounds, pairing rules (US Chess or FIDE), FIDE-rated flags, player limit. **Only an upper rating limit**: minimum-rating, age, and grade rules are checked in TCC-OS (`FR-TRN-02`). |
+| Send a registration | `FR-TRN-03` | `POST /api/v1/tournaments/{id}/registrations` | Section, name, US Chess ID, FIDE ID, ratings, email, school, grade, birth year, gender, amount paid, comments, notes. Send it after our payment succeeds and set `paid`. |
+| Change a registration | `FR-TRN-03` | `PATCH /api/v1/registrations/{id}` | For example, a section change. |
+| Byes and withdrawals | `FR-TRN-02`, `FR-TRN-03` | `POST /api/v1/tournaments/{id}/checkins` | Up to 200 items per call, each with US Chess ID, round, and status (Playing, Withdraw, Full/Half/Zero Point Bye). Items are keyed by US Chess ID; unrated players get a synthetic ID. Needs `write`. Deleting a registration needs `admin`, so **withdraw by status, not by delete**. |
+| Pairings, standings, results | `FR-TRN-04`, `FR-TRN-09` | `GET /api/v1/tournaments/{id}/pairings` (by round and section), `GET /api/v1/tournaments/{id}/standings` (with tiebreaks), public `GET /live-api/tournament/{id}` | The public endpoint needs no token for tournaments published to live, which suits round-by-round postings. |
+| Upcoming tournaments | `FR-TRN-08` | Public `GET /live-api/tournaments/{accountId}` | |
+| Prizes | `FR-TRN-06` | `GET /api/v1/tournaments/{id}/prizes` | Prize setup and calculated winners. |
+| Rating-report files | `FR-INT-03` | `GET /api/v1/tournaments/{id}/exports/{kind}`, kinds `uscf`, `swisssys`, `swisssys-players`, `fide-trf`, `pgn`, `players-csv` | Returns file contents in JSON. **There's no endpoint to submit to US Chess**; submission goes through US Chess (TCC-176). |
+| Player lookup | `FR-INT-02`, `FR-MEM-13` | `GET /api/v1/players?uscf_id=…&name=…`, `POST /api/v1/tournaments/{id}/ratings/refresh` | Looks up rated players by US Chess ID or name. The response fields aren't documented: one read-only call will show whether it includes US Chess membership expiry, or whether we also need the US Chess API for that. |
+| Club member list | `FR-INT-08` | `GET` and `POST /api/v1/club-members`, `DELETE /api/v1/club-members/{id}` | Name, email, US Chess ID, expiry date, email opt-in, emergency contact. There's no update endpoint: a change is a delete followed by an add. |
+| Round notifications | `FR-COM-06` (overlap) | `POST /api/v1/tournaments/{id}/notify` | CaissaChess can email or text players their pairings, results, or standings for a round. Decide in TCC-177 whether TCC-OS or CaissaChess sends these. |
+
+The API also covers teams, tours (grand prix series), forced byes, re-entries, extra games, documents, sharing tournaments between accounts, and advanced pairing workflows. TCC-OS doesn't need these for now.
+
+## Gaps and how we handle them
+
+| Gap | Effect | Approach (to confirm in TCC-177) |
+|---|---|---|
+| No webhooks | We can't be told when something changes. | Poll. Check the tournament list with `updated_since`, and during an event fetch pairings and standings every few minutes. Even a busy weekend stays far below 120 requests per minute. |
+| No idempotency keys | Retrying a timed-out create could register a player twice. | Store CaissaChess's registration ID as soon as we get it. Before retrying a create, list the section's registrations and match on a TCC-OS reference we put in the registration's `notes`. |
+| No sandbox | Tests could touch real tournaments (`FR-INT-07`). | Ask CaissaChess for a separate test account. Until then, use test tournaments with `publish_to_live` and `include_in_reports` off, delete them afterwards, and never test against real tournaments. |
+| Responses aren't described (generic objects) | We can't generate types from the spec. | Record real responses from test tournaments, with synthetic players, as test fixtures, and write our own types. |
+| Registrations carry minors' data (school, grade, birth year, email) | Personal data leaves TCC-OS. | Send only the fields the TD needs, and name CaissaChess in the privacy policy (`NFR-PRV-09`). |
+
+## Proposed split of responsibilities
+
+To confirm with the TDs, and to record in ADR TCC-177:
+
+| Step | System |
+|---|---|
+| Tournament announcement, registration, entry fees, eligibility checks | TCC-OS |
+| Entry list | CaissaChess, filled by TCC-OS |
+| Tournament-day check-in, byes, pairings, results, tiebreaks, prizes | CaissaChess |
+| Posting pairings, standings, and results on the club site | TCC-OS, reading from CaissaChess |
+| Rating-report files | CaissaChess |
+| Submitting the event to US Chess | The TD through US Chess, or the US Chess API if it allows (TCC-176) |
+
+To avoid two entry lists, turn off CaissaChess's own online registration (`use_online_registration: false`) for tournaments that register through TCC-OS.
+
+## Token handling
+
+- Use an **account** token with only the **`read` and `write`** scopes.
+- Local development: put it in the git-ignored `.env` file as `CAISSACHESS_API_TOKEN`. Deployed environments: GCP Secret Manager.
+- Never paste it into chat, issues, pull requests, logs, or screenshots. If it's exposed, revoke it on CaissaChess's Developer API page and create a new one.
+
+## Still to confirm
+
+1. Is the club's token an account token, and which scopes does it have? `GET /api/v1/me` returns both.
+2. Can CaissaChess provide a separate test account?
+3. What does `GET /api/v1/players` return? In particular, does it include US Chess membership expiry?
+4. Do the TDs agree to the split above, including turning off CaissaChess's own registration?
