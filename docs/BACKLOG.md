@@ -24,7 +24,7 @@ Last updated: 2026-12-16
 
 ## Releases
 
-The order follows the club's priorities as of 2026-12-16. The board may reorder releases after R1.
+The order follows the club's priorities as of 2026-12-16. The board may reorder releases after R1. Items under **Future** are potential features that aren't scheduled; they stay P3 until the club moves them into a release.
 
 | Release | Goal | Done when |
 |---|---|---|
@@ -34,6 +34,7 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | **R3: Courses** | Course registration, check-in, and fees | Families register and pay for courses online; coaches check students in from a phone; volunteer clearances are tracked. |
 | **R4: Communications and website** | Messaging members, and the new public website | Staff message members and groups; articles and photos are published with consent checks; www.temeculachess.com points to TCC-OS. |
 | **R5: Donations, volunteers, and operations** | Fundraising, the Treasurer's reporting, and club operations | Online donations with compliant acknowledgments; finance reports and accounting export; volunteer shifts; equipment and documents tracked. |
+| **Future: Potential features** | Ideas the club may build later, tracked as issues but not scheduled | The club moves an item into a release. |
 
 ---
 
@@ -304,6 +305,25 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 | [TCC-171](https://github.com/guyreams/tcc-os/issues/109) | Equipment check-out and check-in | P3 | M | FR-INV-02 | TCC-170 |
 | [TCC-172](https://github.com/guyreams/tcc-os/issues/110) | Document library with role-based access | P3 | M | FR-GOV-01 | TCC-041 |
 | [TCC-173](https://github.com/guyreams/tcc-os/issues/111) | Board roster and terms | P3 | S | FR-GOV-02 | — |
+
+---
+
+## Future: Potential features
+
+Not an immediate requirement. These items are on the board so they can be discussed and estimated, but none are scheduled.
+
+### E19: TD console
+
+Lets TDs run tournaments entirely from TCC-OS, using CaissaChess's pairing engine through its API, instead of switching to a separate tool. See the [integration notes](integrations/caissachess.md#future-a-td-console-in-tcc-os).
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
+| [TCC-200](https://github.com/guyreams/tcc-os/issues/139) | Research: how TDs run tournament day in CaissaChess, and what a TD console must cover | P3 | S | FR-TRN-11 | Q26 |
+| [TCC-201](https://github.com/guyreams/tcc-os/issues/140) | ADR: TD console design (token scope, crediting actions to TDs, edits made directly in CaissaChess, venue connectivity) | P3 | S | FR-INT-09, NFR-SEC-08 | TCC-177, TCC-200 |
+| [TCC-202](https://github.com/guyreams/tcc-os/issues/141) | TD console: tournament dashboard with check-in, late entries, byes, and withdrawals | P3 | L | FR-TRN-11 | TCC-123, TCC-201 |
+| [TCC-203](https://github.com/guyreams/tcc-os/issues/142) | Pair rounds with CaissaChess's engine: preview, adjust, confirm, and roll back | P3 | L | FR-TRN-12, FR-INT-09 | TCC-202 |
+| [TCC-204](https://github.com/guyreams/tcc-os/issues/143) | Enter and correct results; standings with tiebreaks | P3 | M | FR-TRN-13 | TCC-203 |
+| [TCC-205](https://github.com/guyreams/tcc-os/issues/144) | Prizes, round notifications, and rating-report files from the TD console | P3 | M | FR-TRN-14 | TCC-204 |
 
 ---
 

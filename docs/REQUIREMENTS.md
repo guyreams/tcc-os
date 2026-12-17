@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.5 |
+| Version | 0.6 |
 | Last updated | 2026-12-16 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
@@ -62,7 +62,7 @@ Propose changes by pull request with a short explanation. Requirement IDs are ne
 ### 2.2 Non-goals
 
 - An online chess-playing platform. Members already use existing sites for that.
-- A tournament pairing engine. TDs pair in CaissaChess, and TCC-OS exchanges data with it through its API.
+- A tournament pairing engine. TDs pair in CaissaChess, and TCC-OS exchanges data with it through its API. A possible future TD console (`FR-TRN-11` to `FR-TRN-14`) would drive CaissaChess's pairing engine from inside TCC-OS, but wouldn't replace it.
 - A full double-entry accounting system. TCC-OS exports to the Treasurer's accounting software.
 - Native mobile apps. The web app must work well on phones and tablets.
 - Submitting FIDE rating reports. US Chess rating reports go through CaissaChess or the US Chess integration (`FR-INT-03`).
@@ -81,7 +81,7 @@ A person can hold several roles; for example, a parent can also be a volunteer a
 | Junior | Member under 18 | Normally no login; managed by a guardian (see `FR-IAM-05`, `FR-IAM-06`) |
 | Volunteer | Helps run club activities | Run check-in, see rosters for assigned events, sign up for shifts |
 | Coach | Teaches courses | View course rosters, check students in, message course families, record progress |
-| Tournament Director (TD) | Certified official running a tournament | Set up tournaments, manage registrations, publish postings and results; pair in CaissaChess |
+| Tournament Director (TD) | Certified official running a tournament | Set up tournaments, manage registrations, publish postings and results; pair in CaissaChess, or in future from the TD console in TCC-OS |
 | Content editor | Staff member who maintains the website | Write and publish articles, upload photos, edit website pages |
 | Treasurer | Club officer responsible for finances | Payments, refunds, reconciliation, donor acknowledgments, financial reports |
 | Board member | Elected director or officer | Dashboards and reports, policy and document management |
@@ -100,7 +100,7 @@ A person can hold several roles; for example, a parent can also be a volunteer a
 | Administration (ADM) | Staff admin area, settings, data export, audit log viewer | R1 |
 | Communications (COM) | Transactional email, messaging members and groups, announcements | R1 (transactional), R4 (messaging) |
 | Finance and reporting (FIN) | Dashboards, exports, income reports, accounting export | R1 (basic), R5 (finance) |
-| Tournaments (TRN) | Setup, registration and fees, postings, pairings, results | R2 |
+| Tournaments (TRN) | Setup, registration and fees, postings, pairings, results; a TD console later | R2 (TD console: future) |
 | Integrations (INT) | CaissaChess and US Chess | R2 |
 | Courses (EDU) | Courses, registration, check-in, fees, progress | R3 |
 | Volunteers (VOL) | Youth-protection clearances, certifications, shifts | R3 (clearances), R5 (shifts, hours) |
@@ -192,6 +192,10 @@ The **minimum viable product (R1)** is: the club can stop keeping membership in 
 | FR-TRN-08 | Tournament postings: each tournament has a public page with its announcement (dates, venue, sections, time control, rounds, entry fees, prizes, rating system, registration deadline, TD), listed on the schedule and the tournaments page. Staff publish, update, and unpublish postings. | Must |
 | FR-TRN-09 | During a tournament, each round's pairings and standings are posted from CaissaChess and are readable on a phone. | Should |
 | FR-TRN-10 | Publish the tournament to US Chess as a Tournament Life Announcement (TLA), if the US Chess API supports it (TBD). | Could |
+| FR-TRN-11 | **Future.** TD console: TDs run a tournament entirely from TCC-OS, without a separate tool. It covers check-in, late entries, byes, and withdrawals for the tournaments they're assigned to. Every action is recorded in the audit log under the TD's name. | Could |
+| FR-TRN-12 | **Future.** Pair rounds from the TD console using CaissaChess's pairing engine: preview draft pairings, adjust them (move boards, swap players, substitute, force byes), confirm them, and roll a round back. | Could |
+| FR-TRN-13 | **Future.** Enter and correct results from the TD console (including forfeits, split scores, and double-round formats), and view standings with tiebreaks. | Could |
+| FR-TRN-14 | **Future.** Calculate and publish prizes, send round notifications, and download rating-report files from the TD console. | Could |
 
 ### 5.6 Courses (EDU)
 
@@ -305,6 +309,7 @@ What TCC-OS can do with CaissaChess and US Chess depends on what their APIs allo
 | FR-INT-06 | Each kind of data has one system of record: TCC-OS for people, registrations, and payments; CaissaChess for pairings and results; US Chess for ratings and US Chess memberships. Conflicts are shown to staff, never silently overwritten. | Must |
 | FR-INT-07 | Development and testing never touch real tournaments or the club's live US Chess data. CaissaChess has no sandbox, so tests use a separate CaissaChess test account if one is available, or unpublished test tournaments that are deleted afterwards. | Should |
 | FR-INT-08 | Keep CaissaChess's club member list in step with active TCC-OS memberships (one way, from TCC-OS), so TDs can see who is a club member. | Should |
+| FR-INT-09 | If TCC-OS changes pairings or results (`FR-TRN-12`, `FR-TRN-13`), it first re-reads the current state from CaissaChess, and stops with a clear message if the data changed in CaissaChess in the meantime. | Could |
 
 ---
 
@@ -565,6 +570,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q23 | What do "tournament postings" include: public announcements on the club site, US Chess TLAs, round-by-round pairings and standings, final results, or all of these? | TDs |
 | Q24 | How are courses structured and priced today: weekly sessions over a term, drop-ins, camps? Per-course or per-session prices, sibling discounts? What is the refund policy, and who checks students in? | Coaches, Board |
 | Q25 | What does "messaging" need to cover: email only, or also SMS and in-app messages? Should members be able to reply to staff? | Board |
+| Q26 | Would the TDs run tournaments from a TD console in TCC-OS instead of CaissaChess's own screens? What must it cover before they'd switch? Should CaissaChess record actions under each TD's personal token, or only under the club's account token, with TCC-OS's audit log naming the TD? | TDs |
 
 ---
 
@@ -606,3 +612,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.3 | 2026-12-16 | Club input: CaissaChess and US Chess integrations (new §5.15), content and public website replacing www.temeculachess.com (new §5.14), tournaments and courses rewritten, member messaging, staff admin area. Releases reordered: tournaments (R2), courses (R3), communications and website (R4), then donations, volunteers, and operations (R5). New open questions Q20–Q25. |
 | 0.4 | 2026-12-16 | CaissaChess API reviewed ([integration notes](integrations/caissachess.md)): `FR-INT-02`, `FR-INT-03`, and `FR-INT-07` updated to match it; new `FR-INT-08` (club member list sync) and `NFR-PRV-09` (third parties named in the privacy policy). Q21 partly answered. |
 | 0.5 | 2026-12-16 | Verified with the club's CaissaChess token: its player lookup returns ratings and US Chess membership expiry, so `FR-INT-02` relies on CaissaChess and R2 no longer depends on US Chess API access. Q21 and Q22 updated. |
+| 0.6 | 2026-12-16 | Future TD console added as potential, unscheduled requirements (`FR-TRN-11` to `FR-TRN-14`, `FR-INT-09`), with open question Q26. |
