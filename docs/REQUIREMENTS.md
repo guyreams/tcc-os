@@ -66,6 +66,7 @@ Propose changes by pull request with a short explanation. Requirement IDs are ne
 - A tournament pairing engine. TDs pair in CaissaChess, and TCC-OS exchanges data with it through its API. A possible future TD console (`FR-TRN-11` to `FR-TRN-14`) would drive CaissaChess's pairing engine from inside TCC-OS, but wouldn't replace it.
 - A full double-entry accounting system. TCC-OS exports to the Treasurer's accounting software.
 - Native mobile apps. The web app must work well on phones and tablets.
+- Submitting FIDE rating reports. CaissaChess can't submit them, and the FIDE TD for a FIDE-rated event uses their own process (`FR-INT-10`).
 
 ---
 
@@ -112,7 +113,7 @@ A person can hold several roles; for example, a parent can also be a volunteer a
 
 The releases are: **R0** Foundations, **R1** Membership MVP, **R2** Tournaments, **R2b** Games, ratings, and Kibitz, **R3** Courses, **R4** Communications and content, **R5** Donations, volunteers, and operations. See the [Backlog](BACKLOG.md#releases) for what each one delivers.
 
-The **minimum viable product (R1)** is: the club stops keeping membership in spreadsheets and stops using its Square Online site. Existing members are imported, new members join and pay online, renewals are reminded and paid online, families sign up and pay for classes online, staff set the club schedule, and volunteers check people in at club night and see who is current. www.temeculachess.com moves to TCC-OS's public site (home, schedule, classes, join, and policies), and the Square store closes once everything sold there has a new home. The club agreed that the first version must present the website and settle who is signed up for which class, and decided on 2026-12-17 to stop using Square in R1.
+The **minimum viable product (R1)** is: the club stops keeping membership in spreadsheets and stops using its Square Online site. Existing members are imported, new members join and pay online, renewals are reminded and paid online (monthly with a saved card, if the member chooses), families sign up and pay for classes online, staff set the club schedule, and volunteers check people in at club night and see who is current. www.temeculachess.com moves to TCC-OS's public site (home, schedule, classes, join, and policies), and the Square store closes once everything sold there has a new home. Until R2 and R5, tournament entries are taken as paid event sign-ups in TCC-OS, and donations and sponsorships through a Stripe payment link. The club agreed that the first version must present the website and settle who is signed up for which class, and decided on 2026-12-17 to stop using Square in R1.
 
 ---
 
@@ -165,7 +166,7 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | FR-PAY-06 | The Treasurer can issue full or partial refunds; refunds are sent to the processor and recorded in the audit log. | Should |
 | FR-PAY-07 | Administrators can create discount codes with limits (amount or percent, dates, number of uses, applicable items). | Should |
 | FR-PAY-08 | Reconcile processor payouts against recorded payments, including processing fees. | Should |
-| FR-PAY-09 | Support recurring payments, such as monthly membership or monthly donations. | Could |
+| FR-PAY-09 | Support recurring payments, such as monthly membership or monthly donations, with the card saved at the processor (never in TCC-OS). | Should |
 
 ### 5.4 Events and attendance (EVT)
 
@@ -320,7 +321,7 @@ What TCC-OS can do with CaissaChess and US Chess depends on what their APIs allo
 | FR-INT-07 | Development and testing never touch real tournaments or the club's live US Chess data. CaissaChess has no sandbox, so tests use a separate CaissaChess test account if one is available, or unpublished test tournaments that are deleted afterwards. | Should |
 | FR-INT-08 | Keep CaissaChess's club member list in step with active TCC-OS memberships (one way, from TCC-OS), so TDs can see who is a club member. | Should |
 | FR-INT-09 | If TCC-OS changes pairings or results (`FR-TRN-12`, `FR-TRN-13`), it first re-reads the current state from CaissaChess, and stops with a clear message if the data changed in CaissaChess in the meantime. | Could |
-| FR-INT-10 | FIDE-rated events: produce or pass on the FIDE rating report for events the club runs as FIDE-rated (Q5), reusing what CaissaChess exports, once `FR-INT-03` works. | Could |
+| FR-INT-10 | Produce or submit FIDE rating reports for FIDE-rated events. CaissaChess can't submit them, and the event's FIDE TD uses their own process. | Won't (for now) |
 
 ### 5.16 Games and ratings (GAM)
 
@@ -577,7 +578,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q2 | Which membership types and prices exist today? Are terms calendar-year or a rolling 12 months? Are there family memberships? | Board, Treasurer |
 | Q3 | Is the club a 501(c)(3)? **Answered: yes.** This determines whether donations are tax-deductible and the wording of acknowledgments. | Treasurer |
 | Q4 | Which payment methods does the club accept today? Is there an existing merchant account or processor preference? **Partly answered: the club sells through Square today; TCC-OS will use Stripe, and the club stops using Square in R1 (decided 2026-12-17).** Does CaissaChess take entry fees today, and through which processor? | Treasurer, TDs |
-| Q5 | Which pairing software do the TDs use? **Answered: CaissaChess.** Does the club also run FIDE-rated events? | TDs |
+| Q5 | Which pairing software do the TDs use? **Answered: CaissaChess.** Does the club also run FIDE-rated events? **Answered: the FIDE TD for a FIDE-rated event submits its rating report through their own process, not through CaissaChess or TCC-OS** (2026-12-17). | TDs |
 | Q6 | Which courses, camps, and school programs run today, and roughly how many juniors take part? Any school partnerships? | Board, coaches |
 | Q7 | Which adults need background checks or SafeSport training? Who performs the checks, and how often must they be renewed? | Board |
 | Q8 | Which waivers and policies are in use (liability, code of conduct, photo consent)? Who approves their text? | Board |
@@ -599,7 +600,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q24 | How are courses structured and priced today: weekly sessions over a term, drop-ins, camps? Per-course or per-session prices, sibling discounts? What is the refund policy, and who checks students in? | Coaches, Board |
 | Q25 | What does "messaging" need to cover: email only, or also SMS and in-app messages? Should members be able to reply to staff? | Board |
 | Q26 | Would the TDs run tournaments from a TD console in TCC-OS instead of CaissaChess's own screens? What must it cover before they'd switch? Should CaissaChess record actions under each TD's personal token, or only under the club's account token, with TCC-OS's audit log naming the TD? | TDs |
-| Q27 | Payments: which processor, and must stored cards and monthly charges be in R1? **Processor answered: Stripe** (decided 2026-12-17; see Q4). Still open: on the planning call, stored cards and monthly charges were described as the bar for the payment system, but `FR-PAY-09` is a Could. | Board, Treasurer |
+| Q27 | Payments: which processor, and must stored cards and monthly charges be in R1? **Answered: Stripe, and saved cards with monthly charges are in R1** (decided 2026-12-17; `FR-PAY-09`, see Q4). | Board, Treasurer |
 | Q28 | The current site sells physical goods (sets, books) and fundraiser items (Krispy Kreme). The club stops using Square in R1: should TCC-OS sell these, or does the club stop selling them online? | Board |
 | Q29 | Does the club run school programs, or field teams in leagues or scholastic team events? Other clubs' sites treat both as core features. | Board, coaches |
 | Q30 | Kibitz: is file exchange (`FR-GAM-03`, `FR-GAM-04`) enough, or should Kibitz run on a server for members (`FR-GAM-05`)? See the [integration notes](integrations/kibitz.md). | Kibitz maintainer, Board |
@@ -649,4 +650,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.4 | 2026-12-16 | CaissaChess API reviewed ([integration notes](integrations/caissachess.md)): `FR-INT-02`, `FR-INT-03`, and `FR-INT-07` updated to match it; new `FR-INT-08` (club member list sync) and `NFR-PRV-09` (third parties named in the privacy policy). Q21 partly answered. |
 | 0.5 | 2026-12-16 | Verified with the club's CaissaChess token: its player lookup returns ratings and US Chess membership expiry, so `FR-INT-02` relies on CaissaChess and R2 no longer depends on US Chess API access. Q21 and Q22 updated. |
 | 0.6 | 2026-12-16 | Future TD console added as potential, unscheduled requirements (`FR-TRN-11` to `FR-TRN-14`, `FR-INT-09`), with open question Q26. |
-| 0.7 | 2026-12-17 | Review of the current site, a benchmark of other clubs' sites, and the 2026-12-16 planning call. New: first-visit path (`FR-MEM-16`), linked chess identities (`FR-MEM-15`), scholarship application (`FR-MEM-17`), audience tags and guardian check-in (`FR-EVT-11`, `FR-EVT-12`), private lessons (`FR-EDU-10`), sponsor a student (`FR-DON-07`), marketing numbers (`FR-FIN-08`), public policies and concern form (`FR-CMS-10`), FIDE reports (`FR-INT-10`, no longer a non-goal), documented API (`NFR-OPS-11`), and games, ratings, and Kibitz (new §5.16, release R2b). After review: the public site, the cutover from Square (`FR-CMS-07`), and course registration and fees move into R1, with the event registration and clearance tracking they depend on; R4 becomes Communications and content. Stripe chosen (Q4, Q27); Q3 and Q9 answered; new Q27–Q30. `FR-EDU-10` and `FR-INT-10` are Could while unscheduled. |
+| 0.7 | 2026-12-17 | Review of the current site, a benchmark of other clubs' sites, and the 2026-12-16 planning call. New: first-visit path (`FR-MEM-16`), linked chess identities (`FR-MEM-15`), scholarship application (`FR-MEM-17`), audience tags and guardian check-in (`FR-EVT-11`, `FR-EVT-12`), private lessons (`FR-EDU-10`), sponsor a student (`FR-DON-07`), marketing numbers (`FR-FIN-08`), public policies and concern form (`FR-CMS-10`), FIDE reports (`FR-INT-10`, Won't: the FIDE TD submits them), documented API (`NFR-OPS-11`), and games, ratings, and Kibitz (new §5.16, release R2b). After review: the public site, the cutover from Square (`FR-CMS-07`), and course registration and fees move into R1, with the event registration and clearance tracking they depend on; R4 becomes Communications and content. Stripe chosen, with saved cards and monthly charges in R1 (`FR-PAY-09` now Should); until R2 and R5, tournament entries are paid event sign-ups and donations use a Stripe payment link. Q3, Q5, Q9, and Q27 answered; new Q27–Q30. `FR-EDU-10` is Could while unscheduled. |
