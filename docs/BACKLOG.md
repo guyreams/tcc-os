@@ -182,10 +182,10 @@ Shared registration and fee handling, used by tournaments in R2 and courses in R
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
 | [TCC-120](https://github.com/guyreams/tcc-os/issues/76) | Research: CaissaChess API documentation, test access, and supported operations | P0 | S | FR-INT-01 | Q21 |
-| [TCC-176](https://github.com/guyreams/tcc-os/issues/114) | Research: US Chess API documentation, API key, terms of use, and test access | P0 | S | FR-INT-02, FR-INT-03 | Q22 |
-| [TCC-177](https://github.com/guyreams/tcc-os/issues/115) | ADR: integration design for CaissaChess and US Chess (systems of record, sync, retries, credentials) | P0 | S | FR-INT-05, FR-INT-06, FR-INT-07, NFR-SEC-08 | TCC-120, TCC-176 |
+| [TCC-176](https://github.com/guyreams/tcc-os/issues/114) | Research: US Chess API documentation, API key, terms of use, and test access | P1 | S | FR-INT-03, FR-VOL-04 | Q22 |
+| [TCC-177](https://github.com/guyreams/tcc-os/issues/115) | ADR: integration design for CaissaChess and US Chess (systems of record, sync, retries, credentials) | P0 | S | FR-INT-05, FR-INT-06, FR-INT-07, NFR-SEC-08 | TCC-120 |
 | [TCC-178](https://github.com/guyreams/tcc-os/issues/116) | CaissaChess client: create and link tournaments, sync log, retries, and an error view for staff | P0 | L | FR-INT-01, FR-INT-05 | TCC-177 |
-| [TCC-179](https://github.com/guyreams/tcc-os/issues/117) | US Chess client: player lookup with scheduled refresh | P0 | M | FR-INT-02, FR-INT-05 | TCC-177 |
+| [TCC-179](https://github.com/guyreams/tcc-os/issues/117) | Player lookup through CaissaChess (US Chess ID, ratings, membership expiry), with scheduled refresh | P0 | M | FR-INT-02, FR-INT-05 | TCC-177, TCC-178 |
 | [TCC-121](https://github.com/guyreams/tcc-os/issues/77) | Tournament and section setup, created or linked in CaissaChess | P0 | M | FR-TRN-01 | TCC-080, TCC-178 |
 | [TCC-180](https://github.com/guyreams/tcc-os/issues/118) | Tournament postings: public announcement pages and a tournaments list | P0 | M | FR-TRN-08 | TCC-100, TCC-121 |
 | [TCC-122](https://github.com/guyreams/tcc-os/issues/78) | Online tournament registration with entry fees, eligibility checks, and bye requests | P0 | L | FR-TRN-02 | TCC-102, TCC-121, TCC-179 |
@@ -231,7 +231,7 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 |---|---|---|---|---|---|
 | [TCC-130](https://github.com/guyreams/tcc-os/issues/83) | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
 | [TCC-131](https://github.com/guyreams/tcc-os/issues/84) | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
-| [TCC-133](https://github.com/guyreams/tcc-os/issues/86) | TD and coaching certification tracking | P1 | S | FR-VOL-04 | TCC-130, TCC-179 |
+| [TCC-133](https://github.com/guyreams/tcc-os/issues/86) | TD and coaching certification tracking | P1 | S | FR-VOL-04 | TCC-130, TCC-176 |
 
 ---
 

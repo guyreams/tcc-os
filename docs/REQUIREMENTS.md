@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.4 |
+| Version | 0.5 |
 | Last updated | 2026-12-16 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
@@ -298,7 +298,7 @@ What TCC-OS can do with CaissaChess and US Chess depends on what their APIs allo
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-INT-01 | CaissaChess: through its REST API, create or link tournaments and sections; send registrations, withdrawals, and byes; and read pairings, standings, and final results. | Must |
-| FR-INT-02 | Look up a player by US Chess ID (and by name, where allowed) to get their name, ratings, US Chess membership expiry, and TD certification, and refresh this data on a schedule. Use CaissaChess's player lookup for what it provides, and the US Chess API for the rest. | Must |
+| FR-INT-02 | Look up a player by US Chess ID or name to get their name, ratings, and US Chess membership expiry, and refresh this data on a schedule. CaissaChess's player lookup provides all of these. TD certification comes from the US Chess API (`FR-VOL-04`). | Must |
 | FR-INT-03 | US Chess: take the rating-report files CaissaChess produces and submit them through the US Chess API, if it allows this; read back rated results and rating changes after an event is rated. Otherwise TDs keep submitting through US Chess. | Should |
 | FR-INT-04 | US Chess: sell new and renewed US Chess memberships during tournament registration, as a US Chess affiliate, and pass them to US Chess. | Could |
 | FR-INT-05 | Integrations are reliable. Calls are retried safely (idempotently), every sync is logged, staff can see each tournament's sync status and errors and retry them, and an integration failure never loses a paid registration. | Must |
@@ -560,8 +560,8 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q18 | Is there a permitted way to look up US Chess ratings and membership status? **Answered: US Chess has an API for its TD interface.** See Q22. | TDs |
 | Q19 | Should this repository move to a GitHub organization owned by the club, in line with `NFR-OPS-09`? | Maintainer, Board |
 | Q20 | Where is www.temeculachess.com hosted, and who controls the domain and its DNS? Which pages, articles, and photos should move to the new site? | Board |
-| Q21 | CaissaChess API: what can it do, how does the club get credentials and test access, and which steps (registration, check-in) stay in CaissaChess? **Partly answered:** the API is documented in the [integration notes](integrations/caissachess.md). Still open: whether the club's token is an account token with `read` and `write` scopes, whether CaissaChess can provide a test account, and whether the TDs agree to the proposed split of responsibilities. | TDs |
-| Q22 | US Chess API: where is the documentation, how does an affiliate or TD get an API key, what are the terms of use, and is there a test environment? Which operations does it support (player lookup, rating report submission, membership sales, TLA submission)? | TDs |
+| Q21 | CaissaChess API: what can it do, how does the club get credentials and test access, and which steps (registration, check-in) stay in CaissaChess? **Partly answered:** the API is documented in the [integration notes](integrations/caissachess.md). The club has an account token (it has more scopes than TCC-OS needs; create a `read` and `write` token before deployment). Still open: whether CaissaChess can provide a test account, and whether the TDs agree to the proposed split of responsibilities. | TDs |
+| Q22 | US Chess API: where is the documentation, how does an affiliate or TD get an API key, what are the terms of use, and is there a test environment? Which operations does it support (TD certification lookup, rating report submission, rated results, membership sales, TLA submission)? Player ratings and membership expiry already come from CaissaChess. | TDs |
 | Q23 | What do "tournament postings" include: public announcements on the club site, US Chess TLAs, round-by-round pairings and standings, final results, or all of these? | TDs |
 | Q24 | How are courses structured and priced today: weekly sessions over a term, drop-ins, camps? Per-course or per-session prices, sibling discounts? What is the refund policy, and who checks students in? | Coaches, Board |
 | Q25 | What does "messaging" need to cover: email only, or also SMS and in-app messages? Should members be able to reply to staff? | Board |
@@ -605,3 +605,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.2 | 2026-12-16 | Q16 answered: the repository uses the MIT license. |
 | 0.3 | 2026-12-16 | Club input: CaissaChess and US Chess integrations (new §5.15), content and public website replacing www.temeculachess.com (new §5.14), tournaments and courses rewritten, member messaging, staff admin area. Releases reordered: tournaments (R2), courses (R3), communications and website (R4), then donations, volunteers, and operations (R5). New open questions Q20–Q25. |
 | 0.4 | 2026-12-16 | CaissaChess API reviewed ([integration notes](integrations/caissachess.md)): `FR-INT-02`, `FR-INT-03`, and `FR-INT-07` updated to match it; new `FR-INT-08` (club member list sync) and `NFR-PRV-09` (third parties named in the privacy policy). Q21 partly answered. |
+| 0.5 | 2026-12-16 | Verified with the club's CaissaChess token: its player lookup returns ratings and US Chess membership expiry, so `FR-INT-02` relies on CaissaChess and R2 no longer depends on US Chess API access. Q21 and Q22 updated. |

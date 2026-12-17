@@ -41,7 +41,7 @@ What the CaissaChess API offers, how it maps to TCC-OS requirements, and the gap
 | Upcoming tournaments | `FR-TRN-08` | Public `GET /live-api/tournaments/{accountId}` | |
 | Prizes | `FR-TRN-06` | `GET /api/v1/tournaments/{id}/prizes` | Prize setup and calculated winners. |
 | Rating-report files | `FR-INT-03` | `GET /api/v1/tournaments/{id}/exports/{kind}`, kinds `uscf`, `swisssys`, `swisssys-players`, `fide-trf`, `pgn`, `players-csv` | Returns file contents in JSON. **There's no endpoint to submit to US Chess**; submission goes through US Chess (TCC-176). |
-| Player lookup | `FR-INT-02`, `FR-MEM-13` | `GET /api/v1/players?uscf_id=…&name=…`, `POST /api/v1/tournaments/{id}/ratings/refresh` | Looks up rated players by US Chess ID or name. The response fields aren't documented: one read-only call will show whether it includes US Chess membership expiry, or whether we also need the US Chess API for that. |
+| Player lookup | `FR-INT-02`, `FR-MEM-13` | `GET /api/v1/players?uscf_id=…&name=…`, `POST /api/v1/tournaments/{id}/ratings/refresh` | Looks up rated players by US Chess ID or name. Verified on 2026-12-16: returns US Chess ID, name, state, standard, quick, and blitz ratings, **US Chess membership expiry** (`expiry_date`, an ISO 8601 date-time), FIDE ID, and titles. It doesn't return TD certification. |
 | Club member list | `FR-INT-08` | `GET` and `POST /api/v1/club-members`, `DELETE /api/v1/club-members/{id}` | Name, email, US Chess ID, expiry date, email opt-in, emergency contact. There's no update endpoint: a change is a delete followed by an add. |
 | Round notifications | `FR-COM-06` (overlap) | `POST /api/v1/tournaments/{id}/notify` | CaissaChess can email or text players their pairings, results, or standings for a round. Decide in TCC-177 whether TCC-OS or CaissaChess sends these. |
 
@@ -78,9 +78,18 @@ To avoid two entry lists, turn off CaissaChess's own online registration (`use_o
 - Local development: put it in the git-ignored `.env` file as `CAISSACHESS_API_TOKEN`. Deployed environments: GCP Secret Manager.
 - Never paste it into chat, issues, pull requests, logs, or screenshots. If it's exposed, revoke it on CaissaChess's Developer API page and create a new one.
 
+## What the club's token can do
+
+Checked on 2026-12-16 with read-only calls (`GET /api/v1/me` and one player lookup):
+
+- It's an **account** token, as recommended.
+- It has **all four scopes** (`read`, `write`, `results`, `admin`). That's more than TCC-OS needs, so before TCC-OS is deployed, create a separate account token with only `read` and `write` for it (`NFR-SEC-08`).
+
+## What this means for US Chess
+
+The player lookup covers what tournament registration needs from US Chess: ratings and current membership. R2 doesn't have to wait for US Chess API access. The US Chess API (TCC-176) is still needed for TD certification (`FR-VOL-04`), submitting rating reports and reading rated results (`FR-INT-03`), selling US Chess memberships (`FR-INT-04`), and Tournament Life Announcements (`FR-TRN-10`).
+
 ## Still to confirm
 
-1. Is the club's token an account token, and which scopes does it have? `GET /api/v1/me` returns both.
-2. Can CaissaChess provide a separate test account?
-3. What does `GET /api/v1/players` return? In particular, does it include US Chess membership expiry?
-4. Do the TDs agree to the split above, including turning off CaissaChess's own registration?
+1. Can CaissaChess provide a separate test account?
+2. Do the TDs agree to the split above, including turning off CaissaChess's own registration?
