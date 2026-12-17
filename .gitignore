@@ -33,6 +33,9 @@ crash.log
 /exports/
 /data/private/
 
+# Local drop folder for third-party documents (for example, API specs)
+/inbox/
+
 # Logs
 *.log
 npm-debug.log*
