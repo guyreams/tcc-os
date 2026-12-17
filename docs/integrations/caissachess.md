@@ -21,7 +21,7 @@ What the CaissaChess API offers, how it maps to TCC-OS requirements, and the gap
   - A *personal* token acts as the person who created it.
   - An *account* token acts for the whole account and keeps working when staff change. **TCC-OS should use an account token** (`NFR-OPS-09`).
   - A token reaches only the tournaments its account can reach in the app.
-- **Scopes.** `read`; `write` (create, update, check-in); `results` (pairings and results); `admin` (deletes). **TCC-OS needs `read` and `write` only.** TDs pair and enter results in CaissaChess itself.
+- **Scopes.** `read`; `write` (create, update, check-in); `results` (pairings and results); `admin` (deletes). **TCC-OS needs `read` and `write` only.** TDs pair and enter results in CaissaChess itself. The possible future TD console would also need `results`.
 - **Rate limit.** 120 requests per minute per token; HTTP 429 beyond that.
 - **Pagination.** List endpoints return `next_cursor`; pass it back as `cursor`.
 - **User-Agent.** CaissaChess's bot protection rejects Python's default `Python-urllib` User-Agent with a 403. Always send an explicit one, for example `TCC-OS/1.0`.
@@ -72,9 +72,32 @@ To confirm with the TDs, and to record in ADR TCC-177:
 
 To avoid two entry lists, turn off CaissaChess's own online registration (`use_online_registration: false`) for tournaments that register through TCC-OS.
 
+## Future: a TD console in TCC-OS
+
+The club may later let TDs run tournaments entirely from TCC-OS (`FR-TRN-11` to `FR-TRN-14`, TCC-200 to TCC-205). This isn't scheduled. The API supports it, using CaissaChess's own pairing engine:
+
+| Task | Endpoints |
+|---|---|
+| Pair a round | `POST /api/v1/tournaments/{id}/rounds`, or the draft flow through `POST /api/v1/tournaments/{id}/actions/{action}`: `pairings-preview`, `pairings-draft-save`, `pairings-draft-confirm`, `pairings-draft-confirm-all`, `pairings-draft-cancel` |
+| Undo a round | `DELETE /api/v1/tournaments/{id}/rounds`, or the `round-rollback` action |
+| Adjust boards | `POST /api/v1/pairings/{id}/board`, `POST /api/v1/pairings/swap`, `POST /api/v1/pairings/{id}/substitute`, `DELETE /api/v1/pairings/{id}`, and the `board-add` and `starting-board-adjust` actions |
+| Byes and withdrawals | `POST /api/v1/tournaments/{id}/checkins`; `GET`, `POST`, and `DELETE` on `/api/v1/tournaments/{id}/forced-byes` |
+| Results | `POST /api/v1/pairings/{id}/result`: win, loss, draw, forfeit win or loss, or empty, with split scores and double-round patterns |
+| Standings and prizes | `GET /api/v1/tournaments/{id}/standings`, `POST /api/v1/tournaments/{id}/prizes/calculate`, `POST /api/v1/tournaments/{id}/prizes/publish` |
+| Round notifications | `POST /api/v1/tournaments/{id}/notify` |
+| Rating-report files | `GET /api/v1/tournaments/{id}/exports/{kind}` |
+
+Design points for the TD console ADR (TCC-201):
+
+- **Token scope.** The app's token would need `results` as well as `read` and `write`, but still not `admin`.
+- **Who did what.** With an account token, CaissaChess records every action as the club account, so TCC-OS's audit log must name the TD. The alternative is for each TD to connect their own personal token: CaissaChess then credits the TD, but the token stops working when they leave.
+- **Edits in two places.** TDs may still open CaissaChess directly. Re-read before every change, and never overwrite a change made there (`FR-INT-09`).
+- **Less formal endpoints.** The advanced workflow actions use the app's internal field names (camelCase) and are documented less formally, so expect them to change more often than the main endpoints.
+- **Venue internet.** Tournament day depends on the venue's internet connection, for TCC-OS and CaissaChess alike.
+
 ## Token handling
 
-- Use an **account** token with only the **`read` and `write`** scopes.
+- Use an **account** token with only the **`read` and `write`** scopes, plus `results` if the TD console is built. TCC-OS never needs `admin`.
 - Local development: put it in the git-ignored `.env` file as `CAISSACHESS_API_TOKEN`. Deployed environments: GCP Secret Manager.
 - Never paste it into chat, issues, pull requests, logs, or screenshots. If it's exposed, revoke it on CaissaChess's Developer API page and create a new one.
 
