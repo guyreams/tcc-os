@@ -21,7 +21,7 @@ The planning call described members submitting games that "go into Kibitz", with
 | TCC-OS provides | Kibitz feature that uses it | Requirement |
 |---|---|---|
 | PGN of a member's games, and of each club event, with Event, Round, Date, Elo, and FIDE ID tags | PGN import with provenance; event crosstables are built from the Round tag | `FR-GAM-03` |
-| An identity map: each member's name forms and online handles as one group | Alias groups, which merge "O'Connor, Shawn" with an online handle so profile and prep see one player | `FR-GAM-04` |
+| An identity map: each member's name forms and online handles as one group | Alias groups, which merge "Rivera, Alex" with an online handle so profile and prep see one player | `FR-GAM-04` |
 | Members' Chess.com and Lichess handles | Lichess and Chess.com account sync | `FR-MEM-15` |
 | Head-to-head and event history | Opponent prep and fingerprinting | `FR-GAM-02` |
 
