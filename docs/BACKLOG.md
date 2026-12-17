@@ -4,7 +4,7 @@ The work needed to deliver the [requirements](REQUIREMENTS.md), grouped into rel
 
 This file is the roadmap. The issues are the source of truth for details, discussion, and status, and the board for current priority and size; the values below are the plan as of the last update. To add an item, open an issue with the next free `TCC-###` ID in its title, add it to the board, and add a row here.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## How to read this backlog
 
@@ -24,15 +24,16 @@ Last updated: 2026-12-16
 
 ## Releases
 
-The order follows the club's priorities as of 2026-12-16. The board may reorder releases after R1. Items under **Future** are potential features that aren't scheduled; they stay P3 until the club moves them into a release.
+The order follows the club's priorities as of 2026-12-17. The board may reorder releases after R1. Items under **Future** are potential features that aren't scheduled; they stay P3 until the club moves them into a release.
 
 | Release | Goal | Done when |
 |---|---|---|
 | **R0: Foundations** | A secure, deployable skeleton | A user can sign in to the staging app, roles are enforced, the audit log records changes, and every merge to `main` deploys to staging automatically. |
-| **R1: Membership MVP** | Retire the membership spreadsheets and publish the club schedule | Existing members are imported; people join, pay, and renew online; staff set the schedule and work from the admin area; volunteers check people in at club night. |
+| **R1: Membership MVP** | Retire the membership spreadsheets and the Square site: memberships, class sign-up, the club schedule, and the public website run on TCC-OS | Existing members are imported; people join, pay, and renew online; families sign up and pay for classes; staff set the schedule and work from the admin area; volunteers check people in at club night; www.temeculachess.com points to TCC-OS and the Square store is closed. |
 | **R2: Tournaments** | Tournament registration, fees, postings, and results, connected to CaissaChess and US Chess | Players register and pay online with US Chess eligibility checks; registrations reach CaissaChess; postings, pairings, and results are published. |
-| **R3: Courses** | Course registration, check-in, and fees | Families register and pay for courses online; coaches check students in from a phone; volunteer clearances are tracked. |
-| **R4: Communications and website** | Messaging members, and the new public website | Staff message members and groups; articles and photos are published with consent checks; www.temeculachess.com points to TCC-OS. |
+| **R2b: Games, ratings, and Kibitz** | The club's games and each member's chess identities in one place | Members link their chess accounts and submit games; the club game database and leaderboard are live; Kibitz imports club games and identities. |
+| **R3: Courses** | The rest of courses: check-in, rosters, discounts, and refunds | Coaches check students in from a phone and see rosters with restricted medical information; sibling discounts and the refund policy apply online; TD and coaching certifications are tracked. |
+| **R4: Communications and content** | Messaging members, articles and photos, and site pages staff can edit | Staff message members and groups; articles and photos are published with consent checks; staff edit site pages without a developer. |
 | **R5: Donations, volunteers, and operations** | Fundraising, the Treasurer's reporting, and club operations | Online donations with compliant acknowledgments; finance reports and accounting export; volunteer shifts; equipment and documents tracked. |
 | **Future: Potential features** | Ideas the club may build later, tracked as issues but not scheduled | The club moves an item into a release. |
 
@@ -55,11 +56,11 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
 | [TCC-010](https://github.com/guyreams/tcc-os/issues/6) | ADR: monorepo tooling and layout | P0 | S | NFR-OPS-01 | TCC-005 |
-| [TCC-011](https://github.com/guyreams/tcc-os/issues/7) | ADR: API framework and API style | P0 | S | NFR-OPS-01 | TCC-005 |
+| [TCC-011](https://github.com/guyreams/tcc-os/issues/7) | ADR: API framework and API style | P0 | S | NFR-OPS-01, NFR-OPS-11 | TCC-005 |
 | [TCC-012](https://github.com/guyreams/tcc-os/issues/8) | ADR: web UI framework and component library | P0 | S | NFR-UX-01, NFR-UX-02 | TCC-005 |
 | [TCC-013](https://github.com/guyreams/tcc-os/issues/9) | ADR: database access, migrations, and audit capture | P0 | S | NFR-OPS-05, FR-IAM-07 | TCC-005 |
 | [TCC-014](https://github.com/guyreams/tcc-os/issues/10) | ADR: authentication, MFA, and guardian-managed accounts | P0 | M | FR-IAM-01, FR-IAM-04, FR-IAM-05 | TCC-005 |
-| [TCC-015](https://github.com/guyreams/tcc-os/issues/11) | ADR: payment processor | P1 | S | FR-PAY-01, NFR-SEC-05 | Q3, Q4 |
+| [TCC-015](https://github.com/guyreams/tcc-os/issues/11) | ADR: payment processor (Stripe) | P0 | S | FR-PAY-01, NFR-SEC-05 | TCC-005 |
 | [TCC-016](https://github.com/guyreams/tcc-os/issues/12) | ADR: email provider, and build or integrate for newsletters | P1 | S | FR-COM-01, FR-COM-03 | Q10 |
 | [TCC-017](https://github.com/guyreams/tcc-os/issues/13) | ADR: hosting topology and monthly cost estimate | P0 | S | NFR-COST-01, NFR-REL-01 | TCC-005, Q11 |
 
@@ -76,6 +77,7 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | [TCC-026](https://github.com/guyreams/tcc-os/issues/20) | Structured logging, request IDs, no personal data in logs, error-handling conventions | P0 | S | NFR-OPS-08, NFR-PRV-07 | TCC-020 |
 | [TCC-027](https://github.com/guyreams/tcc-os/issues/21) | Automated accessibility checks of key pages in CI | P1 | S | NFR-UX-01 | TCC-022 |
 | [TCC-028](https://github.com/guyreams/tcc-os/issues/22) | Externalize UI strings from the start | P1 | S | NFR-UX-04 | TCC-012 |
+| [TCC-214](https://github.com/guyreams/tcc-os/issues/147) | Publish API documentation from the first endpoint, in the format ADR TCC-011 chooses | P1 | S | NFR-OPS-11 | TCC-011, TCC-020 |
 
 ### E3: Cloud infrastructure
 
@@ -103,6 +105,8 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 
 ## R1: Membership MVP
 
+R1 also replaces the Square Online site at www.temeculachess.com (decided 2026-12-17). The public site, course sign-up and payment, and the cutover move into R1, and the club stops using Square once each product sold there has a new home (TCC-224). Until R2 and R5, tournament entries are taken as paid event sign-ups in TCC-OS, and donations and sponsorships through a Stripe payment link; the Treasurer sends acknowledgments as today. Members can pay monthly with a saved card (TCC-155). Because classes for minors open in TCC-OS in R1, youth-protection clearance tracking (TCC-131) moves to R1 too.
+
 ### E5: People and households
 
 | ID | Item | Pri | Size | Reqs | Depends |
@@ -113,7 +117,8 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | [TCC-053](https://github.com/guyreams/tcc-os/issues/38) | Self-service profile and household management | P0 | M | FR-MEM-08 | TCC-051 |
 | [TCC-054](https://github.com/guyreams/tcc-os/issues/39) | CSV import with validation, preview, and duplicate review | P0 | L | FR-MEM-10 | TCC-050, Q1 |
 | [TCC-055](https://github.com/guyreams/tcc-os/issues/40) | Duplicate detection and merge | P2 | M | FR-MEM-11 | TCC-052 |
-| [TCC-174](https://github.com/guyreams/tcc-os/issues/112) | Profile extras: photo, online chess usernames, and visibility settings | P3 | S | FR-MEM-14 | TCC-053 |
+| [TCC-212](https://github.com/guyreams/tcc-os/issues/148) | Linked chess identities on profiles (US Chess, FIDE, Chess.com, Lichess, Kibitz, other) | P1 | M | FR-MEM-15 | TCC-050 |
+| [TCC-174](https://github.com/guyreams/tcc-os/issues/112) | Profile extras: photo and visibility settings | P3 | S | FR-MEM-14 | TCC-053 |
 
 ### E6: Membership
 
@@ -125,6 +130,7 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | [TCC-063](https://github.com/guyreams/tcc-os/issues/44) | Renewal reminders and online renewal | P0 | M | FR-MEM-06 | TCC-061, TCC-090 |
 | [TCC-064](https://github.com/guyreams/tcc-os/issues/45) | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04, NFR-PRV-09 | TCC-050, Q8 |
 | [TCC-065](https://github.com/guyreams/tcc-os/issues/46) | Scholarship and fee-waiver memberships | P1 | S | FR-MEM-12 | TCC-061 |
+| [TCC-208](https://github.com/guyreams/tcc-os/issues/149) | First-visit path: free trial class booking and guest visits | P1 | M | FR-MEM-16 | TCC-080, TCC-101 |
 
 ### E7: Payments
 
@@ -135,6 +141,8 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | [TCC-072](https://github.com/guyreams/tcc-os/issues/50) | Record offline payments | P0 | S | FR-PAY-02 | TCC-071 |
 | [TCC-073](https://github.com/guyreams/tcc-os/issues/51) | Emailed receipts | P0 | S | FR-PAY-04 | TCC-070, TCC-090 |
 | [TCC-074](https://github.com/guyreams/tcc-os/issues/52) | Refunds | P1 | M | FR-PAY-06 | TCC-070 |
+| [TCC-155](https://github.com/guyreams/tcc-os/issues/99) | Recurring membership payments with saved cards | P1 | M | FR-PAY-09 | TCC-061, TCC-070 |
+| [TCC-224](https://github.com/guyreams/tcc-os/issues/150) | Retire the Square store: tournament entries as paid event sign-ups and donations by Stripe payment link until R2 and R5, then close it | P0 | S | FR-CMS-07 | TCC-102, TCC-196, Q28 |
 
 ### E8: Club schedule and check-in
 
@@ -142,10 +150,12 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 |---|---|---|---|---|---|
 | [TCC-080](https://github.com/guyreams/tcc-os/issues/53) | Club schedule: events and recurring series (admin screens) | P0 | M | FR-EVT-01, FR-EVT-02 | TCC-041 |
 | [TCC-100](https://github.com/guyreams/tcc-os/issues/66) | Public and member schedule views (calendar and list) with visibility rules | P0 | M | FR-EVT-01 | TCC-080 |
-| [TCC-105](https://github.com/guyreams/tcc-os/issues/71) | iCal feed and an embeddable schedule for the current website | P1 | S | FR-EVT-09 | TCC-100 |
+| [TCC-105](https://github.com/guyreams/tcc-os/issues/71) | iCal feed of the public schedule | P1 | S | FR-EVT-09 | TCC-100 |
 | [TCC-081](https://github.com/guyreams/tcc-os/issues/54) | Check-in screen for phones and tablets | P0 | L | FR-EVT-03, NFR-UX-02 | TCC-061, TCC-080 |
 | [TCC-082](https://github.com/guyreams/tcc-os/issues/55) | Attendance history | P0 | S | FR-EVT-04 | TCC-081 |
 | [TCC-083](https://github.com/guyreams/tcc-os/issues/56) | Drop-in fees at check-in | P1 | M | FR-EVT-05 | TCC-072, TCC-081 |
+| [TCC-209](https://github.com/guyreams/tcc-os/issues/151) | Audience tags on events and a schedule filter | P1 | S | FR-EVT-11 | TCC-080 |
+| [TCC-210](https://github.com/guyreams/tcc-os/issues/152) | Guardian check-in and sign-out by QR code or wall tablet | P1 | M | FR-EVT-12 | TCC-081 |
 
 ### E9: Admin area, email, and reports
 
@@ -162,18 +172,47 @@ The order follows the club's priorities as of 2026-12-16. The board may reorder 
 | [TCC-097](https://github.com/guyreams/tcc-os/issues/64) | Delete or anonymize a person on request | P2 | M | FR-ADM-04 | TCC-050, Q14 |
 | [TCC-098](https://github.com/guyreams/tcc-os/issues/65) | Rate limiting and bot protection on public forms | P1 | S | NFR-SEC-07 | TCC-062 |
 
----
-
-## R2: Tournaments
-
 ### E10: Event registration
 
-Shared registration and fee handling, used by tournaments in R2 and courses in R3.
+Shared registration and fee handling, used by courses in R1 and tournaments in R2.
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
 | [TCC-101](https://github.com/guyreams/tcc-os/issues/67) | Online registration with capacity and waitlist | P0 | L | FR-EVT-06 | TCC-100 |
 | [TCC-102](https://github.com/guyreams/tcc-os/issues/68) | Registration fees with member and non-member prices | P0 | M | FR-EVT-07 | TCC-070, TCC-101 |
+
+### E13: Volunteers
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
+| [TCC-130](https://github.com/guyreams/tcc-os/issues/83) | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
+| [TCC-131](https://github.com/guyreams/tcc-os/issues/84) | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
+
+### E16: Courses
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
+| [TCC-160](https://github.com/guyreams/tcc-os/issues/102) | Courses and their sessions on the club schedule | P0 | L | FR-EDU-01 | TCC-080 |
+| [TCC-185](https://github.com/guyreams/tcc-os/issues/123) | Course fees: whole-course and drop-in prices, member and non-member rates | P0 | M | FR-EDU-07 | TCC-102, TCC-160 |
+| [TCC-161](https://github.com/guyreams/tcc-os/issues/103) | Online course registration and payment, with a waitlist | P0 | M | FR-EDU-02 | TCC-101, TCC-185 |
+
+### E18: Content and website
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
+| [TCC-215](https://github.com/guyreams/tcc-os/issues/153) | Design comps: four home page directions, a pre-vote, then a club vote; workflow diagrams independent of the design | P0 | S | FR-CMS-04 | — |
+| [TCC-206](https://github.com/guyreams/tcc-os/issues/154) | Basic public site: home, schedule, classes, and join pages in the chosen design | P0 | L | FR-CMS-04 | TCC-012, TCC-100, TCC-215 |
+| [TCC-211](https://github.com/guyreams/tcc-os/issues/155) | Public policies page and private concern form | P1 | S | FR-CMS-10 | TCC-206 |
+| [TCC-196](https://github.com/guyreams/tcc-os/issues/134) | Website cutover from www.temeculachess.com: content migration, redirects, domain move | P0 | M | FR-CMS-07 | TCC-206, Q20 |
+
+---
+
+## R2: Tournaments
+
+### E10: Event registration (continued)
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
 | [TCC-103](https://github.com/guyreams/tcc-os/issues/69) | Discount codes | P1 | M | FR-PAY-07 | TCC-070 |
 | [TCC-104](https://github.com/guyreams/tcc-os/issues/70) | Notify registrants of changes and cancellations | P1 | S | FR-EVT-08 | TCC-101 |
 | [TCC-106](https://github.com/guyreams/tcc-os/issues/72) | Venues | P3 | S | FR-EVT-10 | TCC-080 |
@@ -208,17 +247,31 @@ Shared registration and fee handling, used by tournaments in R2 and courses in R
 
 ---
 
-## R3: Courses
+## R2b: Games, ratings, and Kibitz
 
-Youth-protection clearance tracking (TCC-131) must be live before courses for minors open in TCC-OS.
+### E20: Games, ratings, and Kibitz
 
-### E16: Courses
+See the [Kibitz integration notes](integrations/kibitz.md).
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| [TCC-160](https://github.com/guyreams/tcc-os/issues/102) | Courses and their sessions on the club schedule | P0 | L | FR-EDU-01 | TCC-080 |
-| [TCC-185](https://github.com/guyreams/tcc-os/issues/123) | Course fees: whole-course and drop-in prices, member and non-member rates | P0 | M | FR-EDU-07 | TCC-102, TCC-160 |
-| [TCC-161](https://github.com/guyreams/tcc-os/issues/103) | Online course registration and payment, with a waitlist | P0 | M | FR-EDU-02 | TCC-101, TCC-185 |
+| [TCC-216](https://github.com/guyreams/tcc-os/issues/156) | Game submission (PGN) linked to event, round, and opponent | P0 | M | FR-GAM-01 | TCC-124 |
+| [TCC-217](https://github.com/guyreams/tcc-os/issues/157) | Club game database: search, player and event pages, head-to-head | P0 | L | FR-GAM-02 | TCC-216 |
+| [TCC-218](https://github.com/guyreams/tcc-os/issues/158) | PGN export per member and per event with the tags Kibitz needs | P0 | S | FR-GAM-03 | TCC-217 |
+| [TCC-219](https://github.com/guyreams/tcc-os/issues/159) | Identity map export for Kibitz | P1 | S | FR-GAM-04 | TCC-212 |
+| [TCC-220](https://github.com/guyreams/tcc-os/issues/160) | Leaderboard, rating gains, most active players, honor roll | P1 | M | FR-GAM-06 | TCC-066, TCC-212 |
+| [TCC-221](https://github.com/guyreams/tcc-os/issues/161) | Challenge ladder with a monthly limit | P2 | M | FR-GAM-07 | TCC-220 |
+| [TCC-222](https://github.com/guyreams/tcc-os/issues/162) | Pull members' online games from Chess.com and Lichess, with consent | P2 | M | FR-GAM-08 | TCC-212 |
+| [TCC-223](https://github.com/guyreams/tcc-os/issues/163) | Kibitz analysis for members, run as a separate process | P3 | L | FR-GAM-05 | TCC-218, Q30 |
+
+---
+
+## R3: Courses
+
+### E16: Courses (continued)
+
+| ID | Item | Pri | Size | Reqs | Depends |
+|---|---|---|---|---|---|
 | [TCC-162](https://github.com/guyreams/tcc-os/issues/104) | Course check-in: rosters and session attendance on a phone or tablet | P0 | M | FR-EDU-03 | TCC-160 |
 | [TCC-163](https://github.com/guyreams/tcc-os/issues/105) | Restricted medical, allergy, and emergency information on rosters | P0 | S | FR-EDU-04, NFR-PRV-02 | TCC-162 |
 | [TCC-186](https://github.com/guyreams/tcc-os/issues/124) | Sibling and multi-course discounts, and course scholarships | P1 | M | FR-EDU-08 | TCC-065, TCC-185 |
@@ -226,17 +279,15 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 | [TCC-164](https://github.com/guyreams/tcc-os/issues/106) | Student progress tracking | P3 | L | FR-EDU-05 | TCC-162 |
 | [TCC-165](https://github.com/guyreams/tcc-os/issues/107) | Partner schools and organizations | P3 | M | FR-EDU-06 | — |
 
-### E13: Volunteers
+### E13: Volunteers (continued)
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| [TCC-130](https://github.com/guyreams/tcc-os/issues/83) | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
-| [TCC-131](https://github.com/guyreams/tcc-os/issues/84) | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
 | [TCC-133](https://github.com/guyreams/tcc-os/issues/86) | TD and coaching certification tracking | P1 | S | FR-VOL-04 | TCC-130, TCC-176 |
 
 ---
 
-## R4: Communications and website
+## R4: Communications and content
 
 ### E11: Communications
 
@@ -248,7 +299,7 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 | [TCC-189](https://github.com/guyreams/tcc-os/issues/127) | In-app announcements and messages | P2 | M | FR-COM-07 | TCC-110, TCC-188 |
 | [TCC-112](https://github.com/guyreams/tcc-os/issues/75) | Opt-in SMS reminders | P3 | M | FR-COM-05 | — |
 
-### E18: Content and website
+### E18: Content and website (continued)
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
@@ -256,9 +307,8 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 | [TCC-191](https://github.com/guyreams/tcc-os/issues/129) | Articles: write, schedule, and publish, public or members-only | P0 | L | FR-CMS-01, FR-CMS-05 | TCC-190 |
 | [TCC-192](https://github.com/guyreams/tcc-os/issues/130) | Photo albums: bulk upload from a phone, captions, automatic resizing, location data removed | P0 | L | FR-CMS-02, NFR-PRV-08 | TCC-190 |
 | [TCC-193](https://github.com/guyreams/tcc-os/issues/131) | Photo consent checks before publishing | P0 | M | FR-CMS-03, NFR-PRV-03 | TCC-064, TCC-192 |
-| [TCC-194](https://github.com/guyreams/tcc-os/issues/132) | Public website: home page and site pages that staff can edit | P0 | L | FR-CMS-04 | TCC-100, TCC-180, TCC-191 |
+| [TCC-194](https://github.com/guyreams/tcc-os/issues/132) | Home page and site pages that staff can edit, building on the R1 site | P0 | L | FR-CMS-04 | TCC-180, TCC-191, TCC-206 |
 | [TCC-195](https://github.com/guyreams/tcc-os/issues/133) | Search engines, social sharing, and page speed | P1 | M | FR-CMS-06, NFR-UX-05 | TCC-194 |
-| [TCC-196](https://github.com/guyreams/tcc-os/issues/134) | Website cutover from www.temeculachess.com: content migration, redirects, domain move | P0 | M | FR-CMS-07 | TCC-194, Q20 |
 | [TCC-197](https://github.com/guyreams/tcc-os/issues/135) | Contact form with spam protection | P2 | S | FR-CMS-08 | TCC-098, TCC-194 |
 | [TCC-198](https://github.com/guyreams/tcc-os/issues/136) | Member photo submissions with staff approval | P3 | M | FR-CMS-09 | TCC-193 |
 
@@ -270,7 +320,7 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| [TCC-140](https://github.com/guyreams/tcc-os/issues/88) | Online donations, one-time and recurring, with designations | P0 | L | FR-DON-01, FR-PAY-09 | TCC-070, Q3 |
+| [TCC-140](https://github.com/guyreams/tcc-os/issues/88) | Online donations, one-time and recurring, with designations | P0 | L | FR-DON-01, FR-PAY-09 | TCC-070 |
 | [TCC-141](https://github.com/guyreams/tcc-os/issues/89) | Donation acknowledgments | P0 | M | FR-DON-02 | TCC-140 |
 | [TCC-142](https://github.com/guyreams/tcc-os/issues/90) | Annual giving statements | P1 | M | FR-DON-03 | TCC-141 |
 | [TCC-143](https://github.com/guyreams/tcc-os/issues/91) | In-kind donations | P1 | S | FR-DON-04 | TCC-140 |
@@ -286,7 +336,6 @@ Youth-protection clearance tracking (TCC-131) must be live before courses for mi
 | [TCC-152](https://github.com/guyreams/tcc-os/issues/96) | Reconcile processor payouts | P1 | M | FR-PAY-08 | TCC-070 |
 | [TCC-153](https://github.com/guyreams/tcc-os/issues/97) | Program and impact reports | P1 | M | FR-FIN-05 | TCC-082 |
 | [TCC-154](https://github.com/guyreams/tcc-os/issues/98) | Automatic data retention | P1 | M | NFR-PRV-05 | TCC-097, Q14 |
-| [TCC-155](https://github.com/guyreams/tcc-os/issues/99) | Recurring membership payments | P3 | M | FR-PAY-09 | TCC-070 |
 | [TCC-156](https://github.com/guyreams/tcc-os/issues/100) | Expense reimbursement requests | P3 | L | FR-FIN-06 | — |
 | [TCC-157](https://github.com/guyreams/tcc-os/issues/101) | Year-end report pack | P3 | M | FR-FIN-07 | TCC-150 |
 
@@ -337,7 +386,11 @@ Ideas we're not planning yet. Move one into a release by pull request, with a re
 - Club online events on Lichess or Chess.com
 - Built-in pairing engine (`FR-TRN-07`, Won't for now)
 - Online board elections (`FR-GOV-03`, Won't for now)
+- FIDE rating reports (`FR-INT-10`, Won't for now: the FIDE TD submits them through their own process)
 - Native mobile apps (non-goal)
+- Camera capture of moves over the board, instead of DGT boards (an idea only)
+- One-click Meta ads for a new class or event from the admin area
+- Private lessons and coach directory (`FR-EDU-10`), scholarship application (`FR-MEM-17`), sponsor a student (`FR-DON-07`), and marketing numbers (`FR-FIN-08`): requirements added in 0.7, not yet scheduled
 
 ---
 
@@ -383,11 +436,11 @@ Questions each ADR must answer:
 | ID | Questions |
 |---|---|
 | TCC-010 | Which package manager and workspace tool? What's the folder layout? How are shared types built and consumed? |
-| TCC-011 | Which framework (for example Fastify, NestJS, Hono, or Express)? REST with OpenAPI, or typed RPC (for example tRPC)? How is input validated (for example Zod)? What shape do errors take? |
+| TCC-011 | Which framework (for example Fastify, NestJS, Hono, or Express)? REST with OpenAPI, or typed RPC (for example tRPC)? How is input validated (for example Zod)? What shape do errors take? How is the API documented so other club software, such as Kibitz, can use it (`NFR-OPS-11`)? |
 | TCC-012 | A React single-page app (for example with Vite), or a full-stack framework (for example Next.js or React Router)? Which component library, and how good is its accessibility? |
 | TCC-013 | Which data-access library (for example Prisma, Drizzle, or Kysely)? How are migrations written, reviewed, and run? How are audit events captured reliably, in the same transaction as the change? |
 | TCC-014 | A managed identity service (for example Google Identity Platform) or a library (for example Auth.js or Better Auth)? How is MFA enforced for privileged roles? How are guardian-managed minors without logins modeled? How are sessions stored? What does it cost at our scale? |
-| TCC-015 | Fees (including non-profit pricing), hosted checkout, recurring payments, refunds, webhook reliability, and payout reporting, for at least Stripe, Square, and PayPal. Does the club have an existing account? |
+| TCC-015 | The club chose Stripe (2026-12-17) and stops using Square in R1. Record why, and settle: non-profit pricing, hosted checkout, saved cards and recurring payments (needed in R1, Q27), refunds, webhook reliability, and payout reporting. |
 | TCC-016 | Which provider for transactional email? Do we build segmented announcements, or integrate a newsletter tool the club already uses? |
 | TCC-017 | One Cloud Run service or two (API and web)? Which region? Which Cloud SQL tier? Minimum instances? How do scheduled jobs run? How are the public website and photos served (for example, through Cloud CDN)? What's the estimated monthly cost for staging and for production? |
 
