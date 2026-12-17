@@ -10,6 +10,7 @@ TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will u
 |---|---|
 | [Requirements](docs/REQUIREMENTS.md) | Goals, users and roles, functional and non-functional requirements, proposed architecture, open questions |
 | [Backlog](docs/BACKLOG.md) | Releases, epics, and work items, with acceptance criteria for the first ones |
+| [Project board](https://github.com/users/guyreams/projects/1) | Status, priority, and size of every work item, one [issue](https://github.com/guyreams/tcc-os/issues) each |
 | [Contributing](CONTRIBUTING.md) | How to help, and the rules for working in a public repository |
 
 ## What it will do
@@ -40,4 +41,4 @@ This repository is public. **Never commit or post real member information, secre
 
 ## License
 
-Not chosen yet; tracked as TCC-001. Until a license is added, nobody has permission to reuse this code.
+[MIT](LICENSE).

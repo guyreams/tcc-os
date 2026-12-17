@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.1 |
+| Version | 0.2 |
 | Last updated | 2026-12-16 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
@@ -486,7 +486,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q13 | Do any families need the app in Spanish or another language? | Board |
 | Q14 | How long should records of former members, minors, and finances be kept? | Board, Treasurer |
 | Q15 | Who approves requirements and sets priorities (the product owner)? | Board |
-| Q16 | Which open-source license should this repository use? | Maintainer |
+| Q16 | Which open-source license should this repository use? **Answered: MIT.** | Maintainer |
 | Q17 | Which accounting software does the Treasurer use? | Treasurer |
 | Q18 | Is there a permitted way to look up US Chess ratings and membership status? | TDs |
 | Q19 | Should this repository move to a GitHub organization owned by the club, in line with `NFR-OPS-09`? | Maintainer, Board |
@@ -522,3 +522,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-16 | First draft for review. |
+| 0.2 | 2026-12-16 | Q16 answered: the repository uses the MIT license. |

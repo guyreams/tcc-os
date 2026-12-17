@@ -1,12 +1,14 @@
 # TCC-OS Backlog
 
-The work needed to deliver the [requirements](REQUIREMENTS.md), grouped into releases and epics. This file is the starting point. Once the team is active, items move into GitHub Issues and a GitHub Project board (TCC-004), and this file becomes the roadmap that links to them.
+The work needed to deliver the [requirements](REQUIREMENTS.md), grouped into releases and epics. Every item is a [GitHub issue](https://github.com/guyreams/tcc-os/issues), and the [project board](https://github.com/users/guyreams/projects/1) tracks status, priority, and size.
+
+This file is the roadmap. The issues are the source of truth for details, discussion, and status, and the board for current priority and size; the values below are the initial plan. To add an item, open an issue with the next free `TCC-###` ID in its title, add it to the board, and add a row here.
 
 Last updated: 2026-12-16
 
 ## How to read this backlog
 
-- **ID**: `TCC-###`. Permanent; never reused.
+- **ID**: `TCC-###`, linked to its issue. Permanent; never reused. Each release is a GitHub milestone, and each epic is an `epic:` label.
 - **Priority** is relative to the release the item is in:
   - **P0**: the release can't ship without it.
   - **P1**: should be in the release.
@@ -41,60 +43,60 @@ The board may reorder releases after R1.
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-001 | Choose an open-source license and add `LICENSE` | P0 | S | — | Q16 |
-| TCC-002 | Add `CODE_OF_CONDUCT.md`, `SECURITY.md`, and issue and pull request templates `good first issue` | P0 | S | — | — |
-| TCC-003 | Configure the repository: branch protection, Dependabot, secret scanning with push protection, CodeQL, private vulnerability reporting | P0 | S | NFR-SEC-06 | — |
-| TCC-004 | Set up labels and a GitHub Project board; move this backlog into issues | P1 | S | — | — |
-| TCC-005 | Set up ADRs: template, index, and ADR-0001 | P0 | S | NFR-OPS-04 | — |
+| [TCC-001](https://github.com/guyreams/tcc-os/issues/1) | Choose an open-source license and add `LICENSE` | P0 | S | — | Q16 |
+| [TCC-002](https://github.com/guyreams/tcc-os/issues/2) | Add `CODE_OF_CONDUCT.md`, `SECURITY.md`, and issue and pull request templates `good first issue` | P0 | S | — | — |
+| [TCC-003](https://github.com/guyreams/tcc-os/issues/3) | Configure the repository: branch protection, Dependabot, secret scanning with push protection, CodeQL, private vulnerability reporting | P0 | S | NFR-SEC-06 | — |
+| [TCC-004](https://github.com/guyreams/tcc-os/issues/4) | Set up labels and a GitHub Project board; move this backlog into issues | P1 | S | — | — |
+| [TCC-005](https://github.com/guyreams/tcc-os/issues/5) | Set up ADRs: template, index, and ADR-0001 | P0 | S | NFR-OPS-04 | — |
 
 ### E1: Architecture decisions
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-010 | ADR: monorepo tooling and layout | P0 | S | NFR-OPS-01 | TCC-005 |
-| TCC-011 | ADR: API framework and API style | P0 | S | NFR-OPS-01 | TCC-005 |
-| TCC-012 | ADR: web UI framework and component library | P0 | S | NFR-UX-01, NFR-UX-02 | TCC-005 |
-| TCC-013 | ADR: database access, migrations, and audit capture | P0 | S | NFR-OPS-05, FR-IAM-07 | TCC-005 |
-| TCC-014 | ADR: authentication, MFA, and guardian-managed accounts | P0 | M | FR-IAM-01, FR-IAM-04, FR-IAM-05 | TCC-005 |
-| TCC-015 | ADR: payment processor | P1 | S | FR-PAY-01, NFR-SEC-05 | Q3, Q4 |
-| TCC-016 | ADR: email provider, and build or integrate for newsletters | P1 | S | FR-COM-01, FR-COM-03 | Q10 |
-| TCC-017 | ADR: hosting topology and monthly cost estimate | P0 | S | NFR-COST-01, NFR-REL-01 | TCC-005, Q11 |
+| [TCC-010](https://github.com/guyreams/tcc-os/issues/6) | ADR: monorepo tooling and layout | P0 | S | NFR-OPS-01 | TCC-005 |
+| [TCC-011](https://github.com/guyreams/tcc-os/issues/7) | ADR: API framework and API style | P0 | S | NFR-OPS-01 | TCC-005 |
+| [TCC-012](https://github.com/guyreams/tcc-os/issues/8) | ADR: web UI framework and component library | P0 | S | NFR-UX-01, NFR-UX-02 | TCC-005 |
+| [TCC-013](https://github.com/guyreams/tcc-os/issues/9) | ADR: database access, migrations, and audit capture | P0 | S | NFR-OPS-05, FR-IAM-07 | TCC-005 |
+| [TCC-014](https://github.com/guyreams/tcc-os/issues/10) | ADR: authentication, MFA, and guardian-managed accounts | P0 | M | FR-IAM-01, FR-IAM-04, FR-IAM-05 | TCC-005 |
+| [TCC-015](https://github.com/guyreams/tcc-os/issues/11) | ADR: payment processor | P1 | S | FR-PAY-01, NFR-SEC-05 | Q3, Q4 |
+| [TCC-016](https://github.com/guyreams/tcc-os/issues/12) | ADR: email provider, and build or integrate for newsletters | P1 | S | FR-COM-01, FR-COM-03 | Q10 |
+| [TCC-017](https://github.com/guyreams/tcc-os/issues/13) | ADR: hosting topology and monthly cost estimate | P0 | S | NFR-COST-01, NFR-REL-01 | TCC-005, Q11 |
 
 ### E2: Engineering foundation
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-020 | Scaffold the monorepo (`apps/api`, `apps/web`, `packages/shared`) with strict TypeScript, linting, and formatting | P0 | M | NFR-OPS-01 | TCC-010, TCC-011, TCC-012 |
-| TCC-021 | Local development: Docker Compose with PostgreSQL and a mail catcher; synthetic seed data | P0 | M | NFR-OPS-03, NFR-PRV-06 | TCC-013, TCC-020 |
-| TCC-022 | Test setup: unit, database integration, and browser end-to-end tests | P0 | M | NFR-OPS-02 | TCC-020 |
-| TCC-023 | CI on pull requests: lint, type check, test, build image | P0 | S | NFR-OPS-02, NFR-SEC-06 | TCC-022, TCC-024 |
-| TCC-024 | Production Dockerfile and health endpoint | P0 | S | — | TCC-020 |
-| TCC-025 | Configuration and secrets: validated environment, `.env.example`, Secret Manager in the cloud | P0 | S | NFR-SEC-03 | TCC-020 |
-| TCC-026 | Structured logging, request IDs, no personal data in logs, error-handling conventions | P0 | S | NFR-OPS-08, NFR-PRV-07 | TCC-020 |
-| TCC-027 | Automated accessibility checks of key pages in CI | P1 | S | NFR-UX-01 | TCC-022 |
-| TCC-028 | Externalize UI strings from the start | P1 | S | NFR-UX-04 | TCC-012 |
+| [TCC-020](https://github.com/guyreams/tcc-os/issues/14) | Scaffold the monorepo (`apps/api`, `apps/web`, `packages/shared`) with strict TypeScript, linting, and formatting | P0 | M | NFR-OPS-01 | TCC-010, TCC-011, TCC-012 |
+| [TCC-021](https://github.com/guyreams/tcc-os/issues/15) | Local development: Docker Compose with PostgreSQL and a mail catcher; synthetic seed data | P0 | M | NFR-OPS-03, NFR-PRV-06 | TCC-013, TCC-020 |
+| [TCC-022](https://github.com/guyreams/tcc-os/issues/16) | Test setup: unit, database integration, and browser end-to-end tests | P0 | M | NFR-OPS-02 | TCC-020 |
+| [TCC-023](https://github.com/guyreams/tcc-os/issues/17) | CI on pull requests: lint, type check, test, build image | P0 | S | NFR-OPS-02, NFR-SEC-06 | TCC-022, TCC-024 |
+| [TCC-024](https://github.com/guyreams/tcc-os/issues/18) | Production Dockerfile and health endpoint | P0 | S | — | TCC-020 |
+| [TCC-025](https://github.com/guyreams/tcc-os/issues/19) | Configuration and secrets: validated environment, `.env.example`, Secret Manager in the cloud | P0 | S | NFR-SEC-03 | TCC-020 |
+| [TCC-026](https://github.com/guyreams/tcc-os/issues/20) | Structured logging, request IDs, no personal data in logs, error-handling conventions | P0 | S | NFR-OPS-08, NFR-PRV-07 | TCC-020 |
+| [TCC-027](https://github.com/guyreams/tcc-os/issues/21) | Automated accessibility checks of key pages in CI | P1 | S | NFR-UX-01 | TCC-022 |
+| [TCC-028](https://github.com/guyreams/tcc-os/issues/22) | Externalize UI strings from the start | P1 | S | NFR-UX-04 | TCC-012 |
 
 ### E3: Cloud infrastructure
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-030 | Create club-owned GCP staging and production projects with budget alerts | P0 | S | NFR-OPS-09, NFR-COST-01 | Q11 |
-| TCC-031 | Terraform for core infrastructure | P0 | L | NFR-OPS-06, NFR-SEC-04 | TCC-017, TCC-030 |
-| TCC-032 | Continuous deployment: staging on merge, production with approval | P0 | M | NFR-OPS-07, NFR-SEC-04 | TCC-023, TCC-031 |
-| TCC-033 | Run database migrations as part of deployment | P0 | S | NFR-OPS-05 | TCC-032 |
-| TCC-034 | Backups, a restore runbook, and the first restore test | P0 | S | NFR-REL-03 | TCC-031 |
-| TCC-035 | Monitoring: uptime checks and error alerts to maintainers | P0 | S | NFR-OPS-08, NFR-REL-02 | TCC-032 |
-| TCC-036 | Custom domain, TLS, and email domain authentication (SPF, DKIM, DMARC) | P0 | S | NFR-SEC-02 | Q9, TCC-016 |
+| [TCC-030](https://github.com/guyreams/tcc-os/issues/23) | Create club-owned GCP staging and production projects with budget alerts | P0 | S | NFR-OPS-09, NFR-COST-01 | Q11 |
+| [TCC-031](https://github.com/guyreams/tcc-os/issues/24) | Terraform for core infrastructure | P0 | L | NFR-OPS-06, NFR-SEC-04 | TCC-017, TCC-030 |
+| [TCC-032](https://github.com/guyreams/tcc-os/issues/25) | Continuous deployment: staging on merge, production with approval | P0 | M | NFR-OPS-07, NFR-SEC-04 | TCC-023, TCC-031 |
+| [TCC-033](https://github.com/guyreams/tcc-os/issues/26) | Run database migrations as part of deployment | P0 | S | NFR-OPS-05 | TCC-032 |
+| [TCC-034](https://github.com/guyreams/tcc-os/issues/27) | Backups, a restore runbook, and the first restore test | P0 | S | NFR-REL-03 | TCC-031 |
+| [TCC-035](https://github.com/guyreams/tcc-os/issues/28) | Monitoring: uptime checks and error alerts to maintainers | P0 | S | NFR-OPS-08, NFR-REL-02 | TCC-032 |
+| [TCC-036](https://github.com/guyreams/tcc-os/issues/29) | Custom domain, TLS, and email domain authentication (SPF, DKIM, DMARC) | P0 | S | NFR-SEC-02 | Q9, TCC-016 |
 
 ### E4: Identity and access
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-040 | Sign-in with Google and email | P0 | L | FR-IAM-01 | TCC-014, TCC-020 |
-| TCC-041 | Roles and permissions: default-deny enforcement and an admin screen to assign roles | P0 | M | FR-IAM-02, FR-IAM-03 | TCC-040 |
-| TCC-042 | Require MFA for privileged roles | P0 | M | FR-IAM-04 | TCC-041 |
-| TCC-043 | Append-only audit log | P0 | M | FR-IAM-07 | TCC-013 |
-| TCC-044 | Deactivate accounts and sign out all sessions | P2 | S | FR-IAM-08 | TCC-040 |
+| [TCC-040](https://github.com/guyreams/tcc-os/issues/30) | Sign-in with Google and email | P0 | L | FR-IAM-01 | TCC-014, TCC-020 |
+| [TCC-041](https://github.com/guyreams/tcc-os/issues/31) | Roles and permissions: default-deny enforcement and an admin screen to assign roles | P0 | M | FR-IAM-02, FR-IAM-03 | TCC-040 |
+| [TCC-042](https://github.com/guyreams/tcc-os/issues/32) | Require MFA for privileged roles | P0 | M | FR-IAM-04 | TCC-041 |
+| [TCC-043](https://github.com/guyreams/tcc-os/issues/33) | Append-only audit log | P0 | M | FR-IAM-07 | TCC-013 |
+| [TCC-044](https://github.com/guyreams/tcc-os/issues/34) | Deactivate accounts and sign out all sessions | P2 | S | FR-IAM-08 | TCC-040 |
 
 ---
 
@@ -104,57 +106,57 @@ The board may reorder releases after R1.
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-050 | Person, household, and guardianship data model | P0 | M | FR-MEM-01, FR-MEM-02 | TCC-013 |
-| TCC-051 | Guardian-managed minors: guardians add and manage children; no logins under 13 | P0 | M | FR-IAM-05, NFR-PRV-03 | TCC-040, TCC-050 |
-| TCC-052 | People directory for admins: search, filter, view, edit, with field visibility by role | P0 | L | FR-MEM-09, NFR-PRV-02 | TCC-041, TCC-050 |
-| TCC-053 | Self-service profile and household management | P0 | M | FR-MEM-08 | TCC-051 |
-| TCC-054 | CSV import with validation, preview, and duplicate review | P0 | L | FR-MEM-10 | TCC-050, Q1 |
-| TCC-055 | Duplicate detection and merge | P2 | M | FR-MEM-11 | TCC-052 |
+| [TCC-050](https://github.com/guyreams/tcc-os/issues/35) | Person, household, and guardianship data model | P0 | M | FR-MEM-01, FR-MEM-02 | TCC-013 |
+| [TCC-051](https://github.com/guyreams/tcc-os/issues/36) | Guardian-managed minors: guardians add and manage children; no logins under 13 | P0 | M | FR-IAM-05, NFR-PRV-03 | TCC-040, TCC-050 |
+| [TCC-052](https://github.com/guyreams/tcc-os/issues/37) | People directory for admins: search, filter, view, edit, with field visibility by role | P0 | L | FR-MEM-09, NFR-PRV-02 | TCC-041, TCC-050 |
+| [TCC-053](https://github.com/guyreams/tcc-os/issues/38) | Self-service profile and household management | P0 | M | FR-MEM-08 | TCC-051 |
+| [TCC-054](https://github.com/guyreams/tcc-os/issues/39) | CSV import with validation, preview, and duplicate review | P0 | L | FR-MEM-10 | TCC-050, Q1 |
+| [TCC-055](https://github.com/guyreams/tcc-os/issues/40) | Duplicate detection and merge | P2 | M | FR-MEM-11 | TCC-052 |
 
 ### E6: Membership
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-060 | Configurable membership types | P0 | M | FR-MEM-03 | TCC-050, Q2 |
-| TCC-061 | Membership lifecycle and status, including scheduled status changes | P0 | M | FR-MEM-05 | TCC-060 |
-| TCC-062 | Public join flow | P0 | L | FR-MEM-04 | TCC-061, TCC-064, TCC-070 |
-| TCC-063 | Renewal reminders and online renewal | P0 | M | FR-MEM-06 | TCC-061, TCC-090 |
-| TCC-064 | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04 | TCC-050, Q8 |
-| TCC-065 | Scholarship and fee-waiver memberships | P1 | S | FR-MEM-12 | TCC-061 |
-| TCC-066 | US Chess ID validation and rating lookup | P3 | M | FR-MEM-13 | Q18 |
+| [TCC-060](https://github.com/guyreams/tcc-os/issues/41) | Configurable membership types | P0 | M | FR-MEM-03 | TCC-050, Q2 |
+| [TCC-061](https://github.com/guyreams/tcc-os/issues/42) | Membership lifecycle and status, including scheduled status changes | P0 | M | FR-MEM-05 | TCC-060 |
+| [TCC-062](https://github.com/guyreams/tcc-os/issues/43) | Public join flow | P0 | L | FR-MEM-04 | TCC-061, TCC-064, TCC-070 |
+| [TCC-063](https://github.com/guyreams/tcc-os/issues/44) | Renewal reminders and online renewal | P0 | M | FR-MEM-06 | TCC-061, TCC-090 |
+| [TCC-064](https://github.com/guyreams/tcc-os/issues/45) | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04 | TCC-050, Q8 |
+| [TCC-065](https://github.com/guyreams/tcc-os/issues/46) | Scholarship and fee-waiver memberships | P1 | S | FR-MEM-12 | TCC-061 |
+| [TCC-066](https://github.com/guyreams/tcc-os/issues/47) | US Chess ID validation and rating lookup | P3 | M | FR-MEM-13 | Q18 |
 
 ### E7: Payments
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-070 | Payment processor integration: hosted checkout and idempotent webhooks | P0 | L | FR-PAY-01, FR-PAY-05 | TCC-015, TCC-071 |
-| TCC-071 | Payment and line-item model | P0 | M | FR-PAY-03 | TCC-050 |
-| TCC-072 | Record offline payments | P0 | S | FR-PAY-02 | TCC-071 |
-| TCC-073 | Emailed receipts | P0 | S | FR-PAY-04 | TCC-070, TCC-090 |
-| TCC-074 | Refunds | P1 | M | FR-PAY-06 | TCC-070 |
+| [TCC-070](https://github.com/guyreams/tcc-os/issues/48) | Payment processor integration: hosted checkout and idempotent webhooks | P0 | L | FR-PAY-01, FR-PAY-05 | TCC-015, TCC-071 |
+| [TCC-071](https://github.com/guyreams/tcc-os/issues/49) | Payment and line-item model | P0 | M | FR-PAY-03 | TCC-050 |
+| [TCC-072](https://github.com/guyreams/tcc-os/issues/50) | Record offline payments | P0 | S | FR-PAY-02 | TCC-071 |
+| [TCC-073](https://github.com/guyreams/tcc-os/issues/51) | Emailed receipts | P0 | S | FR-PAY-04 | TCC-070, TCC-090 |
+| [TCC-074](https://github.com/guyreams/tcc-os/issues/52) | Refunds | P1 | M | FR-PAY-06 | TCC-070 |
 
 ### E8: Club night check-in
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-080 | Events and recurring series (admin screens) | P0 | M | FR-EVT-01, FR-EVT-02 | TCC-041 |
-| TCC-081 | Check-in screen for phones and tablets | P0 | L | FR-EVT-03, NFR-UX-02 | TCC-061, TCC-080 |
-| TCC-082 | Attendance history | P0 | S | FR-EVT-04 | TCC-081 |
-| TCC-083 | Drop-in fees at check-in | P1 | M | FR-EVT-05 | TCC-072, TCC-081 |
+| [TCC-080](https://github.com/guyreams/tcc-os/issues/53) | Events and recurring series (admin screens) | P0 | M | FR-EVT-01, FR-EVT-02 | TCC-041 |
+| [TCC-081](https://github.com/guyreams/tcc-os/issues/54) | Check-in screen for phones and tablets | P0 | L | FR-EVT-03, NFR-UX-02 | TCC-061, TCC-080 |
+| [TCC-082](https://github.com/guyreams/tcc-os/issues/55) | Attendance history | P0 | S | FR-EVT-04 | TCC-081 |
+| [TCC-083](https://github.com/guyreams/tcc-os/issues/56) | Drop-in fees at check-in | P1 | M | FR-EVT-05 | TCC-072, TCC-081 |
 
 ### E9: Email, administration, and reports
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-090 | Transactional email: provider integration, templates, local mail catcher | P0 | M | FR-COM-01 | TCC-016, TCC-021, TCC-036 |
-| TCC-091 | Communication preferences and unsubscribe | P0 | M | FR-COM-02 | TCC-090 |
-| TCC-092 | Club settings | P0 | S | FR-ADM-01 | TCC-041 |
-| TCC-093 | Admin dashboard | P0 | M | FR-FIN-01 | TCC-061, TCC-071 |
-| TCC-094 | CSV exports (permission-checked and audit-logged) | P0 | S | FR-FIN-02 | TCC-043, TCC-052 |
-| TCC-095 | Audit log viewer | P0 | S | FR-ADM-03 | TCC-043 |
-| TCC-096 | Full data export of the club's data | P0 | M | FR-ADM-02 | TCC-050, TCC-071 |
-| TCC-097 | Delete or anonymize a person on request | P2 | M | FR-ADM-04 | TCC-050, Q14 |
-| TCC-098 | Rate limiting and bot protection on public forms | P1 | S | NFR-SEC-07 | TCC-062 |
+| [TCC-090](https://github.com/guyreams/tcc-os/issues/57) | Transactional email: provider integration, templates, local mail catcher | P0 | M | FR-COM-01 | TCC-016, TCC-021, TCC-036 |
+| [TCC-091](https://github.com/guyreams/tcc-os/issues/58) | Communication preferences and unsubscribe | P0 | M | FR-COM-02 | TCC-090 |
+| [TCC-092](https://github.com/guyreams/tcc-os/issues/59) | Club settings | P0 | S | FR-ADM-01 | TCC-041 |
+| [TCC-093](https://github.com/guyreams/tcc-os/issues/60) | Admin dashboard | P0 | M | FR-FIN-01 | TCC-061, TCC-071 |
+| [TCC-094](https://github.com/guyreams/tcc-os/issues/61) | CSV exports (permission-checked and audit-logged) | P0 | S | FR-FIN-02 | TCC-043, TCC-052 |
+| [TCC-095](https://github.com/guyreams/tcc-os/issues/62) | Audit log viewer | P0 | S | FR-ADM-03 | TCC-043 |
+| [TCC-096](https://github.com/guyreams/tcc-os/issues/63) | Full data export of the club's data | P0 | M | FR-ADM-02 | TCC-050, TCC-071 |
+| [TCC-097](https://github.com/guyreams/tcc-os/issues/64) | Delete or anonymize a person on request | P2 | M | FR-ADM-04 | TCC-050, Q14 |
+| [TCC-098](https://github.com/guyreams/tcc-os/issues/65) | Rate limiting and bot protection on public forms | P1 | S | NFR-SEC-07 | TCC-062 |
 
 ---
 
@@ -164,21 +166,21 @@ The board may reorder releases after R1.
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-100 | Public and member calendar views with visibility rules | P0 | M | FR-EVT-01 | TCC-080 |
-| TCC-101 | Online registration with capacity and waitlist | P0 | L | FR-EVT-06 | TCC-100 |
-| TCC-102 | Event fees with member and non-member prices | P0 | M | FR-EVT-07 | TCC-070, TCC-101 |
-| TCC-103 | Discount codes | P1 | M | FR-PAY-07 | TCC-070 |
-| TCC-104 | Notify registrants of changes and cancellations | P1 | S | FR-EVT-08 | TCC-101 |
-| TCC-105 | iCal feed and embeddable event list | P1 | S | FR-EVT-09 | TCC-100 |
-| TCC-106 | Venues | P3 | S | FR-EVT-10 | TCC-080 |
+| [TCC-100](https://github.com/guyreams/tcc-os/issues/66) | Public and member calendar views with visibility rules | P0 | M | FR-EVT-01 | TCC-080 |
+| [TCC-101](https://github.com/guyreams/tcc-os/issues/67) | Online registration with capacity and waitlist | P0 | L | FR-EVT-06 | TCC-100 |
+| [TCC-102](https://github.com/guyreams/tcc-os/issues/68) | Event fees with member and non-member prices | P0 | M | FR-EVT-07 | TCC-070, TCC-101 |
+| [TCC-103](https://github.com/guyreams/tcc-os/issues/69) | Discount codes | P1 | M | FR-PAY-07 | TCC-070 |
+| [TCC-104](https://github.com/guyreams/tcc-os/issues/70) | Notify registrants of changes and cancellations | P1 | S | FR-EVT-08 | TCC-101 |
+| [TCC-105](https://github.com/guyreams/tcc-os/issues/71) | iCal feed and embeddable event list | P1 | S | FR-EVT-09 | TCC-100 |
+| [TCC-106](https://github.com/guyreams/tcc-os/issues/72) | Venues | P3 | S | FR-EVT-10 | TCC-080 |
 
 ### E11: Communications
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-110 | Segmented announcements, built or integrated per ADR TCC-016 | P0 | L | FR-COM-03 | TCC-091 |
-| TCC-111 | Message templates editable by admins | P1 | M | FR-COM-04 | TCC-090 |
-| TCC-112 | Opt-in SMS reminders | P3 | M | FR-COM-05 | — |
+| [TCC-110](https://github.com/guyreams/tcc-os/issues/73) | Segmented announcements, built or integrated per ADR TCC-016 | P0 | L | FR-COM-03 | TCC-091 |
+| [TCC-111](https://github.com/guyreams/tcc-os/issues/74) | Message templates editable by admins | P1 | M | FR-COM-04 | TCC-090 |
+| [TCC-112](https://github.com/guyreams/tcc-os/issues/75) | Opt-in SMS reminders | P3 | M | FR-COM-05 | — |
 
 ---
 
@@ -188,23 +190,23 @@ The board may reorder releases after R1.
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-120 | Research the import and export formats of the club's pairing software `good first issue` | P0 | S | FR-TRN-03, FR-TRN-04 | Q5 |
-| TCC-121 | Tournament and section setup | P0 | M | FR-TRN-01 | TCC-080 |
-| TCC-122 | Online entry with eligibility checks and bye requests | P0 | L | FR-TRN-02 | TCC-102, TCC-121 |
-| TCC-123 | Entrant export for pairing software | P0 | M | FR-TRN-03 | TCC-120, TCC-122 |
-| TCC-124 | Import and publish results | P1 | M | FR-TRN-04 | TCC-120 |
-| TCC-125 | Advance entry list with name-display options for minors | P1 | S | FR-TRN-05, NFR-PRV-03 | TCC-122 |
-| TCC-126 | Prize tracking | P3 | S | FR-TRN-06 | TCC-121 |
+| [TCC-120](https://github.com/guyreams/tcc-os/issues/76) | Research the import and export formats of the club's pairing software `good first issue` | P0 | S | FR-TRN-03, FR-TRN-04 | Q5 |
+| [TCC-121](https://github.com/guyreams/tcc-os/issues/77) | Tournament and section setup | P0 | M | FR-TRN-01 | TCC-080 |
+| [TCC-122](https://github.com/guyreams/tcc-os/issues/78) | Online entry with eligibility checks and bye requests | P0 | L | FR-TRN-02 | TCC-102, TCC-121 |
+| [TCC-123](https://github.com/guyreams/tcc-os/issues/79) | Entrant export for pairing software | P0 | M | FR-TRN-03 | TCC-120, TCC-122 |
+| [TCC-124](https://github.com/guyreams/tcc-os/issues/80) | Import and publish results | P1 | M | FR-TRN-04 | TCC-120 |
+| [TCC-125](https://github.com/guyreams/tcc-os/issues/81) | Advance entry list with name-display options for minors | P1 | S | FR-TRN-05, NFR-PRV-03 | TCC-122 |
+| [TCC-126](https://github.com/guyreams/tcc-os/issues/82) | Prize tracking | P3 | S | FR-TRN-06 | TCC-121 |
 
 ### E13: Volunteers
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-130 | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
-| TCC-131 | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
-| TCC-132 | Shift sign-up and reminders | P1 | M | FR-VOL-03 | TCC-080, TCC-130 |
-| TCC-133 | TD and coaching certification tracking | P1 | S | FR-VOL-04 | TCC-130 |
-| TCC-134 | Volunteer hours and service-hours letters | P3 | M | FR-VOL-05 | TCC-132 |
+| [TCC-130](https://github.com/guyreams/tcc-os/issues/83) | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
+| [TCC-131](https://github.com/guyreams/tcc-os/issues/84) | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
+| [TCC-132](https://github.com/guyreams/tcc-os/issues/85) | Shift sign-up and reminders | P1 | M | FR-VOL-03 | TCC-080, TCC-130 |
+| [TCC-133](https://github.com/guyreams/tcc-os/issues/86) | TD and coaching certification tracking | P1 | S | FR-VOL-04 | TCC-130 |
+| [TCC-134](https://github.com/guyreams/tcc-os/issues/87) | Volunteer hours and service-hours letters | P3 | M | FR-VOL-05 | TCC-132 |
 
 ---
 
@@ -214,25 +216,25 @@ The board may reorder releases after R1.
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-140 | Online donations, one-time and recurring, with designations | P0 | L | FR-DON-01, FR-PAY-09 | TCC-070, Q3 |
-| TCC-141 | Donation acknowledgments | P0 | M | FR-DON-02 | TCC-140 |
-| TCC-142 | Annual giving statements | P1 | M | FR-DON-03 | TCC-141 |
-| TCC-143 | In-kind donations | P1 | S | FR-DON-04 | TCC-140 |
-| TCC-144 | Campaigns and sponsors | P3 | M | FR-DON-05 | TCC-140 |
-| TCC-145 | Grant tracking | P3 | M | FR-DON-06 | — |
+| [TCC-140](https://github.com/guyreams/tcc-os/issues/88) | Online donations, one-time and recurring, with designations | P0 | L | FR-DON-01, FR-PAY-09 | TCC-070, Q3 |
+| [TCC-141](https://github.com/guyreams/tcc-os/issues/89) | Donation acknowledgments | P0 | M | FR-DON-02 | TCC-140 |
+| [TCC-142](https://github.com/guyreams/tcc-os/issues/90) | Annual giving statements | P1 | M | FR-DON-03 | TCC-141 |
+| [TCC-143](https://github.com/guyreams/tcc-os/issues/91) | In-kind donations | P1 | S | FR-DON-04 | TCC-140 |
+| [TCC-144](https://github.com/guyreams/tcc-os/issues/92) | Campaigns and sponsors | P3 | M | FR-DON-05 | TCC-140 |
+| [TCC-145](https://github.com/guyreams/tcc-os/issues/93) | Grant tracking | P3 | M | FR-DON-06 | — |
 
 ### E15: Finance and reporting
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-150 | Income report by category and period | P0 | M | FR-FIN-03 | TCC-071 |
-| TCC-151 | Export to accounting software | P1 | M | FR-FIN-04 | TCC-150, Q17 |
-| TCC-152 | Reconcile processor payouts | P1 | M | FR-PAY-08 | TCC-070 |
-| TCC-153 | Program and impact reports | P1 | M | FR-FIN-05 | TCC-082 |
-| TCC-154 | Automatic data retention | P1 | M | NFR-PRV-05 | TCC-097, Q14 |
-| TCC-155 | Recurring membership payments | P3 | M | FR-PAY-09 | TCC-070 |
-| TCC-156 | Expense reimbursement requests | P3 | L | FR-FIN-06 | — |
-| TCC-157 | Year-end report pack | P3 | M | FR-FIN-07 | TCC-150 |
+| [TCC-150](https://github.com/guyreams/tcc-os/issues/94) | Income report by category and period | P0 | M | FR-FIN-03 | TCC-071 |
+| [TCC-151](https://github.com/guyreams/tcc-os/issues/95) | Export to accounting software | P1 | M | FR-FIN-04 | TCC-150, Q17 |
+| [TCC-152](https://github.com/guyreams/tcc-os/issues/96) | Reconcile processor payouts | P1 | M | FR-PAY-08 | TCC-070 |
+| [TCC-153](https://github.com/guyreams/tcc-os/issues/97) | Program and impact reports | P1 | M | FR-FIN-05 | TCC-082 |
+| [TCC-154](https://github.com/guyreams/tcc-os/issues/98) | Automatic data retention | P1 | M | NFR-PRV-05 | TCC-097, Q14 |
+| [TCC-155](https://github.com/guyreams/tcc-os/issues/99) | Recurring membership payments | P3 | M | FR-PAY-09 | TCC-070 |
+| [TCC-156](https://github.com/guyreams/tcc-os/issues/100) | Expense reimbursement requests | P3 | L | FR-FIN-06 | — |
+| [TCC-157](https://github.com/guyreams/tcc-os/issues/101) | Year-end report pack | P3 | M | FR-FIN-07 | TCC-150 |
 
 ---
 
@@ -244,21 +246,21 @@ Youth-protection clearance tracking (TCC-131) must be live before programs for m
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-160 | Programs, classes, and sessions | P0 | L | FR-EDU-01 | TCC-080 |
-| TCC-161 | Online enrollment by guardians | P0 | M | FR-EDU-02 | TCC-102, TCC-160 |
-| TCC-162 | Coach rosters and attendance from a phone | P0 | M | FR-EDU-03 | TCC-160 |
-| TCC-163 | Restricted medical, allergy, and emergency information on rosters | P0 | S | FR-EDU-04, NFR-PRV-02 | TCC-162 |
-| TCC-164 | Student progress tracking | P3 | L | FR-EDU-05 | TCC-162 |
-| TCC-165 | Partner schools and organizations | P3 | M | FR-EDU-06 | — |
+| [TCC-160](https://github.com/guyreams/tcc-os/issues/102) | Programs, classes, and sessions | P0 | L | FR-EDU-01 | TCC-080 |
+| [TCC-161](https://github.com/guyreams/tcc-os/issues/103) | Online enrollment by guardians | P0 | M | FR-EDU-02 | TCC-102, TCC-160 |
+| [TCC-162](https://github.com/guyreams/tcc-os/issues/104) | Coach rosters and attendance from a phone | P0 | M | FR-EDU-03 | TCC-160 |
+| [TCC-163](https://github.com/guyreams/tcc-os/issues/105) | Restricted medical, allergy, and emergency information on rosters | P0 | S | FR-EDU-04, NFR-PRV-02 | TCC-162 |
+| [TCC-164](https://github.com/guyreams/tcc-os/issues/106) | Student progress tracking | P3 | L | FR-EDU-05 | TCC-162 |
+| [TCC-165](https://github.com/guyreams/tcc-os/issues/107) | Partner schools and organizations | P3 | M | FR-EDU-06 | — |
 
 ### E17: Inventory and governance
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-170 | Equipment catalog | P3 | M | FR-INV-01 | — |
-| TCC-171 | Equipment check-out and check-in | P3 | M | FR-INV-02 | TCC-170 |
-| TCC-172 | Document library with role-based access | P3 | M | FR-GOV-01 | TCC-041 |
-| TCC-173 | Board roster and terms | P3 | S | FR-GOV-02 | — |
+| [TCC-170](https://github.com/guyreams/tcc-os/issues/108) | Equipment catalog | P3 | M | FR-INV-01 | — |
+| [TCC-171](https://github.com/guyreams/tcc-os/issues/109) | Equipment check-out and check-in | P3 | M | FR-INV-02 | TCC-170 |
+| [TCC-172](https://github.com/guyreams/tcc-os/issues/110) | Document library with role-based access | P3 | M | FR-GOV-01 | TCC-041 |
+| [TCC-173](https://github.com/guyreams/tcc-os/issues/111) | Board roster and terms | P3 | S | FR-GOV-02 | — |
 
 ---
 
@@ -278,7 +280,7 @@ Ideas we're not planning yet. Move one into a release by pull request, with a re
 
 ## Ready to start: R0 details
 
-Acceptance criteria for the first items, so work can begin now. Other items get acceptance criteria when they're moved into GitHub Issues.
+Acceptance criteria for the first items, so work can begin now. Other items get acceptance criteria in their issue before work starts.
 
 ### TCC-001: Choose a license
 
