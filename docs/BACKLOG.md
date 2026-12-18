@@ -131,7 +131,7 @@ R1 also replaces the Square Online site at www.temeculachess.com (decided 2026-1
 | [TCC-064](https://github.com/guyreams/tcc-os/issues/45) | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04, NFR-PRV-09 | TCC-050, Q8 |
 | [TCC-065](https://github.com/guyreams/tcc-os/issues/46) | Scholarship and fee-waiver memberships | P1 | S | FR-MEM-12 | TCC-061 |
 | [TCC-208](https://github.com/guyreams/tcc-os/issues/149) | First-visit path: free trial class booking and guest visits | P1 | M | FR-MEM-16 | TCC-080, TCC-101 |
-| TCC-226 | Write the liability waiver, code of conduct, safe play policy, photo and media consent, and privacy policy, and get the text approved | P0 | S | FR-MEM-07, FR-CMS-10, NFR-PRV-04 | — |
+| [TCC-226](https://github.com/guyreams/tcc-os/issues/165) | Write the liability waiver, code of conduct, safe play policy, photo and media consent, and privacy policy, and get the text approved | P0 | S | FR-MEM-07, FR-CMS-10, NFR-PRV-04 | — |
 
 ### E7: Payments
 
@@ -204,7 +204,7 @@ Shared registration and fee handling, used by courses in R1 and tournaments in R
 | [TCC-215](https://github.com/guyreams/tcc-os/issues/153) | Design comps: four home page directions, a pre-vote, then a club vote; workflow diagrams independent of the design | P0 | S | FR-CMS-04 | — |
 | [TCC-190](https://github.com/guyreams/tcc-os/issues/128) | ADR: content management (built in or headless CMS) for site pages, articles, and photos, and photo storage, resizing, and delivery | P0 | S | FR-CMS-01, FR-CMS-02, FR-CMS-04 | TCC-005 |
 | [TCC-206](https://github.com/guyreams/tcc-os/issues/154) | Basic public site: home, schedule, classes, and join pages in the chosen design | P0 | L | FR-CMS-04 | TCC-012, TCC-100, TCC-190, TCC-215 |
-| TCC-225 | Site pages that staff and volunteers edit: page text and images, and new simple pages such as About | P0 | M | FR-CMS-04 | TCC-190, TCC-206 |
+| [TCC-225](https://github.com/guyreams/tcc-os/issues/166) | Site pages that staff and volunteers edit: page text and images, and new simple pages such as About | P0 | M | FR-CMS-04 | TCC-190, TCC-206 |
 | [TCC-211](https://github.com/guyreams/tcc-os/issues/155) | Public policies page and private concern form | P1 | S | FR-CMS-10 | TCC-206 |
 | [TCC-196](https://github.com/guyreams/tcc-os/issues/134) | Website cutover from www.temeculachess.com: content migration, redirects, domain move | P0 | M | FR-CMS-07 | TCC-206, TCC-225, TCC-226, Q20 |
 
