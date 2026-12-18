@@ -10,6 +10,7 @@ TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will u
 |---|---|
 | [Requirements](docs/REQUIREMENTS.md) | Goals, users and roles, functional and non-functional requirements, proposed architecture, open questions |
 | [Backlog](docs/BACKLOG.md) | Releases, epics, and work items, with acceptance criteria for the first ones |
+| [Design brief](docs/DESIGN-BRIEF.md) | The screens, flows, and design rules, for designers making mockups |
 | [Project board](https://github.com/users/guyreams/projects/1) | Status, priority, and size of every work item, one [issue](https://github.com/guyreams/tcc-os/issues) each |
 | [Contributing](CONTRIBUTING.md) | How to help, and the rules for working in a public repository |
 
@@ -20,12 +21,12 @@ In release order:
 - **Members and memberships** (R1): profiles, households and guardians, membership types, online join and renewal, waivers and consents, payments with emailed receipts.
 - **Club schedule and check-in** (R1): the club calendar, recurring events, and check-in on a phone or tablet.
 - **Classes** (R1): online class sign-up and payment, and a free trial class for first-time visitors.
-- **Website** (R1): a new public site replacing the Square site at www.temeculachess.com.
+- **Website** (R1): a new public site replacing the Square site at www.temeculachess.com, with pages volunteers edit themselves.
 - **Admin area** (R1): one place for staff to manage everything, with access based on their roles.
 - **Tournaments** (R2): registration and entry fees, postings, pairings, and results, connected to CaissaChess (the TDs' tournament software) and US Chess.
 - **Games, ratings, and Kibitz** (R2b): members' linked chess accounts, a club game database and leaderboard, and game files for Kibitz.
 - **Courses** (R3): check-in and rosters for each session, sibling discounts, and refunds.
-- **Messaging and content** (R4): messages to members and groups, articles and photo albums, and site pages staff can edit.
+- **Messaging and content** (R4): email and text messages to members and groups, and articles and photo albums.
 - **Donations, volunteers, and operations** (R5): donations and acknowledgments, finance reports, volunteer shifts, equipment, and club documents.
 
 ## Technology direction
