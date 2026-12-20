@@ -2,160 +2,226 @@
 
 A screen-by-screen walkthrough of what people do on the new site. It describes the flow only: what each person sees, what they do, and where that takes them. The look is a separate decision (backlog item TCC-215).
 
-This is a proposal for the team to react to, not a specification. Where the [requirements](REQUIREMENTS.md) were silent, a choice was made so there would be something concrete to agree or disagree with. Those choices are listed under [Open questions](#open-questions).
+This is a proposal for the team to react to, not a specification. It follows the seven key flows in the design brief (`docs/DESIGN-BRIEF.md`, on the `answers-2026-12-18` branch when this was written) and adds the screens around them. Where the brief and the [requirements](REQUIREMENTS.md) were silent, a choice was made so there would be something concrete to agree or disagree with. Those choices are listed under [Open questions](#open-questions).
 
 ## How to read this
 
 - **One flow per section.** Each row of a table is one screen: what the person sees, then what they do to reach the next one.
 - **Say what is wrong.** Too many steps, the wrong order, or something missing: change the table in a pull request, or raise it with the team.
-- **Requirements** lists the requirement IDs each flow draws on, so a change here can be checked against them.
+- **Release** says when the flow ships. **Requirements** lists the requirement IDs it draws on.
+- Every card payment goes to Stripe's hosted page and returns to TCC-OS. Sign-in is Google or a one-time link or code by email.
 
 ## The flows
 
-| Flow | Who | What it covers |
-|---|---|---|
-| First visit | Families | Find the schedule and book a free trial class without an account. |
-| Join | Families | Pick a membership, add the household, sign the consents, pay. |
-| Class sign-up | Families | Choose a child and a class, pay once, see it under My account. |
-| My account | Families | One place for memberships, classes, payments, and chess IDs. |
-| Tournament entry and tournament day | Players | Pick an event, pass the US Chess ID check, pay; then check in and follow pairings by phone. |
-| Check-in | Everyone | A parent scans a code at the door. Staff see who is in the room. |
-| Run the club | Staff | Add events to the schedule, see who signed up, message a class. |
+| # | Flow | Who | Release |
+|---|---|---|---|
+| 1 | First visit | Families | R1 |
+| 2 | Join | Families, adult players | R1 |
+| 3 | Class sign-up | Families, adult players | R1 |
+| 4 | Renew | Members | R1 |
+| 5 | My account | Members and guardians | R1 |
+| 6 | Club night check-in | Volunteers | R1 |
+| 7 | Parent drop-off and pick-up | Guardians | R1 |
+| 8 | Staff: set the schedule | Staff | R1 |
+| 9 | Staff: registrations, rosters, and messages | Staff, coaches | R1, R3, R4 |
+| 10 | Tournament entry | Players, guardians | R2 |
+| 11 | Tournament day | Players | R2 |
 
 ## 1. First visit: home page to a booked free trial
 
 **Who:** A family that has never been to the club.
 
+**Release:** R1
+
 **Requirements:** `FR-CMS-04`, `FR-EVT-11`, `FR-MEM-16`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | Home | This week’s schedule, a “First time here?” strip, and three ways in: learn, play, compete. | Taps “Try a class free”. |
-| 2 | Classes | Each class with its level, days, times and price. The free trial is marked on each. | Picks a class and a date. |
-| 3 | Trial booking | A short form: parent’s name and email, child’s name. No account and no payment. | Submits the form. |
+| 1 | Home | This week’s schedule, a “First time here?” strip, and clear routes to book a trial class, sign up for classes, and join. | Taps “Try a class free”. |
+| 2 | Classes | Each class with its level, age range, days, times and price. The free trial is marked on each. | Picks a class and a date. |
+| 3 | Trial or guest visit | A short form: parent’s name and email, child’s name. No membership and no payment. | Submits the form. |
 | 4 | Confirmation | Date, time, address and what to bring. The same details arrive by email. | Adds it to their calendar. |
-| 5 | After the visit | An email the next day with a link to join and sign up for the class. | Taps “Join the club”. |
+| 5 | At the club | Staff see the trial or guest visit on that person’s record when they arrive. | Checks in at the door. |
+| 6 | After the visit | An email the next day inviting them to join and sign up for the class. | Taps “Join the club”. |
 
 ## 2. Join: pick a membership, add the family, pay
 
 **Who:** A parent or an adult player joining for the first time.
 
-**Requirements:** `FR-MEM-03`, `FR-IAM-01`, `FR-MEM-02`, `FR-MEM-07`, `FR-PAY-01`
+**Release:** R1
+
+**Requirements:** `FR-MEM-03`, `FR-IAM-01`, `FR-MEM-02`, `FR-MEM-07`, `FR-PAY-01`, `FR-PAY-09`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | Membership | Junior, Regular and Senior, each with its price and what it includes. | Picks one. |
-| 2 | Account | Sign in, or create an account with a name and email. | Continues. |
-| 3 | Household | Each family member on the account. A parent adds children; children have no login. | Picks who the membership is for. |
-| 4 | Consents | The waiver, code of conduct and photo consent, signed once per person. | Agrees and continues. |
-| 5 | Payment | Stripe checkout with the total. A receipt arrives by email. | Pays, then lands on My account. |
+| 1 | Membership | Each membership type, such as adult, junior, senior or family, with its price. A membership runs 12 months from the day it starts. | Picks one. |
+| 2 | Sign in | Sign in with Google, or with a one-time link or code sent by email. This creates the account. There are no passwords. | Signs in. |
+| 3 | Household | Adults and children on the account, with a date of birth for each child. Children have no login. | Adds family members and picks who the membership is for. |
+| 4 | Consents | The waiver, code of conduct and privacy policy, and a photo and media consent choice, for themselves and each child. | Accepts and chooses. |
+| 5 | Payment | A choice to pay once or monthly, then Stripe’s hosted page with the total. | Pays. |
+| 6 | Confirmation | A short “confirming your payment” state, then the active membership. A receipt arrives by email. | Lands on My account. |
 
-## 3. Class sign-up: pick a child, pick a class, pay
+The membership turns active only once Stripe confirms the payment.
 
-**Who:** A parent signing a child up for a class.
+## 3. Class sign-up: find a class, pick who, pay
 
-**Requirements:** `FR-EVT-11`, `FR-EDU-02`, `FR-EDU-07`, `FR-PAY-03`
+**Who:** A parent signing a child up, or an adult signing themselves up.
+
+**Release:** R1
+
+**Requirements:** `FR-EVT-11`, `FR-EDU-01`, `FR-EDU-02`, `FR-EDU-07`, `FR-PAY-03`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | Classes | The class list, which can be filtered to kids, adults or beginners. | Picks a class. |
-| 2 | Who is it for | Family members on the account, with a note if one has no membership yet. | Picks a child, or adds one. |
-| 3 | Review | The class, its dates and price, and the family discount if it applies. | Confirms. |
-| 4 | Payment | Stripe checkout. A missing membership is added to the same payment. | Pays. |
-| 5 | Confirmation | The class now shows under My account with the first session date. | Done. |
+| 1 | Classes | The class list from the classes page or the schedule, which can be filtered to kids, adults or beginners. Each class shows age range, sessions, spots left and price. | Picks a class. |
+| 2 | Sign in and pick who | Family members on the account. | Signs in and picks who is attending, or adds a child. |
+| 3 | Price | The right price for that person: member or non-member, whole course or a single session. | Confirms. |
+| 4 | Payment | Stripe’s hosted page. | Pays. |
+| 5 | Confirmation | The class under Registrations in My account, with the first session date. A receipt arrives by email. | Done. |
 
-## 4. My account: one place for the whole family
+If the class is full, the parent joins the waitlist instead. When a spot opens, they are emailed and asked to pay.
 
-**Who:** Anyone with an account. After any payment a family lands here.
+## 4. Renew
 
-**Requirements:** `FR-MEM-08`, `FR-MEM-15`, `FR-EVT-12`
+**Who:** A member whose membership is about to expire.
 
-| Panel | What it shows |
+**Release:** R1
+
+**Requirements:** `FR-MEM-07`, `FR-PAY-09`
+
+| # | Screen | What they see | What they do |
+|---|---|---|---|
+| 1 | Reminder email | A reminder a set number of days before the membership expires. | Taps the link. |
+| 2 | Sign in | Google, or a one-time link or code by email. | Signs in. |
+| 3 | Updated consents | Only if a waiver or policy has changed: the new version. | Accepts it. |
+| 4 | Renew | The membership, its new end date and price, with the option to switch to monthly payment with a saved card. | Renews in one step. |
+
+## 5. My account: one place for the whole household
+
+**Who:** Members and guardians. After any payment a family lands here.
+
+**Release:** R1
+
+**Requirements:** `FR-MEM-08`, `FR-MEM-15`, `FR-MEM-07`, `FR-EVT-04`, `FR-EVT-12`, `FR-COM-02`
+
+| Screen | What it shows and does |
 |---|---|
-| Family | Each person on the account. A parent edits contact details for everyone. |
-| Memberships | Who is current, when each expires, and a renew button. |
-| Classes and events | What each person is signed up for, with the next date. |
-| Payments | Every receipt, and anything still owed. |
-| Chess IDs | US Chess, FIDE, Chess.com, Lichess, Kibitz and others, per person. |
-| Door code | The family’s code for checking in at the club. |
+| Account home | Membership status and renewal date, upcoming registrations for everyone in the household, and prompts that need action. |
+| Profile | Contact details and linked chess identities: US Chess, FIDE, Chess.com, Lichess, Kibitz and others. |
+| Household | Adults and children. A parent edits details for each child and chooses what is shown publicly for them. |
+| Membership | Status, dates and history. Renew, or switch to monthly payment. |
+| Registrations | Classes and events for each person, waitlist position, withdraw. |
+| Payments and receipts | Every payment with its receipt, and the saved card for monthly payments. |
+| Attendance | Which club nights, events and class sessions each person attended. |
+| Waivers and consents | What was accepted, by whom, for whom, and when. |
+| Email and text preferences | Which optional messages to receive. |
+| Guardian check-in | The household's code for checking children in and out at the door. |
 
-## 5. Tournament entry: US Chess ID checked before paying
+## 6. Club night check-in
 
-**Who:** A player, or a parent entering a child.
+**Who:** A volunteer at the door, on a phone, with no training.
 
-**Requirements:** `FR-TRN-02`, `FR-TRN-03`, `FR-PAY-01`
+**Release:** R1
 
-| # | Screen | What they see | What they do |
-|---|---|---|---|
-| 1 | Tournaments | Upcoming events with date, format, time control, entry fee and who can enter. | Picks an event. |
-| 2 | Player | Family members on the account. | Picks who is playing. |
-| 3 | Eligibility | US Chess ID and expiry checked automatically. Rating and section shown. | Fixes anything flagged, or continues. |
-| 4 | Payment | Stripe checkout for the entry fee. | Pays. |
-| 5 | Confirmation | A place on the entry list. The TD’s pairing software receives the entry. | Done until the day. |
-
-## 6. Tournament day: check in, then pairings by phone
-
-**Who:** A player at the event.
-
-**Requirements:** `FR-TRN-09`, `FR-TRN-04`
+**Requirements:** `FR-EVT-03`, `FR-EVT-04`, `NFR-UX-03`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | Arrival | The check-in desk, or the door code on their phone. | Checks in. The TD sees them as present. |
-| 2 | Pairings | Each round on the event page once the TD confirms it: board, color and opponent. | Finds their board. |
-| 3 | Standings | The table, updated after each round. | Checks between rounds. |
-| 4 | Results | Final standings and prizes on the event page. | Shares the link. |
+| 1 | Tonight’s event | The event open on the volunteer’s phone. | Types a few letters of a name. |
+| 2 | Search results | Each person with their membership status and any flags, such as a missing waiver or an expired membership. | Taps once to check the person in. |
+| 3 | Walk-in | A few fields to add someone who is not in the system. | Adds them and takes the drop-in fee in cash or by card. |
+| 4 | Room view | Everyone expected, who has arrived, and who dropped each child off. | Keeps the queue moving. |
 
-## 7. Check-in: a parent scans, staff see the room
+## 7. Parent drop-off and pick-up
 
-**Who:** A parent at the door, then the staff member or coach inside.
+**Who:** A parent or guardian at the door.
 
-**Requirements:** `FR-EVT-12`, `FR-EVT-03`, `FR-EDU-03`
+**Release:** R1
+
+**Requirements:** `FR-EVT-12`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | At the door | A code on the wall, or a tablet. | The parent scans it with their phone. |
+| 1 | At the door | A QR code on the wall, or a wall tablet. | Scans the code with their phone. |
 | 2 | Pick who | Family members with something booked today. | Taps each child being dropped off. |
-| 3 | Checked in | A confirmation with the class and the room. | Shows it to the coach if asked. |
-| 4 | Staff view | Everyone expected today, who has arrived, and who dropped them off. | Checks in walk-ins by name. |
-| 5 | Pick-up | The same code. | The parent signs each child out. |
+| 3 | Checked in | A confirmation with the class and the room. The record shows who dropped the child off and when. | Shows it to the coach if asked. |
+| 4 | Pick-up | The same code. | Checks each child out. |
 
-## 8. Staff: add an event once, it shows everywhere
+## 8. Staff: set the schedule
 
-**Who:** A staff member setting the schedule.
+**Who:** A staff member setting the club schedule.
 
-**Requirements:** `FR-EVT-01`, `FR-EVT-02`
+**Release:** R1
+
+**Requirements:** `FR-EVT-01`, `FR-EVT-02`, `FR-EVT-11`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
 | 1 | Schedule | The calendar of classes, club nights, tournaments and other events. | Taps “Add event”. |
-| 2 | Event details | Type, title, date and time, room, audience and price, with an option to repeat weekly. | Saves. |
+| 2 | Event details | Type, title, date and time, room, capacity, visibility (public, members only, internal), audience tags, and member and non-member prices, with an option to repeat weekly. | Saves. |
 | 3 | Published | The event on the public schedule, the home page and the calendar feed. | Nothing more to do. |
-| 4 | Changes | One date or the whole series, open for editing or cancelling. | Saves. People signed up get an email. |
+| 4 | Changes | One date or the whole series, open for moving or cancelling. | Saves. |
 
-## 9. Staff: see who signed up and message the class
+Until R2, a tournament is entered here as a paid event, and players sign up on its event page.
 
-**Who:** A coach or staff member running a class.
+## 9. Staff: registrations, rosters, and messages
+
+**Who:** Staff and coaches running a class or event.
+
+**Release:** Registrations in R1; coach roster check-in in R3; messaging in R4
 
 **Requirements:** `FR-EDU-03`, `FR-EVT-04`, `FR-COM-03`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | Class roster | Each student, their guardian’s contact, paid or not, and membership status. | Opens today’s session. |
-| 2 | Attendance | Who checked in today and who didn’t. | Marks a walk-in or fixes a mistake. |
-| 3 | Message | A message box addressed to the guardians of this class. | Writes it and sends by email. |
-| 4 | History | Each student’s attendance over the term. | Spots who has stopped coming. |
+| 1 | Registrations | Who signed up for each event or class, the waitlist, and who gets the next spot. | Opens a class or event. |
+| 2 | Roster | Each student, their guardian’s contact, paid or not, and membership status. | Opens today’s session. |
+| 3 | Attendance | Who checked in today and who didn’t. | Marks a walk-in or fixes a mistake. |
+| 4 | Message | A message addressed to the families of this class, by email or by text to people who opted in. | Writes it and sends. |
+
+## 10. Tournament entry
+
+**Who:** A player, or a parent entering a child.
+
+**Release:** R2
+
+**Requirements:** `FR-TRN-02`, `FR-TRN-03`, `FR-PAY-01`
+
+| # | Screen | What they see | What they do |
+|---|---|---|---|
+| 1 | Tournament page | The full announcement: dates, sections, time control, rounds, bye policy, entry fees, prizes, required memberships and deadline. | Picks a section and can request byes. |
+| 2 | Player | Family members on the account. | Picks who is playing. |
+| 3 | Eligibility | Rating limits, age or grade, and current US Chess membership checked automatically. Any problem is flagged for the TD. | Continues. |
+| 4 | Payment | The right rate: early or late, member or non-member. Then Stripe’s hosted page. | Pays. |
+| 5 | Entry list | Their place on the advance entry list. A parent chooses how a child’s name is shown. The TD’s pairing software receives the entry. | Done until the day. |
+
+## 11. Tournament day
+
+**Who:** A player at the event.
+
+**Release:** R2
+
+**Requirements:** `FR-TRN-09`, `FR-TRN-04`
+
+| # | Screen | What they see | What they do |
+|---|---|---|---|
+| 1 | Arrival | The check-in desk, or the door code on their phone. | Checks in. |
+| 2 | Pairings | Each round on the tournament page once the TD confirms it: board, color and opponent. | Finds their board. |
+| 3 | Standings | The table, updated after each round. | Checks between rounds. |
+| 4 | Results | Final standings and prizes on the tournament page. | Shares the link. |
 
 ## Open questions
 
 | # | Question | Status |
 |---|---|---|
-| 1 | Where do tournament entries go between the Square store closing in R1 and tournaments being built in R2? | Answered 2026-12-17: entries are paid event sign-ups in TCC-OS until R2 (TCC-224). |
+| 1 | Where do tournament entries go between the Square store closing in R1 and tournaments being built in R2? | Answered 2026-12-17: paid event sign-ups in TCC-OS until R2 (TCC-224). |
 | 2 | Are saved cards and monthly billing needed on day one? | Answered 2026-12-17: yes, in R1 (`FR-PAY-09`, Q27). |
-| 3 | Signing in: an emailed link, a password, or both? | `FR-IAM-01` allows a Google account or an emailed link or code; the exact approach is an ADR. |
-| 4 | Pick-up: must parents sign children out, or is check-in enough? `FR-EVT-12` records sign-out but doesn't say whether it is required. | Open |
-| 5 | Free trial: bookable with no account, as drawn in flow 1, or account first? `FR-MEM-16` says "without joining" but doesn't mention an account. | Open |
-| 6 | Class sign-up adds a missing membership to the same payment (flow 3). Is that right, or should joining come first? | Open |
+| 3 | Signing in: an emailed link, a password, or both? | Answered by the design brief: Google, or a one-time link or code by email. No passwords. |
+| 4 | Does class sign-up force a membership into the payment? | Answered by the design brief: no. Classes have member and non-member prices. |
+| 5 | Pick-up: must parents check children out, or is check-in enough? `FR-EVT-12` and the brief include check-out but don't say whether it is required. | Open |
+| 6 | Free trial: bookable with no account, as drawn in flow 1, or account first? `FR-MEM-16` says "without joining" but doesn't mention an account. | Open |
+| 7 | Which membership types and prices exist, and is there a family membership? (Q2) | Open: Board, Treasurer |
+| 8 | How are classes structured and priced: weekly terms, drop-ins, camps, sibling discounts, refunds? (Q24) | Open: Coaches, Board |
 
 ## What happens next
 
@@ -167,4 +233,5 @@ This is a proposal for the team to react to, not a specification. Where the [req
 
 | Date | Change |
 |---|---|
-| 2026-12-19 | First version, converted from the workflow walkthrough slides of 2026-12-18. Open questions 1 and 2 updated with the answers recorded in the requirements on 2026-12-17. |
+| 2026-12-19 | First version, converted from the workflow walkthrough slides of 2026-12-18. |
+| 2026-12-19 | Aligned with the design brief: added Renew, split check-in into volunteer check-in and parent drop-off, added releases, member and non-member class prices, the waitlist, pay once or monthly, and the full My account screens. Open questions 3 and 4 answered; Q2 and Q24 added. |
