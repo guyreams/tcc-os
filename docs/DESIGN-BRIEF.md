@@ -1,6 +1,6 @@
 # TCC-OS: functionality brief for design mockups
 
-As of 2026-12-18. Related: [Requirements](REQUIREMENTS.md) · [Backlog](BACKLOG.md)
+As of 2026-12-18. Related: [Requirements](REQUIREMENTS.md) · [Backlog](BACKLOG.md) · [Workflows](WORKFLOWS.md)
 
 ## Overview
 

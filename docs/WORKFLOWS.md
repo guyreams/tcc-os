@@ -2,7 +2,7 @@
 
 A screen-by-screen walkthrough of what people do on the new site. It describes the flow only: what each person sees, what they do, and where that takes them. The look is a separate decision (backlog item TCC-215).
 
-This is a proposal for the team to react to, not a specification. It follows the seven key flows in the design brief (`docs/DESIGN-BRIEF.md`, on the `answers-2026-12-18` branch when this was written) and adds the screens around them. Where the brief and the [requirements](REQUIREMENTS.md) were silent, a choice was made so there would be something concrete to agree or disagree with. Those choices are listed under [Open questions](#open-questions).
+This is a proposal for the team to react to, not a specification. It follows the seven key flows in the [design brief](DESIGN-BRIEF.md) and adds the screens around them. Where the brief and the [requirements](REQUIREMENTS.md) were silent, a choice was made so there would be something concrete to agree or disagree with. Those choices are listed under [Open questions](#open-questions).
 
 ## How to read this
 
@@ -153,7 +153,7 @@ If the class is full, the parent joins the waitlist instead. When a spot opens, 
 
 **Release:** R1
 
-**Requirements:** `FR-EVT-01`, `FR-EVT-02`, `FR-EVT-11`
+**Requirements:** `FR-EVT-01`, `FR-EVT-02`, `FR-EVT-09`, `FR-EVT-11`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
@@ -170,7 +170,7 @@ Until R2, a tournament is entered here as a paid event, and players sign up on i
 
 **Release:** Registrations in R1; coach roster check-in in R3; messaging in R4
 
-**Requirements:** `FR-EDU-03`, `FR-EVT-04`, `FR-COM-03`
+**Requirements:** `FR-EDU-03`, `FR-EVT-04`, `FR-COM-06`
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
@@ -235,3 +235,4 @@ Until R2, a tournament is entered here as a paid event, and players sign up on i
 |---|---|
 | 2026-12-19 | First version, converted from the workflow walkthrough slides of 2026-12-18. |
 | 2026-12-19 | Aligned with the design brief: added Renew, split check-in into volunteer check-in and parent drop-off, added releases, member and non-member class prices, the waitlist, pay once or monthly, and the full My account screens. Open questions 3 and 4 answered; Q2 and Q24 added. |
+| 2026-12-21 | Linked the design brief. Flow 8 cites `FR-EVT-09` (calendar feed); flow 9 cites `FR-COM-06` (messages to a class's families) in place of `FR-COM-03`. |
