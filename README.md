@@ -11,6 +11,7 @@ TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will u
 | [Requirements](docs/REQUIREMENTS.md) | Goals, users and roles, functional and non-functional requirements, proposed architecture, open questions |
 | [Backlog](docs/BACKLOG.md) | Releases, epics, and work items, with acceptance criteria for the first ones |
 | [Design brief](docs/DESIGN-BRIEF.md) | The screens, flows, and design rules, for designers making mockups |
+| [Workflows](docs/WORKFLOWS.md) | Screen-by-screen flows for families, players, and staff, for the team to mark up |
 | [Project board](https://github.com/users/guyreams/projects/1) | Status, priority, and size of every work item, one [issue](https://github.com/guyreams/tcc-os/issues) each |
 | [Contributing](CONTRIBUTING.md) | How to help, and the rules for working in a public repository |
 
