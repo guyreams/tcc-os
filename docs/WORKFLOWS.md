@@ -21,27 +21,29 @@ This is a proposal for the team to react to, not a specification. It follows the
 | 4 | Renew | Members | R1 |
 | 5 | My account | Members and guardians | R1 |
 | 6 | Club night check-in | Volunteers | R1 |
-| 7 | Parent drop-off and pick-up | Guardians | R1 |
+| 7 | Parent drop-off | Guardians | R1 |
 | 8 | Staff: set the schedule | Staff | R1 |
 | 9 | Staff: registrations, rosters, and messages | Staff, coaches | R1, R3, R4 |
 | 10 | Tournament entry | Players, guardians | R2 |
 | 11 | Tournament day | Players | R2 |
 
-## 1. First visit: home page to a booked free trial
+## 1. First visit: home page to a free first visit
 
-**Who:** A family that has never been to the club.
+**Who:** A family or player that has never been to the club.
 
 **Release:** R1
 
-**Requirements:** `FR-CMS-04`, `FR-EVT-11`, `FR-MEM-16`
+**Requirements:** `FR-CMS-04`, `FR-EVT-11`, `FR-MEM-16`, `FR-EVT-03`
+
+A first visit is free, with no account and no booking: anyone can come to open play, or to a first lesson of a class (decided 2026-12-21).
 
 | # | Screen | What they see | What they do |
 |---|---|---|---|
-| 1 | Home | This week’s schedule, a “First time here?” strip, and clear routes to book a trial class, sign up for classes, and join. | Taps “Try a class free”. |
-| 2 | Classes | Each class with its level, age range, days, times and price. The free trial is marked on each. | Picks a class and a date. |
-| 3 | Trial or guest visit | A short form: parent’s name and email, child’s name. No membership and no payment. | Submits the form. |
+| 1 | Home | This week’s schedule, a “First time here?” strip, and clear routes to a free first visit, class sign-up, and joining. | Taps “Come for free”. |
+| 2 | Schedule | Open play and classes, with level, age range, days and times. A first visit to either is free. | Picks a night or a class. |
+| 3 | Let us know (optional) | A short form: parent’s name and email, child’s name. No account and no payment. Visitors can skip it and just come. | Submits the form, or skips it. |
 | 4 | Confirmation | Date, time, address and what to bring. The same details arrive by email. | Adds it to their calendar. |
-| 5 | At the club | Staff see the trial or guest visit on that person’s record when they arrive. | Checks in at the door. |
+| 5 | At the club | The volunteer at the door finds them, or adds them as a guest in a few fields. The visit goes on their record. | Plays, or joins the lesson. |
 | 6 | After the visit | An email the next day inviting them to join and sign up for the class. | Taps “Join the club”. |
 
 ## 2. Join: pick a membership, add the family, pay
@@ -115,7 +117,7 @@ If the class is full, the parent joins the waitlist instead. When a spot opens, 
 | Attendance | Which club nights, events and class sessions each person attended. |
 | Waivers and consents | What was accepted, by whom, for whom, and when. |
 | Email and text preferences | Which optional messages to receive. |
-| Guardian check-in | The household's code for checking children in and out at the door. |
+| Guardian check-in | The household's code for checking children in at the door. |
 
 ## 6. Club night check-in
 
@@ -132,7 +134,7 @@ If the class is full, the parent joins the waitlist instead. When a spot opens, 
 | 3 | Walk-in | A few fields to add someone who is not in the system. | Adds them and takes the drop-in fee in cash or by card. |
 | 4 | Room view | Everyone expected, who has arrived, and who dropped each child off. | Keeps the queue moving. |
 
-## 7. Parent drop-off and pick-up
+## 7. Parent drop-off
 
 **Who:** A parent or guardian at the door.
 
@@ -145,7 +147,8 @@ If the class is full, the parent joins the waitlist instead. When a spot opens, 
 | 1 | At the door | A QR code on the wall, or a wall tablet. | Scans the code with their phone. |
 | 2 | Pick who | Family members with something booked today. | Taps each child being dropped off. |
 | 3 | Checked in | A confirmation with the class and the room. The record shows who dropped the child off and when. | Shows it to the coach if asked. |
-| 4 | Pick-up | The same code. | Checks each child out. |
+
+Check-in is enough: parents don't sign children out at pick-up (decided 2026-12-21).
 
 ## 8. Staff: set the schedule
 
@@ -218,8 +221,8 @@ Until R2, a tournament is entered here as a paid event, and players sign up on i
 | 2 | Are saved cards and monthly billing needed on day one? | Answered 2026-12-17: yes, in R1 (`FR-PAY-09`, Q27). |
 | 3 | Signing in: an emailed link, a password, or both? | Answered by the design brief: Google, or a one-time link or code by email. No passwords. |
 | 4 | Does class sign-up force a membership into the payment? | Answered by the design brief: no. Classes have member and non-member prices. |
-| 5 | Pick-up: must parents check children out, or is check-in enough? `FR-EVT-12` and the brief include check-out but don't say whether it is required. | Open |
-| 6 | Free trial: bookable with no account, as drawn in flow 1, or account first? `FR-MEM-16` says "without joining" but doesn't mention an account. | Open |
+| 5 | Pick-up: must parents check children out, or is check-in enough? `FR-EVT-12` and the brief include check-out but don't say whether it is required. | Answered 2026-12-21: check-in is enough. |
+| 6 | Free trial: bookable with no account, as drawn in flow 1, or account first? `FR-MEM-16` says "without joining" but doesn't mention an account. | Answered 2026-12-21: no account and no booking. The free trial is open play, and anyone can come to a first lesson. |
 | 7 | Which membership types and prices exist, and is there a family membership? (Q2) | Open: Board, Treasurer |
 | 8 | How are classes structured and priced: weekly terms, drop-ins, camps, sibling discounts, refunds? (Q24) | Open: Coaches, Board |
 
@@ -236,3 +239,4 @@ Until R2, a tournament is entered here as a paid event, and players sign up on i
 | 2026-12-19 | First version, converted from the workflow walkthrough slides of 2026-12-18. |
 | 2026-12-19 | Aligned with the design brief: added Renew, split check-in into volunteer check-in and parent drop-off, added releases, member and non-member class prices, the waitlist, pay once or monthly, and the full My account screens. Open questions 3 and 4 answered; Q2 and Q24 added. |
 | 2026-12-21 | Linked the design brief. Flow 8 cites `FR-EVT-09` (calendar feed); flow 9 cites `FR-COM-06` (messages to a class's families) in place of `FR-COM-03`. |
+| 2026-12-21 | Open questions 5 and 6 answered: no sign-out at pick-up (flow 7), and a free first visit to open play or a first lesson, with no account or booking (flow 1). |
