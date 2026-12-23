@@ -206,7 +206,7 @@ Shared registration and fee handling, used by courses in R1 and tournaments in R
 | [TCC-206](https://github.com/guyreams/tcc-os/issues/154) | Basic public site: home, schedule, classes, and join pages in the chosen design | P0 | L | FR-CMS-04 | TCC-012, TCC-100, TCC-190, TCC-215 |
 | [TCC-225](https://github.com/guyreams/tcc-os/issues/166) | Site pages that staff and volunteers edit: page text and images, and new simple pages such as About | P0 | M | FR-CMS-04 | TCC-190, TCC-206 |
 | [TCC-211](https://github.com/guyreams/tcc-os/issues/155) | Public policies page and private concern form | P1 | S | FR-CMS-10 | TCC-206 |
-| TCC-227 | Ask for Google reviews: a review link on the site and in the follow-up emails after a first visit, a course, or a tournament, sent to everyone alike | P2 | S | FR-CMS-11 | TCC-090, TCC-206, Q31 |
+| [TCC-227](https://github.com/guyreams/tcc-os/issues/170) | Ask for Google reviews: a review link on the site and in the follow-up emails after a first visit, a course, or a tournament, sent to everyone alike | P2 | S | FR-CMS-11 | TCC-090, TCC-206, Q31 |
 | [TCC-196](https://github.com/guyreams/tcc-os/issues/134) | Website cutover from www.temeculachess.com: content migration, redirects, domain move | P0 | M | FR-CMS-07 | TCC-206, TCC-225, TCC-226, Q20 |
 
 ---
@@ -300,7 +300,7 @@ See the [Kibitz integration notes](integrations/kibitz.md).
 | [TCC-188](https://github.com/guyreams/tcc-os/issues/126) | Message an individual, household, or group (course families, tournament players) from the admin area | P0 | M | FR-COM-06 | TCC-090, TCC-175 |
 | [TCC-112](https://github.com/guyreams/tcc-os/issues/75) | Opt-in SMS for reminders, announcements, and messages, through the provider chosen in TCC-016 | P1 | M | FR-COM-05 | TCC-016, TCC-091 |
 | [TCC-111](https://github.com/guyreams/tcc-os/issues/74) | Message templates editable by admins | P1 | M | FR-COM-04 | TCC-090 |
-| TCC-228 | Feedback surveys after a first visit, a course, or a tournament, with results for staff and coaches | P1 | M | FR-COM-08 | TCC-090, TCC-101 |
+| [TCC-228](https://github.com/guyreams/tcc-os/issues/171) | Feedback surveys after a first visit, a course, or a tournament, with results for staff and coaches | P1 | M | FR-COM-08 | TCC-090, TCC-101 |
 
 ### E18: Content and website (continued)
 
@@ -311,10 +311,10 @@ See the [Kibitz integration notes](integrations/kibitz.md).
 | [TCC-193](https://github.com/guyreams/tcc-os/issues/131) | Photo consent checks before publishing | P0 | M | FR-CMS-03, NFR-PRV-03 | TCC-064, TCC-192 |
 | [TCC-194](https://github.com/guyreams/tcc-os/issues/132) | Home page that features the latest articles, photos, and tournaments, building on the R1 site and its page editing | P0 | L | FR-CMS-04 | TCC-180, TCC-191, TCC-225 |
 | [TCC-195](https://github.com/guyreams/tcc-os/issues/133) | Search engines, social sharing, and page speed | P1 | M | FR-CMS-06, NFR-UX-05 | TCC-194 |
-| TCC-229 | Testimonials: submission with permission to publish, guardian consent for minors, staff approval, and display on the home, classes, and join pages | P1 | M | FR-CMS-12, NFR-PRV-03 | TCC-064, TCC-225 |
+| [TCC-229](https://github.com/guyreams/tcc-os/issues/172) | Testimonials: submission with permission to publish, guardian consent for minors, staff approval, and display on the home, classes, and join pages | P1 | M | FR-CMS-12, NFR-PRV-03 | TCC-064, TCC-225 |
 | [TCC-197](https://github.com/guyreams/tcc-os/issues/135) | Contact form with spam protection | P2 | S | FR-CMS-08 | TCC-098, TCC-194 |
 | [TCC-198](https://github.com/guyreams/tcc-os/issues/136) | Member photo submissions with staff approval | P3 | M | FR-CMS-09 | TCC-193 |
-| TCC-230 | The club's Google rating and a few recent reviews on the site, with Google's attribution | P3 | S | FR-CMS-13 | TCC-194, TCC-227 |
+| [TCC-230](https://github.com/guyreams/tcc-os/issues/173) | The club's Google rating and a few recent reviews on the site, with Google's attribution | P3 | S | FR-CMS-13 | TCC-194, TCC-227 |
 
 ---
 
