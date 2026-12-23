@@ -1,6 +1,6 @@
 # TCC-OS: functionality brief for design mockups
 
-As of 2026-12-21. Related: [Requirements](REQUIREMENTS.md) · [Backlog](BACKLOG.md) · [Workflows](WORKFLOWS.md)
+As of 2026-12-23. Related: [Requirements](REQUIREMENTS.md) · [Backlog](BACKLOG.md) · [Workflows](WORKFLOWS.md)
 
 ## Overview
 
@@ -42,7 +42,7 @@ The public site launches in R1 with the home, schedule, classes, join, policies,
 
 | Page | What it shows and does | Release |
 | --- | --- | --- |
-| Home | Upcoming events, latest articles, featured photos, clear routes to a free first visit, joining, and class sign-up | R1 (articles and photos fill in from R4) |
+| Home | Upcoming events, latest articles, featured photos, testimonials from members and families, a "Review us on Google" link, and clear routes to a free first visit, joining, and class sign-up | R1 (articles, photos, and testimonials fill in from R4) |
 | Schedule | Club calendar as a month view and a list. Event types include club night, casual play, class session, camp, tournament, lecture, simul, social, meeting, and outreach. Filters by audience (kids, adults, beginners, women and girls, all). Calendar subscribe link (iCal) | R1 |
 | Event page | Date, time, place, description, capacity, member and non-member price, register button, and a waitlist when full | R1 |
 | Classes | List of classes with level, coach, age or grade range, location, sessions, and price (whole course or drop-in, member and non-member) | R1 |
@@ -142,7 +142,7 @@ These seven flows carry most of the club's traffic. The first six ship in R1. Mo
 
 1. A visitor comes to open play or a first lesson for free, with no account and no booking. They can fill in a short form to say they're coming, or just turn up.
 2. At the door, the volunteer finds them or adds them as a guest, and the visit goes on their record.
-3. Afterwards, the visitor is invited to join.
+3. Afterwards, the visitor is invited to join, and to review the club on Google.
 
 ### Club night check-in (R1)
 
@@ -197,11 +197,11 @@ The backlog's design task (TCC-215) asks for four home page directions. A pre-vo
 | Release | What it adds for users | Suggested design depth now |
 | --- | --- | --- |
 | R0: Foundations | Sign-in, roles, and the audit log; nothing public yet | Sign-in screen |
-| R1: Membership MVP | Public site; join and renew, with monthly payment; class and event sign-up and payment, with tournament entries sold as paid events; schedule; volunteer and parent check-in; site pages volunteers edit; merch through Stripe links; admin basics; volunteer clearances | Full mockups |
+| R1: Membership MVP | Public site; join and renew, with monthly payment; class and event sign-up and payment, with tournament entries sold as paid events; schedule; volunteer and parent check-in; site pages volunteers edit; a link to review the club on Google; merch through Stripe links; admin basics; volunteer clearances | Full mockups |
 | R2: Tournaments | Tournament pages, online entry with eligibility checks, live pairings and results, US Chess ratings on profiles | Tournament page and entry flow |
 | R2b: Games, ratings, and Kibitz | Game submission, club game database, leaderboard, challenge ladder, exports for Kibitz | Sketches of the leaderboard and a game page |
 | R3: Courses | Coach check-in from rosters, restricted medical notes, sibling discounts, refund policy, certifications | Coach roster on a phone |
-| R4: Communications and content | Email and text messages to members and groups, articles, photo albums with consent checks, a home page that features them | Article and album pages |
+| R4: Communications and content | Email and text messages to members and groups, feedback surveys, articles, photo albums with consent checks, testimonials, a home page that features them | Article and album pages, and a testimonials block |
 | R5: Donations, volunteers, and operations | Donation form, donor thank-you letters, finance reports, volunteer shifts, equipment, documents | Not yet |
 | Future | A TD console for running tournaments inside TCC-OS | Not yet |
 
