@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.11 |
+| Version | 0.12 |
 | Last updated | 2026-12-23 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
@@ -225,10 +225,11 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-VOL-01 | Keep volunteer profiles: roles they can fill (check-in, coach, TD, setup), skills, and availability. | Must |
-| FR-VOL-02 | Track youth-protection clearances (for example, background checks and SafeSport training required by club policy, US Chess, or partner schools) with completion and expiry dates. Remind volunteers and administrators before expiry, and warn or block assignment to youth activities when a clearance has lapsed. Only the result and dates are stored, never the background-check report itself. This must be live before courses for minors open in TCC-OS. | Must |
+| FR-VOL-02 | Track youth-protection clearances (for example, background checks, mandated-reporter training, and SafeSport training required by law, club policy, US Chess, or partner schools) with completion and expiry dates. Remind volunteers and administrators before expiry, and warn or block assignment to youth activities when a clearance has lapsed. Only the result and dates are stored, never the background-check report itself. This must be live before courses for minors open in TCC-OS. | Must |
 | FR-VOL-03 | Volunteers sign up for shifts at events and get reminders. | Should |
 | FR-VOL-04 | Track TD and coaching certifications with level and expiry, reading TD certification from US Chess where available (`FR-INT-02`). | Should |
 | FR-VOL-05 | Log volunteer hours and produce letters confirming service hours (for example, for student community-service requirements). | Could |
+| FR-VOL-06 | Every TD, coach (instructor), and volunteer needs a passed background check (decided 2026-12-23). When someone creates a TD, coach, or volunteer profile, or is given one of those roles, it stays pending until a passed check is recorded (`FR-VOL-02`). While it is pending, the person gets none of the role's permissions: they can't be assigned to an event, course, or tournament, check anyone in, or see rosters or minors' information. Only designated board members record and see check results, and only the result, date, and expiry are stored. People already in these roles when TCC-OS launches start as pending and must be cleared by a deadline the board sets. Checks follow California's law for youth service organizations (AB 506, Business and Professions Code § 18975), which also requires mandated-reporter training and a written child abuse prevention policy (`FR-CMS-10`). | Must |
 
 ### 5.8 Donations and fundraising (DON)
 
@@ -587,7 +588,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q4 | Which payment methods does the club accept today? Is there an existing merchant account or processor preference? **Partly answered: the club sells through Square today; TCC-OS will use Stripe, and the club stops using Square in R1 (decided 2026-12-17).** Does CaissaChess take entry fees today, and through which processor? | Treasurer, TDs |
 | Q5 | Which pairing software do the TDs use? **Answered: CaissaChess.** Does the club also run FIDE-rated events? **Answered: the FIDE TD for a FIDE-rated event submits its rating report through their own process, not through CaissaChess or TCC-OS** (2026-12-17). | TDs |
 | Q6 | Which courses, camps, and school programs run today, and roughly how many juniors take part? Any school partnerships? | Board, coaches |
-| Q7 | Which adults need background checks or SafeSport training? Who performs the checks, and how often must they be renewed? | Board |
+| Q7 | Which adults need background checks or SafeSport training? Who performs the checks, and how often must they be renewed? **Partly answered: everyone with a TD, coach, or volunteer profile needs a passed background check before the role becomes active** (decided 2026-12-23; `FR-VOL-06`). Still open: who performs the checks (for example, fingerprinting through a Live Scan provider), who pays, how often they are renewed, which training is required, and whether volunteers under 18 are included. | Board |
 | Q8 | Which waivers and policies are in use (liability, code of conduct, photo consent)? Who approves their text? **Answered: the club has none today. TCC-OS needs them (TCC-226), and the repository owner approves the text** (2026-12-18). | Board |
 | Q9 | Does the club have a website today, and should TCC-OS replace it? **Answered: www.temeculachess.com, to be replaced by TCC-OS in R1** (moved from R4 on 2026-12-17). See Q20. | Board |
 | Q10 | Does the club use Google Workspace (for example, through Google for Nonprofits)? An existing newsletter tool? | Board |
@@ -611,7 +612,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q28 | The current site sells physical goods (sets, books) and fundraiser items (Krispy Kreme). The club stops using Square in R1: should TCC-OS sell these, or does the club stop selling them online? **Answered: the club will sell a very limited range of merch** (2026-12-18). Proposed: a Stripe payment link for each item until TCC-OS has a shop (`FR-PAY-10`). | Board |
 | Q29 | Does the club run school programs, or field teams in leagues or scholastic team events? Other clubs' sites treat both as core features. **Partly answered: no school club programs; they are a distant ambition** (2026-12-18). Still open: league or scholastic teams. | Board, coaches |
 | Q30 | Kibitz: is file exchange (`FR-GAM-03`, `FR-GAM-04`) enough, or should Kibitz run on a server for members (`FR-GAM-05`)? See the [integration notes](integrations/kibitz.md). | Kibitz maintainer, Board |
-| Q31 | Does the club have a verified Google Business Profile? Who manages it, and what is its review link? | Board |
+| Q31 | Does the club have a verified Google Business Profile? Who manages it, and what is its review link? **Answered: the profile is verified, and the repository owner manages it** (2026-12-23). The review link goes on the site when it is built (TCC-227). | Board |
 
 ---
 
@@ -665,3 +666,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.9 | 2026-12-21 | Answers from the workflows review: a first visit is free, with no account and no booking, to open play or a first lesson (`FR-MEM-16`); guardian check-in is enough, with no sign-out at pick-up (`FR-EVT-12`). |
 | 0.10 | 2026-12-23 | Community feedback: asking for Google reviews (`FR-CMS-11`, R1), feedback surveys (`FR-COM-08`), testimonials on the club's site (`FR-CMS-12`), and the club's Google rating on the site (`FR-CMS-13`, Could). Everyone is asked for a review the same way, with no rewards, as Google's policies require. New Q31 (the club's Google Business Profile). |
 | 0.11 | 2026-12-23 | Basic articles move into R1 (decided 2026-12-23): writing and publishing with categories and images, the articles pages, and pinning an announcement to the home page (`FR-CMS-01`). Starting categories: Announcements, Results and event reports, Why chess, and Club news. Scheduling ahead and members-only articles stay in R4; new `FR-CMS-14` emails an article to members (R4). The consent check covers photos in articles (`FR-CMS-03`); until it is built, the editor confirms consent for people shown. |
+| 0.12 | 2026-12-23 | Background checks: every TD, coach, and volunteer needs a passed background check, and their role stays pending until one is recorded (`FR-VOL-06`, R1). `FR-VOL-02` lists mandated-reporter training among clearances, following California's AB 506. Q7 partly answered; Q31 answered (the club's Google Business Profile is verified). |
