@@ -12,6 +12,7 @@ TCC-OS is the system the Temecula Chess Club, a volunteer-run non-profit, will u
 | [Backlog](docs/BACKLOG.md) | Releases, epics, and work items, with acceptance criteria for the first ones |
 | [Design brief](docs/DESIGN-BRIEF.md) | The screens, flows, and design rules, for designers making mockups |
 | [Workflows](docs/WORKFLOWS.md) | Screen-by-screen flows for families, players, and staff, for the team to mark up |
+| [Architecture decisions](docs/adr/README.md) | Technical decisions and the reasons for them, starting with Stripe for payments |
 | [Project board](https://github.com/users/guyreams/projects/1) | Status, priority, and size of every work item, one [issue](https://github.com/guyreams/tcc-os/issues) each |
 | [Contributing](CONTRIBUTING.md) | How to help, and the rules for working in a public repository |
 
@@ -36,7 +37,7 @@ In release order:
 - Packaged as containers and hosted on Google Cloud. Cloud Run and Cloud SQL for PostgreSQL are proposed.
 - GitHub Actions for CI/CD.
 
-Framework choices are still open and will be made through Architecture Decision Records. See [Requirements §8](docs/REQUIREMENTS.md#8-technical-constraints-and-proposed-architecture) and the R0 items in the [Backlog](docs/BACKLOG.md#r0-foundations).
+Framework choices are still open and will be made through [Architecture Decision Records](docs/adr/README.md). See [Requirements §8](docs/REQUIREMENTS.md#8-technical-constraints-and-proposed-architecture) and the R0 items in the [Backlog](docs/BACKLOG.md#r0-foundations).
 
 ## Getting involved
 
