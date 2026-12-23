@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.9 |
-| Last updated | 2026-12-21 |
+| Version | 0.10 |
+| Last updated | 2026-12-23 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
 ---
@@ -99,13 +99,13 @@ A person can hold several roles; for example, a parent can also be a volunteer a
 | Payments (PAY) | Online and offline payments, receipts, refunds | R1 |
 | Events and attendance (EVT) | Club schedule, recurring events, check-in, event registration | R1 |
 | Administration (ADM) | Staff admin area, settings, data export, audit log viewer | R1 |
-| Communications (COM) | Transactional email; messages and announcements to members and groups by email and SMS | R1 (transactional), R4 (messaging) |
+| Communications (COM) | Transactional email; messages and announcements to members and groups by email and SMS; feedback surveys | R1 (transactional), R4 (messaging, feedback surveys) |
 | Finance and reporting (FIN) | Dashboards, exports, income reports, accounting export | R1 (basic), R5 (finance) |
 | Tournaments (TRN) | Setup, registration and fees, postings, pairings, results; a TD console later | R2 (TD console: future) |
 | Integrations (INT) | CaissaChess and US Chess | R2 |
 | Courses (EDU) | Courses, registration, check-in, fees, progress | R1 (courses, registration, fees), R3 (check-in, rosters, discounts, refunds, progress) |
 | Volunteers (VOL) | Youth-protection clearances, certifications, shifts | R1 (clearances), R3 (certifications), R5 (shifts, hours) |
-| Content and website (CMS) | Articles, photo albums, the public website | R1 (public site, pages staff can edit, cutover from Square), R4 (articles, photos, a home page that features them) |
+| Content and website (CMS) | Articles, photo albums, testimonials, Google reviews, the public website | R1 (public site, pages staff can edit, cutover from Square, asking for Google reviews), R4 (articles, photos, testimonials, a home page that features them) |
 | Games and ratings (GAM) | Club game database, linked chess identities, leaderboard, ladder, Kibitz | R2b |
 | Donations (DON) | Donations, acknowledgments, giving statements | R5 |
 | Inventory (INV) | Equipment catalog and check-out | R5 |
@@ -253,6 +253,7 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | FR-COM-05 | Opt-in SMS: reminders, announcements, and messages by text, through an SMS provider chosen by ADR. Each person's opt-in and opt-out is recorded. | Should |
 | FR-COM-06 | Staff message an individual, a household, or a group taken from the app (for example, a course's families or a tournament's players) from the admin area, by email or SMS. Each message is logged on the recipients' records. | Must |
 | FR-COM-07 | **Future.** Members see announcements and messages in the app when they sign in, as well as by email. Not planned for now: messages go by email and SMS (Q25). | Could |
+| FR-COM-08 | Feedback surveys: after a first visit, at the end of a course, and after a tournament, TCC-OS sends a short survey (a rating from 1 to 5 and a comment). For a minor, it goes to the guardian. Staff see the results by course, coach, and event, and coaches see the feedback on their own courses. Answers stay private: one is published only if its author also submits it as a testimonial (`FR-CMS-12`). A survey answer never decides whether someone is asked for a Google review (`FR-CMS-11`). | Should |
 
 ### 5.10 Finance and reporting (FIN)
 
@@ -306,6 +307,9 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | FR-CMS-08 | A contact form with spam protection sends messages to the club's inbox. | Could |
 | FR-CMS-09 | Members submit photos for staff to approve before publishing. | Could |
 | FR-CMS-10 | A public page with the club's code of conduct, safe play and youth-protection policy, and privacy policy, plus a private form for raising a concern that reaches the designated board members only. | Should |
+| FR-CMS-11 | Ask for Google reviews: the public site links to the review page of the club's Google Business Profile, and the follow-up emails after a first visit, a course, or a tournament carry the same link. Everyone gets the same request, as Google's review policies require: it is never limited to people who gave good feedback, never offers a reward (such as a discount, a free class, or a raffle entry), and never asks for particular content, such as naming a coach. Staff reply to reviews in Google Business Profile, not in TCC-OS (Q31). | Should |
+| FR-CMS-12 | Testimonials: members and families submit a testimonial through a form on the site or a link in a follow-up email. Each one records the author's permission to publish it and how their name appears (for example, a full name, a first name and last initial, or "parent of a student"). A testimonial from or about a minor needs guardian consent and shows a first name at most. Staff approve each one before it is published, and may shorten it without changing its meaning. Published testimonials appear on the home, classes, and join pages. An author can withdraw permission, which unpublishes the testimonial. A testimonial from someone connected to the club, such as a coach, volunteer, or board member, says so. Follow the principles of the FTC's rules on reviews and testimonials, whether or not they legally apply to the club. Until this is built, staff can add a few testimonials as page text (`FR-CMS-04`), with each author's written permission. | Should |
+| FR-CMS-13 | Show the club's Google rating on the site: the star rating, the number of reviews, and a few recent reviews, fetched from Google's Places API with the attribution Google requires (each reviewer's name next to their review, and Google credited). Review text is not stored beyond what Google's terms allow. A plain link to the club's Google reviews is enough if this isn't built. | Could |
 
 ### 5.15 Integrations (INT)
 
@@ -457,7 +461,7 @@ erDiagram
 | Donation | A gift, with designation and acknowledgment status. |
 | Audit event | An append-only record of a sensitive action. |
 
-Other modules add: Tournament, Section, Entry, Pairing, Result, External reference (CaissaChess and US Chess IDs), Sync log; Chess identity, Game; Course, Session, Enrollment, Progress record; Article, Album, Photo, Photo tag, Page, Redirect; Volunteer profile, Clearance, Shift; Fund, Campaign, Sponsor, Grant; Asset, Checkout; Document.
+Other modules add: Tournament, Section, Entry, Pairing, Result, External reference (CaissaChess and US Chess IDs), Sync log; Chess identity, Game; Course, Session, Enrollment, Progress record; Article, Album, Photo, Photo tag, Page, Redirect, Testimonial; Survey, Survey response; Volunteer profile, Clearance, Shift; Fund, Campaign, Sponsor, Grant; Asset, Checkout; Document.
 
 ---
 
@@ -548,6 +552,7 @@ Whether the API and web UI ship as one container or two is part of the hosting A
 | Email provider | Transactional email, messages, announcements | Must | Chosen by ADR TCC-016 (for example SendGrid). Needs club domain authentication (SPF, DKIM, DMARC) |
 | Current website (www.temeculachess.com) | Content migration and redirects at cutover | Must | A Square Online store. Replaced by TCC-OS in R1, when the club stops using Square (Q20, Q28) |
 | Calendar apps | iCal feed of the public schedule | Should | |
+| Google Business Profile | The club's listing on Google Search and Maps: a review link on the site and in follow-up emails, and optionally the rating and a few reviews on the site | Should | `FR-CMS-11`. Showing reviews (`FR-CMS-13`) uses the Places API, with Google's attribution and no long-term storage of review text. Staff reply to reviews in Google Business Profile itself; Google's API for reading and replying to reviews needs an approved access request and isn't planned. Google's policies bar a business's owners and staff from reviewing it, so board members and the volunteers who run the club don't review it. Needs a verified profile (Q31) |
 | Accounting software | Transaction export | Should | Product TBD |
 | Newsletter tool | Segmented announcements | Could | Alternative to building `FR-COM-03` (ADR TCC-016) |
 | SMS provider | Opt-in texts: reminders, announcements, and messages | Should | `FR-COM-05`. Chosen with the email provider by ADR TCC-016. US carriers require business texting to be registered (A2P 10DLC or toll-free verification) |
@@ -605,6 +610,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q28 | The current site sells physical goods (sets, books) and fundraiser items (Krispy Kreme). The club stops using Square in R1: should TCC-OS sell these, or does the club stop selling them online? **Answered: the club will sell a very limited range of merch** (2026-12-18). Proposed: a Stripe payment link for each item until TCC-OS has a shop (`FR-PAY-10`). | Board |
 | Q29 | Does the club run school programs, or field teams in leagues or scholastic team events? Other clubs' sites treat both as core features. **Partly answered: no school club programs; they are a distant ambition** (2026-12-18). Still open: league or scholastic teams. | Board, coaches |
 | Q30 | Kibitz: is file exchange (`FR-GAM-03`, `FR-GAM-04`) enough, or should Kibitz run on a server for members (`FR-GAM-05`)? See the [integration notes](integrations/kibitz.md). | Kibitz maintainer, Board |
+| Q31 | Does the club have a verified Google Business Profile? Who manages it, and what is its review link? | Board |
 
 ---
 
@@ -618,6 +624,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Club night | The club's regular evening of casual or rated play. |
 | Course | A class or series of lessons with scheduled sessions, a coach, and a fee. |
 | FIDE | The International Chess Federation, which issues international ratings and titles. |
+| Google Business Profile | The club's listing on Google Search and Maps, where people leave reviews. |
 | Guardian | A parent or legal guardian who manages a minor's records and gives consent for them. |
 | Household | A group of people, usually a family, who share contacts and billing. |
 | Kibitz | A free, open-source chess coach and game database maintained by one of the club's organizers. See the [integration notes](integrations/kibitz.md). |
@@ -635,6 +642,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Staff | Anyone with a staff role (volunteer, coach, TD, content editor, Treasurer, board member, administrator). |
 | Swiss system | The most common tournament format: players aren't eliminated, and each round pairs players with similar scores. |
 | TD | Tournament Director: a certified official who runs a tournament and submits it for rating. |
+| Testimonial | A quote from a member or family that the club publishes on its site with the author's permission. |
 | Time control | How much time each player has, for example G/45;d5 (45 minutes each, with a 5-second delay per move). |
 | TLA | Tournament Life Announcement: a listing of an upcoming rated tournament published by US Chess. |
 | US Chess | The US Chess Federation, the national governing body, which issues memberships and ratings. |
@@ -654,3 +662,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.7 | 2026-12-17 | Review of the current site, a benchmark of other clubs' sites, and the 2026-12-16 planning call. New: first-visit path (`FR-MEM-16`), linked chess identities (`FR-MEM-15`), scholarship application (`FR-MEM-17`), audience tags and guardian check-in (`FR-EVT-11`, `FR-EVT-12`), private lessons (`FR-EDU-10`), sponsor a student (`FR-DON-07`), marketing numbers (`FR-FIN-08`), public policies and concern form (`FR-CMS-10`), FIDE reports (`FR-INT-10`, Won't: the FIDE TD submits them), documented API (`NFR-OPS-11`), and games, ratings, and Kibitz (new §5.16, release R2b). After review: the public site, the cutover from Square (`FR-CMS-07`), and course registration and fees move into R1, with the event registration and clearance tracking they depend on; R4 becomes Communications and content. Stripe chosen, with saved cards and monthly charges in R1 (`FR-PAY-09` now Should); until R2 and R5, tournament entries are paid event sign-ups and donations use a Stripe payment link. Q3, Q5, Q9, and Q27 answered; new Q27–Q30. `FR-EDU-10` is Could while unscheduled. |
 | 0.8 | 2026-12-18 | Answers to Q2, Q8, Q13, Q20, Q23, Q25, Q28, and Q29. Memberships run 12 months from their start (`FR-MEM-03`). Waivers and policies are written for TCC-OS. English only for now. Volunteers edit site pages from R1. Tournament postings carry full detail (`FR-TRN-08`). Messaging is email and opt-in SMS (`FR-COM-05` now Should); in-app messages (`FR-COM-07`) and partner schools (`FR-EDU-06`) become Future. New `FR-PAY-10` (a shop for club merch, Could); until then, Stripe payment links. |
 | 0.9 | 2026-12-21 | Answers from the workflows review: a first visit is free, with no account and no booking, to open play or a first lesson (`FR-MEM-16`); guardian check-in is enough, with no sign-out at pick-up (`FR-EVT-12`). |
+| 0.10 | 2026-12-23 | Community feedback: asking for Google reviews (`FR-CMS-11`, R1), feedback surveys (`FR-COM-08`), testimonials on the club's site (`FR-CMS-12`), and the club's Google rating on the site (`FR-CMS-13`, Could). Everyone is asked for a review the same way, with no rewards, as Google's policies require. New Q31 (the club's Google Business Profile). |

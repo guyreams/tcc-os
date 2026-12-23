@@ -33,7 +33,7 @@ This is a proposal for the team to react to, not a specification. It follows the
 
 **Release:** R1
 
-**Requirements:** `FR-CMS-04`, `FR-EVT-11`, `FR-MEM-16`, `FR-EVT-03`
+**Requirements:** `FR-CMS-04`, `FR-EVT-11`, `FR-MEM-16`, `FR-EVT-03`, `FR-CMS-11`
 
 A first visit is free, with no account and no booking: anyone can come to open play, or to a first lesson of a class (decided 2026-12-21).
 
@@ -44,7 +44,7 @@ A first visit is free, with no account and no booking: anyone can come to open p
 | 3 | Let us know (optional) | A short form: parent’s name and email, child’s name. No account and no payment. Visitors can skip it and just come. | Submits the form, or skips it. |
 | 4 | Confirmation | Date, time, address and what to bring. The same details arrive by email. | Adds it to their calendar. |
 | 5 | At the club | The volunteer at the door finds them, or adds them as a guest in a few fields. The visit goes on their record. | Plays, or joins the lesson. |
-| 6 | After the visit | An email the next day inviting them to join and sign up for the class. | Taps “Join the club”. |
+| 6 | After the visit | An email the next day inviting them to join and sign up for the class, with a link to review the club on Google. | Taps “Join the club”. |
 
 ## 2. Join: pick a membership, add the family, pay
 
@@ -240,3 +240,4 @@ Until R2, a tournament is entered here as a paid event, and players sign up on i
 | 2026-12-19 | Aligned with the design brief: added Renew, split check-in into volunteer check-in and parent drop-off, added releases, member and non-member class prices, the waitlist, pay once or monthly, and the full My account screens. Open questions 3 and 4 answered; Q2 and Q24 added. |
 | 2026-12-21 | Linked the design brief. Flow 8 cites `FR-EVT-09` (calendar feed); flow 9 cites `FR-COM-06` (messages to a class's families) in place of `FR-COM-03`. |
 | 2026-12-21 | Open questions 5 and 6 answered: no sign-out at pick-up (flow 7), and a free first visit to open play or a first lesson, with no account or booking (flow 1). |
+| 2026-12-23 | Flow 1: the email after a first visit links to the club's Google reviews (`FR-CMS-11`). |
