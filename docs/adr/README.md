@@ -42,4 +42,4 @@ Don't rewrite an accepted ADR. To change a decision, write a new ADR that supers
 | ADR | Title | Status | Date | Backlog |
 |---|---|---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted | 2026-12-23 | [TCC-005](https://github.com/guyreams/tcc-os/issues/5) |
-| [0002](0002-payment-processor-stripe.md) | Payment processor: Stripe | Proposed | 2026-12-23 | [TCC-015](https://github.com/guyreams/tcc-os/issues/11) |
+| [0002](0002-payment-processor-stripe.md) | Payment processor: Stripe | Accepted | 2026-12-23 | [TCC-015](https://github.com/guyreams/tcc-os/issues/11) |

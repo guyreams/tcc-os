@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-23 |
 | Backlog | [TCC-015](https://github.com/guyreams/tcc-os/issues/11) |
 | Requirements | `FR-PAY-01` to `FR-PAY-10`, `FR-DON-01`, `FR-DON-02`, `FR-EVT-05`, `FR-MEM-06`, `NFR-SEC-03`, `NFR-SEC-05` |
-| Reviewed by | Pending: at least one other contributor |
+| Reviewed by | Repository owner, approved 2026-12-23 |
 
 ## Context
 
