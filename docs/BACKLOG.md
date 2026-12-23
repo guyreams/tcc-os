@@ -4,7 +4,7 @@ The work needed to deliver the [requirements](REQUIREMENTS.md), grouped into rel
 
 This file is the roadmap. The issues are the source of truth for details, discussion, and status, and the board for current priority and size; the values below are the plan as of the last update. To add an item, open an issue with the next free `TCC-###` ID in its title, add it to the board, and add a row here.
 
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
 ## How to read this backlog
 
@@ -130,7 +130,7 @@ R1 also replaces the Square Online site at www.temeculachess.com (decided 2026-1
 | [TCC-063](https://github.com/guyreams/tcc-os/issues/44) | Renewal reminders and online renewal | P0 | M | FR-MEM-06 | TCC-061, TCC-090 |
 | [TCC-064](https://github.com/guyreams/tcc-os/issues/45) | Versioned waivers and policies; acceptance capture, including by guardians | P0 | M | FR-MEM-07, NFR-PRV-04, NFR-PRV-09 | TCC-050, Q8 |
 | [TCC-065](https://github.com/guyreams/tcc-os/issues/46) | Scholarship and fee-waiver memberships | P1 | S | FR-MEM-12 | TCC-061 |
-| [TCC-208](https://github.com/guyreams/tcc-os/issues/149) | First-visit path: free trial class booking and guest visits | P1 | M | FR-MEM-16 | TCC-080, TCC-101 |
+| [TCC-208](https://github.com/guyreams/tcc-os/issues/149) | First-visit path: free open play and first lesson with no account or booking, and guest visits recorded at check-in | P1 | M | FR-MEM-16 | TCC-080, TCC-081, TCC-101 |
 | [TCC-226](https://github.com/guyreams/tcc-os/issues/165) | Write the liability waiver, code of conduct, safe play policy, photo and media consent, and privacy policy, and get the text approved | P0 | S | FR-MEM-07, FR-CMS-10, NFR-PRV-04 | — |
 
 ### E7: Payments
@@ -156,7 +156,7 @@ R1 also replaces the Square Online site at www.temeculachess.com (decided 2026-1
 | [TCC-082](https://github.com/guyreams/tcc-os/issues/55) | Attendance history | P0 | S | FR-EVT-04 | TCC-081 |
 | [TCC-083](https://github.com/guyreams/tcc-os/issues/56) | Drop-in fees at check-in | P1 | M | FR-EVT-05 | TCC-072, TCC-081 |
 | [TCC-209](https://github.com/guyreams/tcc-os/issues/151) | Audience tags on events and a schedule filter | P1 | S | FR-EVT-11 | TCC-080 |
-| [TCC-210](https://github.com/guyreams/tcc-os/issues/152) | Guardian check-in and sign-out by QR code or wall tablet | P1 | M | FR-EVT-12 | TCC-081 |
+| [TCC-210](https://github.com/guyreams/tcc-os/issues/152) | Guardian check-in by QR code or wall tablet | P1 | M | FR-EVT-12 | TCC-081 |
 
 ### E9: Admin area, email, and reports
 

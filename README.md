@@ -21,7 +21,7 @@ In release order:
 
 - **Members and memberships** (R1): profiles, households and guardians, membership types, online join and renewal, waivers and consents, payments with emailed receipts.
 - **Club schedule and check-in** (R1): the club calendar, recurring events, and check-in on a phone or tablet.
-- **Classes** (R1): online class sign-up and payment, and a free trial class for first-time visitors.
+- **Classes** (R1): online class sign-up and payment. A first visit is free: open play or a first lesson, with no account needed.
 - **Website** (R1): a new public site replacing the Square site at www.temeculachess.com, with pages volunteers edit themselves.
 - **Admin area** (R1): one place for staff to manage everything, with access based on their roles.
 - **Tournaments** (R2): registration and entry fees, postings, pairings, and results, connected to CaissaChess (the TDs' tournament software) and US Chess.

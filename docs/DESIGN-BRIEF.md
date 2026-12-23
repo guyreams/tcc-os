@@ -1,6 +1,6 @@
 # TCC-OS: functionality brief for design mockups
 
-As of 2026-12-18. Related: [Requirements](REQUIREMENTS.md) · [Backlog](BACKLOG.md) · [Workflows](WORKFLOWS.md)
+As of 2026-12-21. Related: [Requirements](REQUIREMENTS.md) · [Backlog](BACKLOG.md) · [Workflows](WORKFLOWS.md)
 
 ## Overview
 
@@ -22,7 +22,7 @@ One person can hold several roles: a parent can also be a volunteer and a board 
 
 | Role | Who they are | What they do in TCC-OS |
 | --- | --- | --- |
-| Public visitor | Anyone, not signed in | Read the site, view the schedule and tournaments, book a free trial class, join, sign up for classes and events, donate |
+| Public visitor | Anyone, not signed in | Read the site, view the schedule and tournaments, come for a free first visit, join, sign up for classes and events, donate |
 | Member | Adult member | Manage their profile, renew, register for things, view their own history and receipts |
 | Guardian | Parent or legal guardian of a junior | Everything a member does, for the whole household; consent on a child's behalf |
 | Junior | Member under 18 | Usually no login: a guardian manages them. Under-13s never have a login; 13–17 may get a limited one later |
@@ -42,12 +42,12 @@ The public site launches in R1 with the home, schedule, classes, join, policies,
 
 | Page | What it shows and does | Release |
 | --- | --- | --- |
-| Home | Upcoming events, latest articles, featured photos, clear routes to join, book a trial class, and sign up for classes | R1 (articles and photos fill in from R4) |
+| Home | Upcoming events, latest articles, featured photos, clear routes to a free first visit, joining, and class sign-up | R1 (articles and photos fill in from R4) |
 | Schedule | Club calendar as a month view and a list. Event types include club night, casual play, class session, camp, tournament, lecture, simul, social, meeting, and outreach. Filters by audience (kids, adults, beginners, women and girls, all). Calendar subscribe link (iCal) | R1 |
 | Event page | Date, time, place, description, capacity, member and non-member price, register button, and a waitlist when full | R1 |
 | Classes | List of classes with level, coach, age or grade range, location, sessions, and price (whole course or drop-in, member and non-member) | R1 |
 | Class page | Details, session dates, spots left, register and pay, or join the waitlist | R1 |
-| Free trial and guest visit | Book a free trial class or register a guest visit without joining. Replaces today's Google Form | R1 |
+| Free trial and guest visit | A first visit is free, with no account and no booking: anyone can come to open play or a first lesson. An optional short form lets a visitor say they're coming. Replaces today's Google Form | R1 |
 | Join | Choose a membership type (such as adult, junior, senior, family), add household members, accept waivers, pay once or monthly. A membership runs 12 months from the day it starts | R1 |
 | Policies | Code of conduct, safe play and youth-protection policy, privacy policy, and a private form to raise a concern with designated board members | R1 |
 | About and other pages | Pages volunteers create and edit: about the club, and content moved from the current site | R1 |
@@ -82,7 +82,7 @@ The member area is built around the household, because a parent usually acts for
 | Attendance | Which club nights, events, and class sessions each person attended | R1 |
 | Waivers and consents | Liability waiver, code of conduct, photo and media consent, privacy policy: what was accepted, by whom, for whom, and when. New versions ask for acceptance at next sign-in | R1 |
 | Email and text preferences | Which optional emails and text messages to receive, with unsubscribe. Text messages start in R4 | R1 |
-| Guardian check-in | A parent scans a QR code at the door (or uses a wall tablet) to check a child in at drop-off and out at pick-up | R1 |
+| Guardian check-in | A parent scans a QR code at the door (or uses a wall tablet) to check a child in at drop-off. There's no sign-out at pick-up | R1 |
 | My games | Submit a game (upload or paste PGN), link it to a club event, round, and opponent. List of my games, export to PGN. A guardian submits for a child | R2b |
 | Game analysis | A link to a Kibitz-annotated game, player profile, or prep sheet | Later (Could) |
 | Scholarship request | A private form for a family to ask for a reduced or free membership or class | Later (Could) |
@@ -140,8 +140,8 @@ These seven flows carry most of the club's traffic. The first six ship in R1. Mo
 
 ### First visit (R1)
 
-1. A visitor books a free trial class or registers a guest visit, without joining.
-2. Staff see the visit on that person's record when they arrive.
+1. A visitor comes to open play or a first lesson for free, with no account and no booking. They can fill in a short form to say they're coming, or just turn up.
+2. At the door, the volunteer finds them or adds them as a guest, and the visit goes on their record.
 3. Afterwards, the visitor is invited to join.
 
 ### Club night check-in (R1)
@@ -151,11 +151,10 @@ These seven flows carry most of the club's traffic. The first six ship in R1. Mo
 3. One tap checks the person in.
 4. For a walk-in, they add the person in a few fields and take the drop-in fee in cash or by card.
 
-### Parent drop-off and pick-up (R1)
+### Parent drop-off (R1)
 
 1. A parent scans the QR code at the door, or uses a wall tablet.
-2. They pick their child and check them in. The record shows who dropped the child off and when.
-3. They do the same at pick-up.
+2. They pick their child and check them in. The record shows who dropped the child off and when. There's no sign-out at pick-up.
 
 ### Renew (R1)
 

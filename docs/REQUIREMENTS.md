@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.8 |
-| Last updated | 2026-12-18 |
+| Version | 0.9 |
+| Last updated | 2026-12-21 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
 ---
@@ -151,7 +151,7 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | FR-MEM-13 | Show a member's US Chess ID, ratings, and US Chess membership expiry on their profile, kept current through the US Chess integration (`FR-INT-02`). Flag expired US Chess memberships to the member and to TDs. | Should |
 | FR-MEM-14 | Members can add a profile photo and choose what other members can see. Usernames on chess sites moved to `FR-MEM-15`. | Could |
 | FR-MEM-15 | Linked chess identities on every profile: US Chess ID, FIDE ID, Chess.com, Lichess, Kibitz, and any other chess site (a label plus a handle or link). Ratings are shown where a source provides them. A guardian controls what is shown for a minor. | Should |
-| FR-MEM-16 | First-visit path: a visitor books a free trial class or registers a guest visit without joining; staff see trial and guest visits on the person's record, and the system prompts the visitor to join afterwards. Replaces today's Google Form. | Should |
+| FR-MEM-16 | First-visit path: a first visit is free and needs no account and no booking. Anyone can come to open play, or to a first lesson of a class (decided 2026-12-21). A visitor can say they're coming with a short form, without an account or payment, or just come; staff record the guest visit at check-in. Staff see trial and guest visits on the person's record, and the system prompts the visitor to join afterwards. Replaces today's Google Form. | Should |
 | FR-MEM-17 | A family can apply for a scholarship or fee waiver through a private form; authorized roles review it and grant it under `FR-MEM-12`. | Could |
 
 ### 5.3 Payments (PAY)
@@ -184,7 +184,7 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | FR-EVT-09 | Publish an iCal feed of the public schedule. | Should |
 | FR-EVT-10 | Manage venues with notes such as access instructions and key holders. | Could |
 | FR-EVT-11 | Events carry audience tags (kids, adults, beginners, women and girls, all), and the public schedule can be filtered by them. | Should |
-| FR-EVT-12 | Guardian check-in: a parent or guardian checks a minor in themselves, by scanning a QR code at the door or on a wall tablet, and the record shows who dropped the child off and when. Sign-out at pick-up is recorded the same way. | Should |
+| FR-EVT-12 | Guardian check-in: a parent or guardian checks a minor in themselves, by scanning a QR code at the door or on a wall tablet, and the record shows who dropped the child off and when. Check-in is enough: there is no sign-out at pick-up (decided 2026-12-21). | Should |
 
 ### 5.5 Tournaments (TRN)
 
@@ -653,3 +653,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.6 | 2026-12-16 | Future TD console added as potential, unscheduled requirements (`FR-TRN-11` to `FR-TRN-14`, `FR-INT-09`), with open question Q26. |
 | 0.7 | 2026-12-17 | Review of the current site, a benchmark of other clubs' sites, and the 2026-12-16 planning call. New: first-visit path (`FR-MEM-16`), linked chess identities (`FR-MEM-15`), scholarship application (`FR-MEM-17`), audience tags and guardian check-in (`FR-EVT-11`, `FR-EVT-12`), private lessons (`FR-EDU-10`), sponsor a student (`FR-DON-07`), marketing numbers (`FR-FIN-08`), public policies and concern form (`FR-CMS-10`), FIDE reports (`FR-INT-10`, Won't: the FIDE TD submits them), documented API (`NFR-OPS-11`), and games, ratings, and Kibitz (new §5.16, release R2b). After review: the public site, the cutover from Square (`FR-CMS-07`), and course registration and fees move into R1, with the event registration and clearance tracking they depend on; R4 becomes Communications and content. Stripe chosen, with saved cards and monthly charges in R1 (`FR-PAY-09` now Should); until R2 and R5, tournament entries are paid event sign-ups and donations use a Stripe payment link. Q3, Q5, Q9, and Q27 answered; new Q27–Q30. `FR-EDU-10` is Could while unscheduled. |
 | 0.8 | 2026-12-18 | Answers to Q2, Q8, Q13, Q20, Q23, Q25, Q28, and Q29. Memberships run 12 months from their start (`FR-MEM-03`). Waivers and policies are written for TCC-OS. English only for now. Volunteers edit site pages from R1. Tournament postings carry full detail (`FR-TRN-08`). Messaging is email and opt-in SMS (`FR-COM-05` now Should); in-app messages (`FR-COM-07`) and partner schools (`FR-EDU-06`) become Future. New `FR-PAY-10` (a shop for club merch, Could); until then, Stripe payment links. |
+| 0.9 | 2026-12-21 | Answers from the workflows review: a first visit is free, with no account and no booking, to open play or a first lesson (`FR-MEM-16`); guardian check-in is enough, with no sign-out at pick-up (`FR-EVT-12`). |
