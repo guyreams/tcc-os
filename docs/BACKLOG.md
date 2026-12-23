@@ -417,7 +417,7 @@ Ideas we're not planning yet. Move one into a release by pull request, with a re
 - One-click Meta ads for a new class or event from the admin area
 - Private lessons and coach directory (`FR-EDU-10`), scholarship application (`FR-MEM-17`), sponsor a student (`FR-DON-07`), and marketing numbers (`FR-FIN-08`): requirements added in 0.7, not yet scheduled
 - A shop for club merch in TCC-OS (`FR-PAY-10`); until then, Stripe payment links (Q28)
-- Read employee status from ADP automatically (`FR-VOL-08`; needs ADP API Central, offered only for ADP Workforce Now, Q32)
+- Read employee status from ADP automatically (`FR-VOL-08`; the club uses RUN Powered by ADP, which ADP API Central does not cover; RUN's APIs need the ADP Marketplace partner program)
 - Read and reply to Google reviews from the admin area (Google's API for this needs an approved access request; staff reply in Google Business Profile for now)
 
 ---

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Version | 0.13 |
+| Version | 0.14 |
 | Last updated | 2026-12-23 |
 | Related | [Backlog](BACKLOG.md) · [Contributing](../CONTRIBUTING.md) |
 
@@ -27,7 +27,7 @@ This document says **what** the system must do and the qualities it must have. I
 | US Chess | Ratings, memberships, and the TD interface for rating events. It has an API. | TCC-OS looks up players and ratings and supports rating submission (`FR-INT-02`, `FR-INT-03`). |
 | Website | www.temeculachess.com, a Square Online store: memberships, classes, tournament entries, sponsorships, and donations are sold as shop products; the calendar is an embedded Google Calendar; trial-class and FIDE ID sign-ups are Google Forms | Replaced by TCC-OS's public site in R1, and the club stops using Square (`FR-CMS-04`, `FR-CMS-07`). |
 | Kibitz | A free, open-source desktop chess coach and game database (macOS, Windows, and Linux) maintained by one of the club's organizers. It has no server, accounts, or web API today. See the [Kibitz integration notes](integrations/kibitz.md). | TCC-OS keeps the club's games and identities and exports them in a form Kibitz imports (`FR-GAM-03`, `FR-GAM-04`). |
-| Payroll and HR | The club's ADP account, for paid staff | Stays the system of record for employment and pay; TCC-OS records only who is an employee (`FR-VOL-08`). |
+| Payroll and HR | The club's RUN Powered by ADP account (ADP's small-business payroll), for paid staff | Stays the system of record for employment and pay; TCC-OS records only who is an employee (`FR-VOL-08`). |
 | Membership records, payments, email lists | TBD ([Q1](#11-open-questions)) | Imported into TCC-OS in R1. |
 
 ### 1.3 How to read this document
@@ -232,7 +232,7 @@ The **minimum viable product (R1)** is: the club stops keeping membership in spr
 | FR-VOL-05 | Log volunteer hours and produce letters confirming service hours (for example, for student community-service requirements). | Could |
 | FR-VOL-06 | Every TD, coach (instructor), and volunteer needs a passed background check (decided 2026-12-23). When someone creates a TD, coach, or volunteer profile, or is given one of those roles, it stays pending until their onboarding checklist is complete (`FR-VOL-07`): a passed background check, completed mandated-reporter training, and a current CalVECHS waiver. While it is pending, the person gets none of the role's permissions: they can't be assigned to an event, course, or tournament, check anyone in, or see rosters or minors' information. Only designated board members record and see check results, and only the result, date, and expiry are stored. People already in these roles when TCC-OS launches start as pending and must be cleared by a deadline the board sets. Checks follow California's law for youth service organizations (AB 506, Business and Professions Code § 18975), which also requires mandated-reporter training and a written child abuse prevention policy (`FR-CMS-10`). | Must |
 | FR-VOL-07 | Onboarding checklist for every TD, coach, and volunteer, following the club's governance process (decided 2026-12-23): (1) a signed CalVECHS waiver agreement (DOJ form BCIA 9018), renewed every year; (2) fingerprints taken by Certifix Live Scan on the CalVECHS request form (BCIA 8016VECHS), as an employee or a volunteer (`FR-VOL-08`), with the date recorded; (3) the result of the California DOJ's CalVECHS check, recorded by a designated board member; (4) a dated certificate of California's mandated-reporter training (the Department of Social Services' online course, or an equivalent). The person sees what they still need to do, and staff see each person's progress. A subsequent arrest notification from DOJ suspends the person's roles until a designated board member reviews it. TCC-OS sends nothing to Certifix or DOJ: people and the board use those services directly, and TCC-OS records the outcome. | Must |
-| FR-VOL-08 | Paid staff are employees in the club's ADP account, which stays the system of record for employment, pay, and tax records. TCC-OS records only whether a TD, coach, or volunteer is an employee, and their ADP employee ID; the onboarding checklist uses this to choose the CalVECHS applicant type. TCC-OS never stores pay, tax, bank, or Social Security information. Staff enter employee status by hand; reading it from ADP needs ADP API Central, which ADP offers only for ADP Workforce Now (Q32). | Must |
+| FR-VOL-08 | Paid staff are employees in the club's ADP account (RUN Powered by ADP, decided 2026-12-23), which stays the system of record for employment, pay, and tax records. TCC-OS records only whether a TD, coach, or volunteer is an employee, and their ADP employee ID; the onboarding checklist uses this to choose the CalVECHS applicant type. TCC-OS never stores pay, tax, bank, or Social Security information. Staff enter employee status by hand: ADP API Central, which would let TCC-OS read it, is not offered for RUN, and RUN's APIs are available only through the ADP Marketplace partner program. | Must |
 
 ### 5.8 Donations and fundraising (DON)
 
@@ -566,7 +566,7 @@ Whether the API and web UI ship as one container or two is part of the hosting A
 | California DOJ CalVECHS | Criminal history checks for employees and volunteers who work with children | Must | The club enrolls as a qualified entity. Designated board members receive results and record the outcome in TCC-OS (`FR-VOL-07`); no system integration. Enrollment deadline for entities already running checks under Penal Code § 11105.3: January 1, 2027 (Q7) |
 | Certifix | Live Scan fingerprinting for CalVECHS checks | Must | People book and attend Live Scan with the CalVECHS request form; TCC-OS records the date. No system integration |
 | Mandated-reporter training | California's training for staff and volunteers of youth organizations (AB 506) | Must | The Department of Social Services' online course, or an equivalent; people upload their certificate (`FR-VOL-07`) |
-| ADP | Employment, pay, and tax records for paid staff | Must | The club's existing account stays the system of record (`FR-VOL-08`). TCC-OS stores only employee status and ID. Reading it automatically needs ADP API Central, offered only for ADP Workforce Now (Q32) |
+| ADP | Employment, pay, and tax records for paid staff | Must | The club uses RUN Powered by ADP (decided 2026-12-23), which stays the system of record (`FR-VOL-08`). TCC-OS stores only employee status and ID, entered by hand: ADP API Central is not offered for RUN, and RUN's APIs are available only through the ADP Marketplace partner program |
 
 ---
 
@@ -620,7 +620,7 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | Q29 | Does the club run school programs, or field teams in leagues or scholastic team events? Other clubs' sites treat both as core features. **Partly answered: no school club programs; they are a distant ambition** (2026-12-18). Still open: league or scholastic teams. | Board, coaches |
 | Q30 | Kibitz: is file exchange (`FR-GAM-03`, `FR-GAM-04`) enough, or should Kibitz run on a server for members (`FR-GAM-05`)? See the [integration notes](integrations/kibitz.md). | Kibitz maintainer, Board |
 | Q31 | Does the club have a verified Google Business Profile? Who manages it, and what is its review link? **Answered: the profile is verified, and the repository owner manages it** (2026-12-23). The review link goes on the site when it is built (TCC-227). | Board |
-| Q32 | ADP: which product does the club use (for example, RUN or Workforce Now)? Which TDs, coaches, and volunteers are paid employees, and who administers the account? | Board, Treasurer |
+| Q32 | ADP: which product does the club use? Which TDs, coaches, and volunteers are paid employees, and who administers the account? **Partly answered: the club uses RUN Powered by ADP, so employee status is entered by hand** (decided 2026-12-23; `FR-VOL-08`). Still open: which staff are paid employees, and who administers the account. | Board, Treasurer |
 
 ---
 
@@ -676,3 +676,4 @@ To be confirmed. If one turns out to be wrong, the affected requirements need re
 | 0.11 | 2026-12-23 | Basic articles move into R1 (decided 2026-12-23): writing and publishing with categories and images, the articles pages, and pinning an announcement to the home page (`FR-CMS-01`). Starting categories: Announcements, Results and event reports, Why chess, and Club news. Scheduling ahead and members-only articles stay in R4; new `FR-CMS-14` emails an article to members (R4). The consent check covers photos in articles (`FR-CMS-03`); until it is built, the editor confirms consent for people shown. |
 | 0.12 | 2026-12-23 | Background checks: every TD, coach, and volunteer needs a passed background check, and their role stays pending until one is recorded (`FR-VOL-06`, R1). `FR-VOL-02` lists mandated-reporter training among clearances, following California's AB 506. Q7 partly answered; Q31 answered (the club's Google Business Profile is verified). |
 | 0.13 | 2026-12-23 | Staff governance (decided 2026-12-23): an onboarding checklist for every TD, coach, and volunteer, with a yearly CalVECHS waiver, Certifix Live Scan fingerprints, the DOJ CalVECHS result, and mandated-reporter training (`FR-VOL-07`); paid staff are employees in the club's ADP account, the system of record for pay (`FR-VOL-08`). Roles stay pending until the checklist is complete (`FR-VOL-06`). New integrations rows; Q7 updated; new Q32 (ADP). |
+| 0.14 | 2026-12-23 | ADP product (decided 2026-12-23): the club uses RUN Powered by ADP. ADP API Central is not offered for RUN, so employee status stays a manual entry (`FR-VOL-08`). Current systems and integrations rows updated; Q32 partly answered. |
