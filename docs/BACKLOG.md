@@ -29,11 +29,11 @@ The order follows the club's priorities as of 2026-12-18. The board may reorder 
 | Release | Goal | Done when |
 |---|---|---|
 | **R0: Foundations** | A secure, deployable skeleton | A user can sign in to the staging app, roles are enforced, the audit log records changes, and every merge to `main` deploys to staging automatically. |
-| **R1: Membership MVP** | Retire the membership spreadsheets and the Square site: memberships, class sign-up, the club schedule, and the public website run on TCC-OS | Existing members are imported; people join, pay, and renew online; families sign up and pay for classes; staff set the schedule and work from the admin area; volunteers check people in at club night; www.temeculachess.com points to TCC-OS, volunteers edit its pages, and the Square store is closed. |
+| **R1: Membership MVP** | Retire the membership spreadsheets and the Square site: memberships, class sign-up, the club schedule, and the public website run on TCC-OS | Existing members are imported; people join, pay, and renew online; families sign up and pay for classes; staff set the schedule and work from the admin area; volunteers check people in at club night; www.temeculachess.com points to TCC-OS, volunteers edit its pages and post articles, and the Square store is closed. |
 | **R2: Tournaments** | Tournament registration, fees, postings, and results, connected to CaissaChess and US Chess | Players register and pay online with US Chess eligibility checks; registrations reach CaissaChess; postings, pairings, and results are published. |
 | **R2b: Games, ratings, and Kibitz** | The club's games and each member's chess identities in one place | Members link their chess accounts and submit games; the club game database and leaderboard are live; Kibitz imports club games and identities. |
 | **R3: Courses** | The rest of courses: check-in, rosters, discounts, and refunds | Coaches check students in from a phone and see rosters with restricted medical information; sibling discounts and the refund policy apply online; TD and coaching certifications are tracked. |
-| **R4: Communications and content** | Email and SMS messaging, feedback and testimonials, articles and photos, and a home page that features them | Staff message members and groups by email and SMS; families give feedback after classes and events; articles, photos, and testimonials are published with consent checks; the home page features the latest articles and photos. |
+| **R4: Communications and content** | Email and SMS messaging, feedback and testimonials, photos, more article features, and a home page that features them | Staff message members and groups by email and SMS; families give feedback after classes and events; photos and testimonials are published with consent checks; articles can be scheduled, members-only, or emailed; the home page features the latest articles and photos. |
 | **R5: Donations, volunteers, and operations** | Fundraising, the Treasurer's reporting, and club operations | Online donations with compliant acknowledgments; finance reports and accounting export; volunteer shifts; equipment and documents tracked. |
 | **Future: Potential features** | Ideas the club may build later, tracked as issues but not scheduled | The club moves an item into a release. |
 
@@ -205,6 +205,7 @@ Shared registration and fee handling, used by courses in R1 and tournaments in R
 | [TCC-190](https://github.com/guyreams/tcc-os/issues/128) | ADR: content management (built in or headless CMS) for site pages, articles, and photos, and photo storage, resizing, and delivery | P0 | S | FR-CMS-01, FR-CMS-02, FR-CMS-04 | TCC-005 |
 | [TCC-206](https://github.com/guyreams/tcc-os/issues/154) | Basic public site: home, schedule, classes, and join pages in the chosen design | P0 | L | FR-CMS-04 | TCC-012, TCC-100, TCC-190, TCC-215 |
 | [TCC-225](https://github.com/guyreams/tcc-os/issues/166) | Site pages that staff and volunteers edit: page text and images, and new simple pages such as About | P0 | M | FR-CMS-04 | TCC-190, TCC-206 |
+| [TCC-191](https://github.com/guyreams/tcc-os/issues/129) | Basic articles: write and publish with categories and images, an articles page and article pages, the latest articles and a pinned announcement on the home page | P1 | M | FR-CMS-01 | TCC-190, TCC-225 |
 | [TCC-211](https://github.com/guyreams/tcc-os/issues/155) | Public policies page and private concern form | P1 | S | FR-CMS-10 | TCC-206 |
 | [TCC-227](https://github.com/guyreams/tcc-os/issues/170) | Ask for Google reviews: a review link on the site and in the follow-up emails after a first visit, a course, or a tournament, sent to everyone alike | P2 | S | FR-CMS-11 | TCC-090, TCC-206, Q31 |
 | [TCC-196](https://github.com/guyreams/tcc-os/issues/134) | Website cutover from www.temeculachess.com: content migration, redirects, domain move | P0 | M | FR-CMS-07 | TCC-206, TCC-225, TCC-226, Q20 |
@@ -301,12 +302,13 @@ See the [Kibitz integration notes](integrations/kibitz.md).
 | [TCC-112](https://github.com/guyreams/tcc-os/issues/75) | Opt-in SMS for reminders, announcements, and messages, through the provider chosen in TCC-016 | P1 | M | FR-COM-05 | TCC-016, TCC-091 |
 | [TCC-111](https://github.com/guyreams/tcc-os/issues/74) | Message templates editable by admins | P1 | M | FR-COM-04 | TCC-090 |
 | [TCC-228](https://github.com/guyreams/tcc-os/issues/171) | Feedback surveys after a first visit, a course, or a tournament, with results for staff and coaches | P1 | M | FR-COM-08 | TCC-090, TCC-101 |
+| [TCC-231](https://github.com/guyreams/tcc-os/issues/175) | Email an article to members or a segment, with a link back to the site | P2 | S | FR-CMS-14 | TCC-110, TCC-191 |
 
 ### E18: Content and website (continued)
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| [TCC-191](https://github.com/guyreams/tcc-os/issues/129) | Articles: write, schedule, and publish, public or members-only | P0 | L | FR-CMS-01, FR-CMS-05 | TCC-190 |
+| [TCC-232](https://github.com/guyreams/tcc-os/issues/176) | Articles: schedule publishing ahead, and members-only articles | P1 | S | FR-CMS-01, FR-CMS-05 | TCC-191 |
 | [TCC-192](https://github.com/guyreams/tcc-os/issues/130) | Photo albums: bulk upload from a phone, captions, automatic resizing, location data removed | P0 | L | FR-CMS-02, NFR-PRV-08 | TCC-190 |
 | [TCC-193](https://github.com/guyreams/tcc-os/issues/131) | Photo consent checks before publishing | P0 | M | FR-CMS-03, NFR-PRV-03 | TCC-064, TCC-192 |
 | [TCC-194](https://github.com/guyreams/tcc-os/issues/132) | Home page that features the latest articles, photos, and tournaments, building on the R1 site and its page editing | P0 | L | FR-CMS-04 | TCC-180, TCC-191, TCC-225 |

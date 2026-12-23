@@ -38,11 +38,11 @@ The heaviest users are guardians signing up their children, and volunteers check
 
 ## Public site
 
-The public site launches in R1 with the home, schedule, classes, join, policies, about, and merch pages, and replaces the Square store at that point. Content is moved from the current site where possible. From R1, volunteers create and edit page text and images themselves, so they can supply the rest. Other pages arrive with their releases.
+The public site launches in R1 with the home, schedule, classes, join, policies, about, articles, and merch pages, and replaces the Square store at that point. Content is moved from the current site where possible. From R1, volunteers create and edit page text and images themselves, so they can supply the rest. Other pages arrive with their releases.
 
 | Page | What it shows and does | Release |
 | --- | --- | --- |
-| Home | Upcoming events, latest articles, featured photos, testimonials from members and families, a "Review us on Google" link, and clear routes to a free first visit, joining, and class sign-up | R1 (articles, photos, and testimonials fill in from R4) |
+| Home | Upcoming events, a pinned announcement, latest articles, featured photos, testimonials from members and families, a "Review us on Google" link, and clear routes to a free first visit, joining, and class sign-up | R1 (photos and testimonials fill in from R4) |
 | Schedule | Club calendar as a month view and a list. Event types include club night, casual play, class session, camp, tournament, lecture, simul, social, meeting, and outreach. Filters by audience (kids, adults, beginners, women and girls, all). Calendar subscribe link (iCal) | R1 |
 | Event page | Date, time, place, description, capacity, member and non-member price, register button, and a waitlist when full | R1 |
 | Classes | List of classes with level, coach, age or grade range, location, sessions, and price (whole course or drop-in, member and non-member) | R1 |
@@ -57,7 +57,7 @@ The public site launches in R1 with the home, schedule, classes, join, policies,
 | Tournament page | The full announcement, as detailed as possible, because players read every line: dates, venue and parking, sections, time control, rounds and round times, bye policy, entry fees by date and membership, prizes, rating system, required memberships, registration deadline, TD, and contact. Advance entry list. Live pairings and standings each round, readable on a phone. Final results | R2 |
 | Leaderboard | Club ratings and rating gains, most active players, honor roll of club champions, challenge ladder | R2b |
 | Game database | Club games by player, event, and opening, with head-to-head records; a viewer for a single game | R2b |
-| Articles | Article list by category, and the article page | R4 |
+| Articles | Article list by category (Announcements, Results and event reports, Why chess, Club news), and the article page. A results or event report links to its event or tournament and its photos | R1 (scheduled and members-only articles in R4) |
 | Photos | Albums, each linked to an event, tournament, or class | R4 |
 | Contact | Contact form with spam protection | R4 |
 | Coach directory | Coaches who opt in, with a way to request a private lesson | Later (Could) |
@@ -109,7 +109,7 @@ The admin area is one place where staff run every part of the club, with menus b
 | Tournaments | TDs | Set up a tournament and its sections (created or linked in CaissaChess) with every detail of the posting, review entries and eligibility flags, see sync status and errors with CaissaChess and retry, publish the posting, pairings, and results | R2 |
 | Games and ratings | Staff | Manage the club game database, leaderboard, and ladder; export games and identities for Kibitz | R2b |
 | Messaging | Staff | Announcements by email or text message to groups (all members, guardians of juniors, volunteers, an event's registrants, lapsed members). Message one person, a household, a class's families, or a tournament's players. Editable templates. Texts go only to people who opted in | R4 |
-| Articles and photos | Content editors | Articles from draft to scheduled to published. Photo albums with bulk upload from a phone, and a consent check that tags who is shown and keeps out anyone without media consent. Member photo submissions to approve | R4 |
+| Articles and photos | Content editors | Articles from draft to published, with a category, and pinning an announcement to the home page; scheduling ahead comes later. Photo albums with bulk upload from a phone, and a consent check that tags who is shown and keeps out anyone without media consent. Member photo submissions to approve | R1 (articles), R4 (scheduling, albums, consent check) |
 | Donations | Treasurer | Donations, IRS-compliant thank-you letters, annual giving statements, in-kind gifts, campaigns, sponsors, grants | R5 |
 | Reports | Treasurer, board | CSV exports (each one logged), income by category, accounting export, program and impact reports, year-end pack | R1 (exports), R5 |
 | Settings | Administrators | Club name, address, EIN, logo, email sender, fees, waiver and policy text with versions; assign roles; audit log viewer; full data export; delete or anonymize a person | R1 |
@@ -197,11 +197,11 @@ The backlog's design task (TCC-215) asks for four home page directions. A pre-vo
 | Release | What it adds for users | Suggested design depth now |
 | --- | --- | --- |
 | R0: Foundations | Sign-in, roles, and the audit log; nothing public yet | Sign-in screen |
-| R1: Membership MVP | Public site; join and renew, with monthly payment; class and event sign-up and payment, with tournament entries sold as paid events; schedule; volunteer and parent check-in; site pages volunteers edit; a link to review the club on Google; merch through Stripe links; admin basics; volunteer clearances | Full mockups |
+| R1: Membership MVP | Public site; join and renew, with monthly payment; class and event sign-up and payment, with tournament entries sold as paid events; schedule; volunteer and parent check-in; site pages volunteers edit; articles; a link to review the club on Google; merch through Stripe links; admin basics; volunteer clearances | Full mockups |
 | R2: Tournaments | Tournament pages, online entry with eligibility checks, live pairings and results, US Chess ratings on profiles | Tournament page and entry flow |
 | R2b: Games, ratings, and Kibitz | Game submission, club game database, leaderboard, challenge ladder, exports for Kibitz | Sketches of the leaderboard and a game page |
 | R3: Courses | Coach check-in from rosters, restricted medical notes, sibling discounts, refund policy, certifications | Coach roster on a phone |
-| R4: Communications and content | Email and text messages to members and groups, feedback surveys, articles, photo albums with consent checks, testimonials, a home page that features them | Article and album pages, and a testimonials block |
+| R4: Communications and content | Email and text messages to members and groups, feedback surveys, scheduled, members-only, and emailed articles, photo albums with consent checks, testimonials, a home page that features them | Album pages and a testimonials block |
 | R5: Donations, volunteers, and operations | Donation form, donor thank-you letters, finance reports, volunteer shifts, equipment, documents | Not yet |
 | Future | A TD console for running tournaments inside TCC-OS | Not yet |
 
