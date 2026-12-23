@@ -189,8 +189,8 @@ Shared registration and fee handling, used by courses in R1 and tournaments in R
 | [TCC-130](https://github.com/guyreams/tcc-os/issues/83) | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
 | [TCC-131](https://github.com/guyreams/tcc-os/issues/84) | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
 | [TCC-233](https://github.com/guyreams/tcc-os/issues/178) | Background check before a TD, coach, or volunteer role becomes active; existing staff cleared by a deadline | P0 | M | FR-VOL-06, NFR-PRV-02 | TCC-041, TCC-131 |
-| TCC-234 | Onboarding checklist for TDs, coaches, and volunteers: CalVECHS waiver, Certifix Live Scan, DOJ result, and mandated-reporter training | P0 | M | FR-VOL-07 | TCC-131, TCC-233 |
-| TCC-235 | Employee status and ADP employee ID on staff records, with no pay or tax data | P1 | S | FR-VOL-08 | TCC-130, Q32 |
+| [TCC-234](https://github.com/guyreams/tcc-os/issues/180) | Onboarding checklist for TDs, coaches, and volunteers: CalVECHS waiver, Certifix Live Scan, DOJ result, and mandated-reporter training | P0 | M | FR-VOL-07 | TCC-131, TCC-233 |
+| [TCC-235](https://github.com/guyreams/tcc-os/issues/181) | Employee status and ADP employee ID on staff records, with no pay or tax data | P1 | S | FR-VOL-08 | TCC-130, Q32 |
 
 ### E16: Courses
 
