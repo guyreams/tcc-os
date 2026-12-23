@@ -189,6 +189,8 @@ Shared registration and fee handling, used by courses in R1 and tournaments in R
 | [TCC-130](https://github.com/guyreams/tcc-os/issues/83) | Volunteer profiles | P0 | M | FR-VOL-01 | TCC-050 |
 | [TCC-131](https://github.com/guyreams/tcc-os/issues/84) | Youth-protection clearance tracking with expiry reminders | P0 | M | FR-VOL-02 | TCC-130, Q7 |
 | [TCC-233](https://github.com/guyreams/tcc-os/issues/178) | Background check before a TD, coach, or volunteer role becomes active; existing staff cleared by a deadline | P0 | M | FR-VOL-06, NFR-PRV-02 | TCC-041, TCC-131 |
+| [TCC-234](https://github.com/guyreams/tcc-os/issues/180) | Onboarding checklist for TDs, coaches, and volunteers: CalVECHS waiver, Certifix Live Scan, DOJ result, and mandated-reporter training | P0 | M | FR-VOL-07 | TCC-131, TCC-233 |
+| [TCC-235](https://github.com/guyreams/tcc-os/issues/181) | Employee status and ADP employee ID on staff records, with no pay or tax data | P1 | S | FR-VOL-08 | TCC-130, Q32 |
 
 ### E16: Courses
 
@@ -415,6 +417,7 @@ Ideas we're not planning yet. Move one into a release by pull request, with a re
 - One-click Meta ads for a new class or event from the admin area
 - Private lessons and coach directory (`FR-EDU-10`), scholarship application (`FR-MEM-17`), sponsor a student (`FR-DON-07`), and marketing numbers (`FR-FIN-08`): requirements added in 0.7, not yet scheduled
 - A shop for club merch in TCC-OS (`FR-PAY-10`); until then, Stripe payment links (Q28)
+- Read employee status from ADP automatically (`FR-VOL-08`; needs ADP API Central, offered only for ADP Workforce Now, Q32)
 - Read and reply to Google reviews from the admin area (Google's API for this needs an approved access request; staff reply in Google Business Profile for now)
 
 ---
