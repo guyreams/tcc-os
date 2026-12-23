@@ -302,13 +302,13 @@ See the [Kibitz integration notes](integrations/kibitz.md).
 | [TCC-112](https://github.com/guyreams/tcc-os/issues/75) | Opt-in SMS for reminders, announcements, and messages, through the provider chosen in TCC-016 | P1 | M | FR-COM-05 | TCC-016, TCC-091 |
 | [TCC-111](https://github.com/guyreams/tcc-os/issues/74) | Message templates editable by admins | P1 | M | FR-COM-04 | TCC-090 |
 | [TCC-228](https://github.com/guyreams/tcc-os/issues/171) | Feedback surveys after a first visit, a course, or a tournament, with results for staff and coaches | P1 | M | FR-COM-08 | TCC-090, TCC-101 |
-| TCC-231 | Email an article to members or a segment, with a link back to the site | P2 | S | FR-CMS-14 | TCC-110, TCC-191 |
+| [TCC-231](https://github.com/guyreams/tcc-os/issues/175) | Email an article to members or a segment, with a link back to the site | P2 | S | FR-CMS-14 | TCC-110, TCC-191 |
 
 ### E18: Content and website (continued)
 
 | ID | Item | Pri | Size | Reqs | Depends |
 |---|---|---|---|---|---|
-| TCC-232 | Articles: schedule publishing ahead, and members-only articles | P1 | S | FR-CMS-01, FR-CMS-05 | TCC-191 |
+| [TCC-232](https://github.com/guyreams/tcc-os/issues/176) | Articles: schedule publishing ahead, and members-only articles | P1 | S | FR-CMS-01, FR-CMS-05 | TCC-191 |
 | [TCC-192](https://github.com/guyreams/tcc-os/issues/130) | Photo albums: bulk upload from a phone, captions, automatic resizing, location data removed | P0 | L | FR-CMS-02, NFR-PRV-08 | TCC-190 |
 | [TCC-193](https://github.com/guyreams/tcc-os/issues/131) | Photo consent checks before publishing | P0 | M | FR-CMS-03, NFR-PRV-03 | TCC-064, TCC-192 |
 | [TCC-194](https://github.com/guyreams/tcc-os/issues/132) | Home page that features the latest articles, photos, and tournaments, building on the R1 site and its page editing | P0 | L | FR-CMS-04 | TCC-180, TCC-191, TCC-225 |
