@@ -31,7 +31,7 @@ Everything here is visible to anyone on the internet: code, issues, pull request
 - Edit [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) in a pull request and explain why.
 - Requirement IDs are permanent. Don't renumber or reuse them. Mark a requirement that's no longer wanted as *Withdrawn*, with a reason.
 - Add a line to the document history at the end of the file.
-- Record significant technical decisions as ADRs in `docs/adr/` (set up by TCC-005).
+- Record significant technical decisions as ADRs in [`docs/adr/`](docs/adr/README.md), which explains when to write one and how they're reviewed.
 
 ## Code of conduct
 
