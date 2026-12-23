@@ -22,12 +22,12 @@ In release order:
 - **Members and memberships** (R1): profiles, households and guardians, membership types, online join and renewal, waivers and consents, payments with emailed receipts.
 - **Club schedule and check-in** (R1): the club calendar, recurring events, and check-in on a phone or tablet.
 - **Classes** (R1): online class sign-up and payment. A first visit is free: open play or a first lesson, with no account needed.
-- **Website** (R1): a new public site replacing the Square site at www.temeculachess.com, with pages volunteers edit themselves and a link to review the club on Google.
+- **Website** (R1): a new public site replacing the Square site at www.temeculachess.com, with pages volunteers edit themselves, articles (announcements, event results, why chess, club news), and a link to review the club on Google.
 - **Admin area** (R1): one place for staff to manage everything, with access based on their roles.
 - **Tournaments** (R2): registration and entry fees, postings, pairings, and results, connected to CaissaChess (the TDs' tournament software) and US Chess.
 - **Games, ratings, and Kibitz** (R2b): members' linked chess accounts, a club game database and leaderboard, and game files for Kibitz.
 - **Courses** (R3): check-in and rosters for each session, sibling discounts, and refunds.
-- **Messaging and content** (R4): email and text messages to members and groups, feedback surveys, testimonials, and articles and photo albums.
+- **Messaging and content** (R4): email and text messages to members and groups, feedback surveys, testimonials, photo albums, and scheduled and members-only articles.
 - **Donations, volunteers, and operations** (R5): donations and acknowledgments, finance reports, volunteer shifts, equipment, and club documents.
 
 ## Technology direction
